@@ -1,0 +1,8 @@
+numpy
+scipy
+opencv-python
+Pillow
+rapidocr
+onnxruntime
+# 可选：仅启用虚拟手柄自动操作时需要（并需系统安装 ViGEmBus 驱动）
+# vgamepad

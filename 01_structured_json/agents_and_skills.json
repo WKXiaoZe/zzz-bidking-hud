@@ -1,0 +1,1291 @@
+{
+  "selectable_agents": [
+    {
+      "avatar_id": 1031,
+      "avatar_name_cn": "妮可",
+      "avatar_full_name_cn": "妮可·德玛拉",
+      "camp_id": 1,
+      "camp_name_cn": "狡兔屋",
+      "pool_sort_order": 1,
+      "camp_icon_path": "assets/camps/IconCampGentleHouse.png",
+      "avatar_icon_path": "assets/agents/IconRole12.png",
+      "skill_group_id": 1,
+      "skill": {
+        "skill_group_id": 1,
+        "name_cn": "轮廓透视",
+        "short_desc_cn": "轮廓透视",
+        "full_desc_cn": "第1、2回合开始时，各随机选择1种品类，显示该品类全部藏品的品质与品类信息。第4回合开始时，显示所有品质已知藏品的轮廓。",
+        "rules": [
+          {
+            "skill_rule_id": 1,
+            "skill_group_id": 1,
+            "rule_expr": "8|1",
+            "effect_type": 5,
+            "order_in_round": 1,
+            "max_triggers": 2,
+            "trigger_rounds": [
+              1,
+              2
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_1",
+            "desc_template_cn": "已揭示{0}品类下全部藏品的品质与品类信息。"
+          },
+          {
+            "skill_rule_id": 2,
+            "skill_group_id": 1,
+            "rule_expr": "",
+            "effect_type": 6,
+            "order_in_round": 1,
+            "max_triggers": -1,
+            "trigger_rounds": [
+              4
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_2",
+            "desc_template_cn": "显示所有品质已知藏品的轮廓。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1091,
+      "avatar_name_cn": "雅",
+      "avatar_full_name_cn": "星见 雅",
+      "camp_id": 2,
+      "camp_name_cn": "对空六课",
+      "pool_sort_order": 10,
+      "camp_icon_path": "assets/camps/IconCampH.S.O-S6.png",
+      "avatar_icon_path": "assets/agents/IconRole13.png",
+      "skill_group_id": 2,
+      "skill": {
+        "skill_group_id": 2,
+        "name_cn": "逐级揭示",
+        "short_desc_cn": "逐级揭示",
+        "full_desc_cn": "第1、2、3回合开始时，依次显示全部C级、B级、A级藏品的轮廓与品质。",
+        "rules": [
+          {
+            "skill_rule_id": 4,
+            "skill_group_id": 2,
+            "rule_expr": "3|1",
+            "effect_type": 3,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              1
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_4",
+            "desc_template_cn": "显示所有C级藏品的轮廓。"
+          },
+          {
+            "skill_rule_id": 5,
+            "skill_group_id": 2,
+            "rule_expr": "3|2",
+            "effect_type": 3,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              2
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_5",
+            "desc_template_cn": "显示所有B级藏品的轮廓。"
+          },
+          {
+            "skill_rule_id": 6,
+            "skill_group_id": 2,
+            "rule_expr": "3|3",
+            "effect_type": 3,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              3
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_6",
+            "desc_template_cn": "显示所有A级藏品的轮廓。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1191,
+      "avatar_name_cn": "艾莲",
+      "avatar_full_name_cn": "艾莲·乔",
+      "camp_id": 3,
+      "camp_name_cn": "维多利亚家政",
+      "pool_sort_order": 5,
+      "camp_icon_path": "assets/camps/IconCampVictoriaHousekeepingCo..png",
+      "avatar_icon_path": "assets/agents/IconRole21.png",
+      "skill_group_id": 3,
+      "skill": {
+        "skill_group_id": 3,
+        "name_cn": "收藏揭示",
+        "short_desc_cn": "收藏揭示",
+        "full_desc_cn": "第1回合开始时，获知收藏纪念类藏品的总数量。第2回合开始时，显示该类全部藏品的轮廓。第3回合开始时，显示该类全部藏品的品质与品类信息。第4回合开始时，随机显示该类三分之一藏品的完整信息。",
+        "rules": [
+          {
+            "skill_rule_id": 7,
+            "skill_group_id": 3,
+            "rule_expr": "1|3|5",
+            "effect_type": 8,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              1
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_7",
+            "desc_template_cn": "收藏纪念类藏品的总数量为{0}件。"
+          },
+          {
+            "skill_rule_id": 8,
+            "skill_group_id": 3,
+            "rule_expr": "6|5|1|1",
+            "effect_type": 7,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              2
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_8",
+            "desc_template_cn": "显示收藏纪念类藏品的轮廓。"
+          },
+          {
+            "skill_rule_id": 9,
+            "skill_group_id": 3,
+            "rule_expr": "8|5|1|1",
+            "effect_type": 7,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              3
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_9",
+            "desc_template_cn": "显示收藏纪念类藏品的品质与品类信息。"
+          },
+          {
+            "skill_rule_id": 10,
+            "skill_group_id": 3,
+            "rule_expr": "4|5|1|3",
+            "effect_type": 7,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              4
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_10",
+            "desc_template_cn": "随机显示收藏纪念类中1/3藏品的完整信息。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1331,
+      "avatar_name_cn": "薇薇安",
+      "avatar_full_name_cn": "薇薇安·班希",
+      "camp_id": 4,
+      "camp_name_cn": "反舌鸟",
+      "pool_sort_order": 9,
+      "camp_icon_path": "assets/camps/IconCampMockingBird.png",
+      "avatar_icon_path": "assets/agents/IconRole41.png",
+      "skill_group_id": 4,
+      "skill": {
+        "skill_group_id": 4,
+        "name_cn": "线索窃取",
+        "short_desc_cn": "线索窃取",
+        "full_desc_cn": "第2、3回合自己的个人线索选购结束后，各随机获得一位其他玩家的一条线索结果，来源仅限个人选购或线索拍卖，不含公共线索。",
+        "rules": [
+          {
+            "skill_rule_id": 11,
+            "skill_group_id": 4,
+            "rule_expr": "1|1,3",
+            "effect_type": 11,
+            "order_in_round": 1,
+            "max_triggers": -1,
+            "trigger_rounds": [
+              2,
+              3
+            ],
+            "trigger_timing": 4,
+            "desc_key": "BidKing_SkillRule_Desc_11",
+            "desc_template_cn": "随机获得1名其他玩家的1条线索结果，来源仅限个人线索或竞拍线索，不含公共线索。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1431,
+      "avatar_name_cn": "叶瞬光",
+      "avatar_full_name_cn": "叶瞬光",
+      "camp_id": 5,
+      "camp_name_cn": "云岿山",
+      "pool_sort_order": 3,
+      "camp_icon_path": "assets/camps/IconCampSuibian.png",
+      "avatar_icon_path": "assets/agents/IconRole55.png",
+      "skill_group_id": 5,
+      "skill": {
+        "skill_group_id": 5,
+        "name_cn": "品类揭示",
+        "short_desc_cn": "品类揭示",
+        "full_desc_cn": "第1、2、3回合开始时，各随机选择1种品类，显示该品类全部藏品的轮廓与品质，并告知所选品类。三次选择的品类不重复。",
+        "rules": [
+          {
+            "skill_rule_id": 12,
+            "skill_group_id": 5,
+            "rule_expr": "7|1",
+            "effect_type": 5,
+            "order_in_round": 1,
+            "max_triggers": -1,
+            "trigger_rounds": [
+              1,
+              2,
+              3
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_12",
+            "desc_template_cn": "已揭示{0}品类下全部藏品的品质和轮廓。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1511,
+      "avatar_name_cn": "南宫羽",
+      "avatar_full_name_cn": "南宫羽",
+      "camp_id": 6,
+      "camp_name_cn": "妄想天使",
+      "pool_sort_order": 7,
+      "camp_icon_path": "assets/camps/IconCampAngelsOfDelusion.png",
+      "avatar_icon_path": "assets/agents/IconRole59.png",
+      "skill_group_id": 12,
+      "skill": {
+        "skill_group_id": 12,
+        "name_cn": "贵重检测",
+        "short_desc_cn": "贵重检测",
+        "full_desc_cn": "第1回合开始时，显示珠宝饰品类与收藏纪念类全部藏品的轮廓。",
+        "rules": [
+          {
+            "skill_rule_id": 21,
+            "skill_group_id": 12,
+            "rule_expr": "6|3|1|1",
+            "effect_type": 7,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              1
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_21",
+            "desc_template_cn": "显示珠宝饰品类藏品的轮廓。"
+          },
+          {
+            "skill_rule_id": 22,
+            "skill_group_id": 12,
+            "rule_expr": "6|5|1|1",
+            "effect_type": 7,
+            "order_in_round": 2,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              1
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_22",
+            "desc_template_cn": "显示收藏纪念类藏品的轮廓。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1551,
+      "avatar_name_cn": "佩洛伊斯",
+      "avatar_full_name_cn": "佩洛伊斯",
+      "camp_id": 7,
+      "camp_name_cn": "法厄同",
+      "pool_sort_order": 6,
+      "camp_icon_path": "assets/camps/IconCampPhaethon.png",
+      "avatar_icon_path": "assets/agents/IconRole63.png",
+      "skill_group_id": 7,
+      "skill": {
+        "skill_group_id": 7,
+        "name_cn": "免费线索",
+        "short_desc_cn": "免费线索",
+        "full_desc_cn": "第1～4回合的个人线索选购阶段，本局可累计免费额外选购3条线索；未使用次数可留至后续回合。",
+        "rules": [
+          {
+            "skill_rule_id": 14,
+            "skill_group_id": 7,
+            "rule_expr": "3",
+            "effect_type": 10,
+            "order_in_round": 1,
+            "max_triggers": 3,
+            "trigger_rounds": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "trigger_timing": 3,
+            "desc_key": "BidKing_SkillRule_Desc_14",
+            "desc_template_cn": "本回合可免费额外选购{0}条线索。本局共3条，未使用次数可留至后续回合。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1581,
+      "avatar_name_cn": "蕾米埃尔",
+      "avatar_full_name_cn": "蕾米埃尔·丹",
+      "camp_id": 8,
+      "camp_name_cn": "达识结社",
+      "pool_sort_order": 11,
+      "camp_icon_path": "assets/camps/IconCampCovenantOfDayat.png",
+      "avatar_icon_path": "assets/agents/IconRole67.png",
+      "skill_group_id": 8,
+      "skill": {
+        "skill_group_id": 8,
+        "name_cn": "品质全显",
+        "short_desc_cn": "品质全显",
+        "full_desc_cn": "第4回合开始时，显示全部藏品的品质。",
+        "rules": [
+          {
+            "skill_rule_id": 15,
+            "skill_group_id": 8,
+            "rule_expr": "2",
+            "effect_type": 1,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              4
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_15",
+            "desc_template_cn": "显示所有藏品的品质。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1601,
+      "avatar_name_cn": "挽昼",
+      "avatar_full_name_cn": "挽昼",
+      "camp_id": 9,
+      "camp_name_cn": "罗斯凯利法",
+      "pool_sort_order": 12,
+      "camp_icon_path": "assets/camps/IconCampRSC.png",
+      "avatar_icon_path": "assets/agents/IconRole1601.png",
+      "skill_group_id": 9,
+      "skill": {
+        "skill_group_id": 9,
+        "name_cn": "高阶线索",
+        "short_desc_cn": "高阶线索",
+        "full_desc_cn": "个人线索选购阶段只会刷新4星及以上品质的线索。",
+        "rules": [
+          {
+            "skill_rule_id": 16,
+            "skill_group_id": 9,
+            "rule_expr": "4,5,6",
+            "effect_type": 9,
+            "order_in_round": 1,
+            "max_triggers": -1,
+            "trigger_rounds": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "trigger_timing": 2,
+            "desc_key": "BidKing_SkillRule_Desc_16",
+            "desc_template_cn": "个人线索选购阶段只会刷新4星及以上的线索。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1631,
+      "avatar_name_cn": "赛维里安",
+      "avatar_full_name_cn": "赛维里安·洛威尔",
+      "camp_id": 10,
+      "camp_name_cn": "治安局",
+      "pool_sort_order": 4,
+      "camp_icon_path": "assets/camps/IconCampN.E.P.S.Metropolitan.png",
+      "avatar_icon_path": "assets/agents/IconRole1631.png",
+      "skill_group_id": 6,
+      "skill": {
+        "skill_group_id": 6,
+        "name_cn": "额外揭示",
+        "short_desc_cn": "额外揭示",
+        "full_desc_cn": "每次拍得线索时，额外随机显示2件藏品的完整信息。",
+        "rules": [
+          {
+            "skill_rule_id": 13,
+            "skill_group_id": 6,
+            "rule_expr": "4|2",
+            "effect_type": 2,
+            "order_in_round": 1,
+            "max_triggers": -1,
+            "trigger_rounds": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "trigger_timing": 5,
+            "desc_key": "BidKing_SkillRule_Desc_13",
+            "desc_template_cn": "随机显示{0}件藏品的完整信息。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1641,
+      "avatar_name_cn": "菲欧妮",
+      "avatar_full_name_cn": "菲欧妮·蕾法爱菈",
+      "camp_id": 11,
+      "camp_name_cn": "坎卜斯黑枝",
+      "pool_sort_order": 2,
+      "camp_icon_path": "assets/camps/IconCampBlackRoot.png",
+      "avatar_icon_path": "assets/agents/IconRole1641.png",
+      "skill_group_id": 11,
+      "skill": {
+        "skill_group_id": 11,
+        "name_cn": "额外线索",
+        "short_desc_cn": "额外线索",
+        "full_desc_cn": "第1回合个人线索选购阶段，可额外购买1条线索，仍需支付费用。第2～4回合成功发起抢拍时，除基础奖励外，额外获得2条随机线索。",
+        "rules": [
+          {
+            "skill_rule_id": 19,
+            "skill_group_id": 11,
+            "rule_expr": "1",
+            "effect_type": 12,
+            "order_in_round": 1,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              1
+            ],
+            "trigger_timing": 3,
+            "desc_key": "BidKing_SkillRule_Desc_19",
+            "desc_template_cn": "本回合个人线索选购可额外购买1条线索。"
+          },
+          {
+            "skill_rule_id": 20,
+            "skill_group_id": 11,
+            "rule_expr": "2",
+            "effect_type": 13,
+            "order_in_round": 1,
+            "max_triggers": -1,
+            "trigger_rounds": [
+              2,
+              3,
+              4
+            ],
+            "trigger_timing": 6,
+            "desc_key": "BidKing_SkillRule_Desc_20",
+            "desc_template_cn": "抢拍成功，额外获得2条随机线索。"
+          }
+        ]
+      }
+    },
+    {
+      "avatar_id": 1651,
+      "avatar_name_cn": "卡芙卡",
+      "avatar_full_name_cn": "卡芙卡",
+      "camp_id": 12,
+      "camp_name_cn": "未明界域",
+      "pool_sort_order": 8,
+      "camp_icon_path": "assets/camps/IconCampUnknownRealm.png",
+      "avatar_icon_path": "assets/agents/IconRole1651.png",
+      "skill_group_id": 10,
+      "skill": {
+        "skill_group_id": 10,
+        "name_cn": "Z级检测",
+        "short_desc_cn": "Z级检测",
+        "full_desc_cn": "第1回合开始时，获知Z级藏品的数量。",
+        "rules": [
+          {
+            "skill_rule_id": 18,
+            "skill_group_id": 10,
+            "rule_expr": "1|2|5",
+            "effect_type": 8,
+            "order_in_round": 2,
+            "max_triggers": 1,
+            "trigger_rounds": [
+              1
+            ],
+            "trigger_timing": 1,
+            "desc_key": "BidKing_SkillRule_Desc_18",
+            "desc_template_cn": "所有Z级藏品的数量为{0}件。"
+          }
+        ]
+      }
+    }
+  ],
+  "camps": [
+    {
+      "camp_id": 1,
+      "camp_name_cn": "狡兔屋",
+      "skill_group_id": 1,
+      "camp_icon_path": "assets/camps/IconCampGentleHouse.png"
+    },
+    {
+      "camp_id": 2,
+      "camp_name_cn": "对空六课",
+      "skill_group_id": 2,
+      "camp_icon_path": "assets/camps/IconCampH.S.O-S6.png"
+    },
+    {
+      "camp_id": 3,
+      "camp_name_cn": "维多利亚家政",
+      "skill_group_id": 3,
+      "camp_icon_path": "assets/camps/IconCampVictoriaHousekeepingCo..png"
+    },
+    {
+      "camp_id": 4,
+      "camp_name_cn": "反舌鸟",
+      "skill_group_id": 4,
+      "camp_icon_path": "assets/camps/IconCampMockingBird.png"
+    },
+    {
+      "camp_id": 5,
+      "camp_name_cn": "云岿山",
+      "skill_group_id": 5,
+      "camp_icon_path": "assets/camps/IconCampSuibian.png"
+    },
+    {
+      "camp_id": 6,
+      "camp_name_cn": "妄想天使",
+      "skill_group_id": 12,
+      "camp_icon_path": "assets/camps/IconCampAngelsOfDelusion.png"
+    },
+    {
+      "camp_id": 7,
+      "camp_name_cn": "法厄同",
+      "skill_group_id": 7,
+      "camp_icon_path": "assets/camps/IconCampPhaethon.png"
+    },
+    {
+      "camp_id": 8,
+      "camp_name_cn": "达识结社",
+      "skill_group_id": 8,
+      "camp_icon_path": "assets/camps/IconCampCovenantOfDayat.png"
+    },
+    {
+      "camp_id": 9,
+      "camp_name_cn": "罗斯凯利法",
+      "skill_group_id": 9,
+      "camp_icon_path": "assets/camps/IconCampRSC.png"
+    },
+    {
+      "camp_id": 10,
+      "camp_name_cn": "治安局",
+      "skill_group_id": 6,
+      "camp_icon_path": "assets/camps/IconCampN.E.P.S.Metropolitan.png"
+    },
+    {
+      "camp_id": 11,
+      "camp_name_cn": "坎卜斯黑枝",
+      "skill_group_id": 11,
+      "camp_icon_path": "assets/camps/IconCampBlackRoot.png"
+    },
+    {
+      "camp_id": 12,
+      "camp_name_cn": "未明界域",
+      "skill_group_id": 10,
+      "camp_icon_path": "assets/camps/IconCampUnknownRealm.png"
+    }
+  ],
+  "skill_groups": [
+    {
+      "skill_group_id": 1,
+      "name_cn": "轮廓透视",
+      "short_desc_cn": "轮廓透视",
+      "full_desc_cn": "第1、2回合开始时，各随机选择1种品类，显示该品类全部藏品的品质与品类信息。第4回合开始时，显示所有品质已知藏品的轮廓。",
+      "rules": [
+        {
+          "skill_rule_id": 1,
+          "skill_group_id": 1,
+          "rule_expr": "8|1",
+          "effect_type": 5,
+          "order_in_round": 1,
+          "max_triggers": 2,
+          "trigger_rounds": [
+            1,
+            2
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_1",
+          "desc_template_cn": "已揭示{0}品类下全部藏品的品质与品类信息。"
+        },
+        {
+          "skill_rule_id": 2,
+          "skill_group_id": 1,
+          "rule_expr": "",
+          "effect_type": 6,
+          "order_in_round": 1,
+          "max_triggers": -1,
+          "trigger_rounds": [
+            4
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_2",
+          "desc_template_cn": "显示所有品质已知藏品的轮廓。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 2,
+      "name_cn": "逐级揭示",
+      "short_desc_cn": "逐级揭示",
+      "full_desc_cn": "第1、2、3回合开始时，依次显示全部C级、B级、A级藏品的轮廓与品质。",
+      "rules": [
+        {
+          "skill_rule_id": 4,
+          "skill_group_id": 2,
+          "rule_expr": "3|1",
+          "effect_type": 3,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            1
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_4",
+          "desc_template_cn": "显示所有C级藏品的轮廓。"
+        },
+        {
+          "skill_rule_id": 5,
+          "skill_group_id": 2,
+          "rule_expr": "3|2",
+          "effect_type": 3,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            2
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_5",
+          "desc_template_cn": "显示所有B级藏品的轮廓。"
+        },
+        {
+          "skill_rule_id": 6,
+          "skill_group_id": 2,
+          "rule_expr": "3|3",
+          "effect_type": 3,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            3
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_6",
+          "desc_template_cn": "显示所有A级藏品的轮廓。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 3,
+      "name_cn": "收藏揭示",
+      "short_desc_cn": "收藏揭示",
+      "full_desc_cn": "第1回合开始时，获知收藏纪念类藏品的总数量。第2回合开始时，显示该类全部藏品的轮廓。第3回合开始时，显示该类全部藏品的品质与品类信息。第4回合开始时，随机显示该类三分之一藏品的完整信息。",
+      "rules": [
+        {
+          "skill_rule_id": 7,
+          "skill_group_id": 3,
+          "rule_expr": "1|3|5",
+          "effect_type": 8,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            1
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_7",
+          "desc_template_cn": "收藏纪念类藏品的总数量为{0}件。"
+        },
+        {
+          "skill_rule_id": 8,
+          "skill_group_id": 3,
+          "rule_expr": "6|5|1|1",
+          "effect_type": 7,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            2
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_8",
+          "desc_template_cn": "显示收藏纪念类藏品的轮廓。"
+        },
+        {
+          "skill_rule_id": 9,
+          "skill_group_id": 3,
+          "rule_expr": "8|5|1|1",
+          "effect_type": 7,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            3
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_9",
+          "desc_template_cn": "显示收藏纪念类藏品的品质与品类信息。"
+        },
+        {
+          "skill_rule_id": 10,
+          "skill_group_id": 3,
+          "rule_expr": "4|5|1|3",
+          "effect_type": 7,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            4
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_10",
+          "desc_template_cn": "随机显示收藏纪念类中1/3藏品的完整信息。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 4,
+      "name_cn": "线索窃取",
+      "short_desc_cn": "线索窃取",
+      "full_desc_cn": "第2、3回合自己的个人线索选购结束后，各随机获得一位其他玩家的一条线索结果，来源仅限个人选购或线索拍卖，不含公共线索。",
+      "rules": [
+        {
+          "skill_rule_id": 11,
+          "skill_group_id": 4,
+          "rule_expr": "1|1,3",
+          "effect_type": 11,
+          "order_in_round": 1,
+          "max_triggers": -1,
+          "trigger_rounds": [
+            2,
+            3
+          ],
+          "trigger_timing": 4,
+          "desc_key": "BidKing_SkillRule_Desc_11",
+          "desc_template_cn": "随机获得1名其他玩家的1条线索结果，来源仅限个人线索或竞拍线索，不含公共线索。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 5,
+      "name_cn": "品类揭示",
+      "short_desc_cn": "品类揭示",
+      "full_desc_cn": "第1、2、3回合开始时，各随机选择1种品类，显示该品类全部藏品的轮廓与品质，并告知所选品类。三次选择的品类不重复。",
+      "rules": [
+        {
+          "skill_rule_id": 12,
+          "skill_group_id": 5,
+          "rule_expr": "7|1",
+          "effect_type": 5,
+          "order_in_round": 1,
+          "max_triggers": -1,
+          "trigger_rounds": [
+            1,
+            2,
+            3
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_12",
+          "desc_template_cn": "已揭示{0}品类下全部藏品的品质和轮廓。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 6,
+      "name_cn": "额外揭示",
+      "short_desc_cn": "额外揭示",
+      "full_desc_cn": "每次拍得线索时，额外随机显示2件藏品的完整信息。",
+      "rules": [
+        {
+          "skill_rule_id": 13,
+          "skill_group_id": 6,
+          "rule_expr": "4|2",
+          "effect_type": 2,
+          "order_in_round": 1,
+          "max_triggers": -1,
+          "trigger_rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trigger_timing": 5,
+          "desc_key": "BidKing_SkillRule_Desc_13",
+          "desc_template_cn": "随机显示{0}件藏品的完整信息。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 7,
+      "name_cn": "免费线索",
+      "short_desc_cn": "免费线索",
+      "full_desc_cn": "第1～4回合的个人线索选购阶段，本局可累计免费额外选购3条线索；未使用次数可留至后续回合。",
+      "rules": [
+        {
+          "skill_rule_id": 14,
+          "skill_group_id": 7,
+          "rule_expr": "3",
+          "effect_type": 10,
+          "order_in_round": 1,
+          "max_triggers": 3,
+          "trigger_rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trigger_timing": 3,
+          "desc_key": "BidKing_SkillRule_Desc_14",
+          "desc_template_cn": "本回合可免费额外选购{0}条线索。本局共3条，未使用次数可留至后续回合。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 8,
+      "name_cn": "品质全显",
+      "short_desc_cn": "品质全显",
+      "full_desc_cn": "第4回合开始时，显示全部藏品的品质。",
+      "rules": [
+        {
+          "skill_rule_id": 15,
+          "skill_group_id": 8,
+          "rule_expr": "2",
+          "effect_type": 1,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            4
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_15",
+          "desc_template_cn": "显示所有藏品的品质。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 9,
+      "name_cn": "高阶线索",
+      "short_desc_cn": "高阶线索",
+      "full_desc_cn": "个人线索选购阶段只会刷新4星及以上品质的线索。",
+      "rules": [
+        {
+          "skill_rule_id": 16,
+          "skill_group_id": 9,
+          "rule_expr": "4,5,6",
+          "effect_type": 9,
+          "order_in_round": 1,
+          "max_triggers": -1,
+          "trigger_rounds": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "trigger_timing": 2,
+          "desc_key": "BidKing_SkillRule_Desc_16",
+          "desc_template_cn": "个人线索选购阶段只会刷新4星及以上的线索。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 10,
+      "name_cn": "Z级检测",
+      "short_desc_cn": "Z级检测",
+      "full_desc_cn": "第1回合开始时，获知Z级藏品的数量。",
+      "rules": [
+        {
+          "skill_rule_id": 18,
+          "skill_group_id": 10,
+          "rule_expr": "1|2|5",
+          "effect_type": 8,
+          "order_in_round": 2,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            1
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_18",
+          "desc_template_cn": "所有Z级藏品的数量为{0}件。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 11,
+      "name_cn": "额外线索",
+      "short_desc_cn": "额外线索",
+      "full_desc_cn": "第1回合个人线索选购阶段，可额外购买1条线索，仍需支付费用。第2～4回合成功发起抢拍时，除基础奖励外，额外获得2条随机线索。",
+      "rules": [
+        {
+          "skill_rule_id": 19,
+          "skill_group_id": 11,
+          "rule_expr": "1",
+          "effect_type": 12,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            1
+          ],
+          "trigger_timing": 3,
+          "desc_key": "BidKing_SkillRule_Desc_19",
+          "desc_template_cn": "本回合个人线索选购可额外购买1条线索。"
+        },
+        {
+          "skill_rule_id": 20,
+          "skill_group_id": 11,
+          "rule_expr": "2",
+          "effect_type": 13,
+          "order_in_round": 1,
+          "max_triggers": -1,
+          "trigger_rounds": [
+            2,
+            3,
+            4
+          ],
+          "trigger_timing": 6,
+          "desc_key": "BidKing_SkillRule_Desc_20",
+          "desc_template_cn": "抢拍成功，额外获得2条随机线索。"
+        }
+      ]
+    },
+    {
+      "skill_group_id": 12,
+      "name_cn": "贵重检测",
+      "short_desc_cn": "贵重检测",
+      "full_desc_cn": "第1回合开始时，显示珠宝饰品类与收藏纪念类全部藏品的轮廓。",
+      "rules": [
+        {
+          "skill_rule_id": 21,
+          "skill_group_id": 12,
+          "rule_expr": "6|3|1|1",
+          "effect_type": 7,
+          "order_in_round": 1,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            1
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_21",
+          "desc_template_cn": "显示珠宝饰品类藏品的轮廓。"
+        },
+        {
+          "skill_rule_id": 22,
+          "skill_group_id": 12,
+          "rule_expr": "6|5|1|1",
+          "effect_type": 7,
+          "order_in_round": 2,
+          "max_triggers": 1,
+          "trigger_rounds": [
+            1
+          ],
+          "trigger_timing": 1,
+          "desc_key": "BidKing_SkillRule_Desc_22",
+          "desc_template_cn": "显示收藏纪念类藏品的轮廓。"
+        }
+      ]
+    }
+  ],
+  "skill_rules": [
+    {
+      "skill_rule_id": 1,
+      "skill_group_id": 1,
+      "rule_expr": "8|1",
+      "effect_type": 5,
+      "order_in_round": 1,
+      "max_triggers": 2,
+      "trigger_rounds": [
+        1,
+        2
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_1",
+      "desc_template_cn": "已揭示{0}品类下全部藏品的品质与品类信息。"
+    },
+    {
+      "skill_rule_id": 2,
+      "skill_group_id": 1,
+      "rule_expr": "",
+      "effect_type": 6,
+      "order_in_round": 1,
+      "max_triggers": -1,
+      "trigger_rounds": [
+        4
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_2",
+      "desc_template_cn": "显示所有品质已知藏品的轮廓。"
+    },
+    {
+      "skill_rule_id": 4,
+      "skill_group_id": 2,
+      "rule_expr": "3|1",
+      "effect_type": 3,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        1
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_4",
+      "desc_template_cn": "显示所有C级藏品的轮廓。"
+    },
+    {
+      "skill_rule_id": 5,
+      "skill_group_id": 2,
+      "rule_expr": "3|2",
+      "effect_type": 3,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        2
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_5",
+      "desc_template_cn": "显示所有B级藏品的轮廓。"
+    },
+    {
+      "skill_rule_id": 6,
+      "skill_group_id": 2,
+      "rule_expr": "3|3",
+      "effect_type": 3,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        3
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_6",
+      "desc_template_cn": "显示所有A级藏品的轮廓。"
+    },
+    {
+      "skill_rule_id": 7,
+      "skill_group_id": 3,
+      "rule_expr": "1|3|5",
+      "effect_type": 8,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        1
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_7",
+      "desc_template_cn": "收藏纪念类藏品的总数量为{0}件。"
+    },
+    {
+      "skill_rule_id": 8,
+      "skill_group_id": 3,
+      "rule_expr": "6|5|1|1",
+      "effect_type": 7,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        2
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_8",
+      "desc_template_cn": "显示收藏纪念类藏品的轮廓。"
+    },
+    {
+      "skill_rule_id": 9,
+      "skill_group_id": 3,
+      "rule_expr": "8|5|1|1",
+      "effect_type": 7,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        3
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_9",
+      "desc_template_cn": "显示收藏纪念类藏品的品质与品类信息。"
+    },
+    {
+      "skill_rule_id": 10,
+      "skill_group_id": 3,
+      "rule_expr": "4|5|1|3",
+      "effect_type": 7,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        4
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_10",
+      "desc_template_cn": "随机显示收藏纪念类中1/3藏品的完整信息。"
+    },
+    {
+      "skill_rule_id": 11,
+      "skill_group_id": 4,
+      "rule_expr": "1|1,3",
+      "effect_type": 11,
+      "order_in_round": 1,
+      "max_triggers": -1,
+      "trigger_rounds": [
+        2,
+        3
+      ],
+      "trigger_timing": 4,
+      "desc_key": "BidKing_SkillRule_Desc_11",
+      "desc_template_cn": "随机获得1名其他玩家的1条线索结果，来源仅限个人线索或竞拍线索，不含公共线索。"
+    },
+    {
+      "skill_rule_id": 12,
+      "skill_group_id": 5,
+      "rule_expr": "7|1",
+      "effect_type": 5,
+      "order_in_round": 1,
+      "max_triggers": -1,
+      "trigger_rounds": [
+        1,
+        2,
+        3
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_12",
+      "desc_template_cn": "已揭示{0}品类下全部藏品的品质和轮廓。"
+    },
+    {
+      "skill_rule_id": 13,
+      "skill_group_id": 6,
+      "rule_expr": "4|2",
+      "effect_type": 2,
+      "order_in_round": 1,
+      "max_triggers": -1,
+      "trigger_rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "trigger_timing": 5,
+      "desc_key": "BidKing_SkillRule_Desc_13",
+      "desc_template_cn": "随机显示{0}件藏品的完整信息。"
+    },
+    {
+      "skill_rule_id": 14,
+      "skill_group_id": 7,
+      "rule_expr": "3",
+      "effect_type": 10,
+      "order_in_round": 1,
+      "max_triggers": 3,
+      "trigger_rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "trigger_timing": 3,
+      "desc_key": "BidKing_SkillRule_Desc_14",
+      "desc_template_cn": "本回合可免费额外选购{0}条线索。本局共3条，未使用次数可留至后续回合。"
+    },
+    {
+      "skill_rule_id": 15,
+      "skill_group_id": 8,
+      "rule_expr": "2",
+      "effect_type": 1,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        4
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_15",
+      "desc_template_cn": "显示所有藏品的品质。"
+    },
+    {
+      "skill_rule_id": 16,
+      "skill_group_id": 9,
+      "rule_expr": "4,5,6",
+      "effect_type": 9,
+      "order_in_round": 1,
+      "max_triggers": -1,
+      "trigger_rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "trigger_timing": 2,
+      "desc_key": "BidKing_SkillRule_Desc_16",
+      "desc_template_cn": "个人线索选购阶段只会刷新4星及以上的线索。"
+    },
+    {
+      "skill_rule_id": 18,
+      "skill_group_id": 10,
+      "rule_expr": "1|2|5",
+      "effect_type": 8,
+      "order_in_round": 2,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        1
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_18",
+      "desc_template_cn": "所有Z级藏品的数量为{0}件。"
+    },
+    {
+      "skill_rule_id": 19,
+      "skill_group_id": 11,
+      "rule_expr": "1",
+      "effect_type": 12,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        1
+      ],
+      "trigger_timing": 3,
+      "desc_key": "BidKing_SkillRule_Desc_19",
+      "desc_template_cn": "本回合个人线索选购可额外购买1条线索。"
+    },
+    {
+      "skill_rule_id": 20,
+      "skill_group_id": 11,
+      "rule_expr": "2",
+      "effect_type": 13,
+      "order_in_round": 1,
+      "max_triggers": -1,
+      "trigger_rounds": [
+        2,
+        3,
+        4
+      ],
+      "trigger_timing": 6,
+      "desc_key": "BidKing_SkillRule_Desc_20",
+      "desc_template_cn": "抢拍成功，额外获得2条随机线索。"
+    },
+    {
+      "skill_rule_id": 21,
+      "skill_group_id": 12,
+      "rule_expr": "6|3|1|1",
+      "effect_type": 7,
+      "order_in_round": 1,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        1
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_21",
+      "desc_template_cn": "显示珠宝饰品类藏品的轮廓。"
+    },
+    {
+      "skill_rule_id": 22,
+      "skill_group_id": 12,
+      "rule_expr": "6|5|1|1",
+      "effect_type": 7,
+      "order_in_round": 2,
+      "max_triggers": 1,
+      "trigger_rounds": [
+        1
+      ],
+      "trigger_timing": 1,
+      "desc_key": "BidKing_SkillRule_Desc_22",
+      "desc_template_cn": "显示收藏纪念类藏品的轮廓。"
+    }
+  ]
+}

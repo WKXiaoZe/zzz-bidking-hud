@@ -1,0 +1,698 @@
+[
+  {
+    "stage_id": 1,
+    "name_key": "BidKing_Stage1_Name",
+    "name_cn": "大众场",
+    "entry_fee": 0,
+    "min_entry_funds": 0,
+    "recommend_funds": 300000,
+    "starting_bid": 50000,
+    "min_bid_increment": 20000,
+    "bid_adjust_buttons": [
+      -20000,
+      20000,
+      100000
+    ],
+    "max_final_auction_bids": 5,
+    "flash_bid_fees_by_round": {
+      "round_2": 30000,
+      "round_3": 20000,
+      "round_4": 10000
+    },
+    "overpay_loss_share_to_each_opponent": 0.25,
+    "unlock_condition_id": 0,
+    "unlock_desc": "完成前置委托「拍卖大亨」后解锁",
+    "raw_f8_param": 80000,
+    "badge_icon_path": "assets/ui/BidKingBadge01.png",
+    "box_pools": [
+      {
+        "pool_id": 1,
+        "stage_id": 1,
+        "sub_tier": 1,
+        "min_box_value": 200000,
+        "max_box_value": 400000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 500,
+            "probability": 0.5
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 320,
+            "probability": 0.32
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 150,
+            "probability": 0.15
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 25,
+            "probability": 0.025
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 5,
+            "probability": 0.005
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 1,
+        "raw_f13": 2
+      },
+      {
+        "pool_id": 2,
+        "stage_id": 1,
+        "sub_tier": 2,
+        "min_box_value": 200000,
+        "max_box_value": 400000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 500,
+            "probability": 0.5
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 320,
+            "probability": 0.32
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 150,
+            "probability": 0.15
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 25,
+            "probability": 0.025
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 5,
+            "probability": 0.005
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 1,
+        "raw_f13": 2
+      },
+      {
+        "pool_id": 3,
+        "stage_id": 1,
+        "sub_tier": 3,
+        "min_box_value": 200000,
+        "max_box_value": 400000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 500,
+            "probability": 0.5
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 320,
+            "probability": 0.32
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 150,
+            "probability": 0.15
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 25,
+            "probability": 0.025
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 5,
+            "probability": 0.005
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 1,
+        "raw_f13": 2
+      }
+    ]
+  },
+  {
+    "stage_id": 2,
+    "name_key": "BidKing_Stage2_Name",
+    "name_cn": "新贵场",
+    "entry_fee": 50000,
+    "min_entry_funds": 500000,
+    "recommend_funds": 4000000,
+    "starting_bid": 200000,
+    "min_bid_increment": 250000,
+    "bid_adjust_buttons": [
+      -250000,
+      250000,
+      1000000
+    ],
+    "max_final_auction_bids": 5,
+    "flash_bid_fees_by_round": {
+      "round_2": 150000,
+      "round_3": 100000,
+      "round_4": 50000
+    },
+    "overpay_loss_share_to_each_opponent": 0.25,
+    "unlock_condition_id": 10353,
+    "unlock_desc": "完成委托「拍卖大亨」，且拍卖资金达到3,000,000后解锁",
+    "raw_f8_param": 250000,
+    "badge_icon_path": "assets/ui/BidKingBadge02.png",
+    "box_pools": [
+      {
+        "pool_id": 4,
+        "stage_id": 2,
+        "sub_tier": 1,
+        "min_box_value": 500000,
+        "max_box_value": 3000000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 26,
+            "probability": 0.26
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 30,
+            "probability": 0.3
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 27,
+            "probability": 0.27
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 15,
+            "probability": 0.15
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 2,
+            "probability": 0.02
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 2,
+        "raw_f13": 2
+      },
+      {
+        "pool_id": 5,
+        "stage_id": 2,
+        "sub_tier": 2,
+        "min_box_value": 500000,
+        "max_box_value": 4000000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 26,
+            "probability": 0.26
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 30,
+            "probability": 0.3
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 27,
+            "probability": 0.27
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 15,
+            "probability": 0.15
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 2,
+            "probability": 0.02
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 2,
+        "raw_f13": 2
+      },
+      {
+        "pool_id": 6,
+        "stage_id": 2,
+        "sub_tier": 3,
+        "min_box_value": 500000,
+        "max_box_value": 5000000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 26,
+            "probability": 0.26
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 30,
+            "probability": 0.3
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 27,
+            "probability": 0.27
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 15,
+            "probability": 0.15
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 2,
+            "probability": 0.02
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 2,
+        "raw_f13": 2
+      }
+    ]
+  },
+  {
+    "stage_id": 3,
+    "name_key": "BidKing_Stage3_Name",
+    "name_cn": "富豪场",
+    "entry_fee": 100000,
+    "min_entry_funds": 1000000,
+    "recommend_funds": 8000000,
+    "starting_bid": 1000000,
+    "min_bid_increment": 500000,
+    "bid_adjust_buttons": [
+      -500000,
+      500000,
+      2000000
+    ],
+    "max_final_auction_bids": 5,
+    "flash_bid_fees_by_round": {
+      "round_2": 300000,
+      "round_3": 200000,
+      "round_4": 100000
+    },
+    "overpay_loss_share_to_each_opponent": 0.25,
+    "unlock_condition_id": 10354,
+    "unlock_desc": "完成委托「拍卖大亨」，且拍卖资金达到10,000,000后解锁",
+    "raw_f8_param": 600000,
+    "badge_icon_path": "assets/ui/BidKingBadge03.png",
+    "box_pools": [
+      {
+        "pool_id": 7,
+        "stage_id": 3,
+        "sub_tier": 1,
+        "min_box_value": 3000000,
+        "max_box_value": 5000000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 10,
+            "probability": 0.125
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 10,
+            "probability": 0.125
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 30,
+            "probability": 0.375
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 24,
+            "probability": 0.3
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 6,
+            "probability": 0.075
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 3,
+        "raw_f13": 2
+      },
+      {
+        "pool_id": 8,
+        "stage_id": 3,
+        "sub_tier": 2,
+        "min_box_value": 3000000,
+        "max_box_value": 7500000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 10,
+            "probability": 0.125
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 10,
+            "probability": 0.125
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 30,
+            "probability": 0.375
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 25,
+            "probability": 0.3125
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 5,
+            "probability": 0.0625
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 3,
+        "raw_f13": 2
+      },
+      {
+        "pool_id": 9,
+        "stage_id": 3,
+        "sub_tier": 3,
+        "min_box_value": 3000000,
+        "max_box_value": 10000000,
+        "target_min_cells": 90,
+        "target_max_cells": 118,
+        "grid_total_cells": 120,
+        "grid_cols_w": 12,
+        "grid_rows_h": 10,
+        "rarity_weights": [
+          {
+            "rarity_id": 1,
+            "rarity_code": "C",
+            "weight": 10,
+            "probability": 0.125
+          },
+          {
+            "rarity_id": 2,
+            "rarity_code": "B",
+            "weight": 10,
+            "probability": 0.125
+          },
+          {
+            "rarity_id": 3,
+            "rarity_code": "A",
+            "weight": 30,
+            "probability": 0.375
+          },
+          {
+            "rarity_id": 4,
+            "rarity_code": "S",
+            "weight": 25,
+            "probability": 0.3125
+          },
+          {
+            "rarity_id": 5,
+            "rarity_code": "Z",
+            "weight": 5,
+            "probability": 0.0625
+          }
+        ],
+        "category_theme_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "category_theme_equal_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allowed_shape_group_ids": [
+          4
+        ],
+        "allowed_shape_group_weights": [
+          1
+        ],
+        "raw_f12": 3,
+        "raw_f13": 2
+      }
+    ]
+  }
+]

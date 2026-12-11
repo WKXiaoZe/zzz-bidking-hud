@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+logs/
+assets/
+03_raw_tables/
+hud_app/calibration.json
+hud_app/_vendor/
+*.log
+.DS_Store
+Thumbs.db

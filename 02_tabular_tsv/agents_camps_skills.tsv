@@ -1,0 +1,13 @@
+avatar_id	avatar_name_cn	camp_id	camp_name_cn	pool_sort_order	skill_group_id	skill_name_cn	skill_full_desc_cn	avatar_icon_path	camp_icon_path
+1031	妮可	1	狡兔屋	1	1	轮廓透视	第1、2回合开始时，各随机选择1种品类，显示该品类全部藏品的品质与品类信息。第4回合开始时，显示所有品质已知藏品的轮廓。	assets/agents/IconRole12.png	assets/camps/IconCampGentleHouse.png
+1091	雅	2	对空六课	10	2	逐级揭示	第1、2、3回合开始时，依次显示全部C级、B级、A级藏品的轮廓与品质。	assets/agents/IconRole13.png	assets/camps/IconCampH.S.O-S6.png
+1191	艾莲	3	维多利亚家政	5	3	收藏揭示	第1回合开始时，获知收藏纪念类藏品的总数量。第2回合开始时，显示该类全部藏品的轮廓。第3回合开始时，显示该类全部藏品的品质与品类信息。第4回合开始时，随机显示该类三分之一藏品的完整信息。	assets/agents/IconRole21.png	assets/camps/IconCampVictoriaHousekeepingCo..png
+1331	薇薇安	4	反舌鸟	9	4	线索窃取	第2、3回合自己的个人线索选购结束后，各随机获得一位其他玩家的一条线索结果，来源仅限个人选购或线索拍卖，不含公共线索。	assets/agents/IconRole41.png	assets/camps/IconCampMockingBird.png
+1431	叶瞬光	5	云岿山	3	5	品类揭示	第1、2、3回合开始时，各随机选择1种品类，显示该品类全部藏品的轮廓与品质，并告知所选品类。三次选择的品类不重复。	assets/agents/IconRole55.png	assets/camps/IconCampSuibian.png
+1511	南宫羽	6	妄想天使	7	12	贵重检测	第1回合开始时，显示珠宝饰品类与收藏纪念类全部藏品的轮廓。	assets/agents/IconRole59.png	assets/camps/IconCampAngelsOfDelusion.png
+1551	佩洛伊斯	7	法厄同	6	7	免费线索	第1～4回合的个人线索选购阶段，本局可累计免费额外选购3条线索；未使用次数可留至后续回合。	assets/agents/IconRole63.png	assets/camps/IconCampPhaethon.png
+1581	蕾米埃尔	8	达识结社	11	8	品质全显	第4回合开始时，显示全部藏品的品质。	assets/agents/IconRole67.png	assets/camps/IconCampCovenantOfDayat.png
+1601	挽昼	9	罗斯凯利法	12	9	高阶线索	个人线索选购阶段只会刷新4星及以上品质的线索。	assets/agents/IconRole1601.png	assets/camps/IconCampRSC.png
+1631	赛维里安	10	治安局	4	6	额外揭示	每次拍得线索时，额外随机显示2件藏品的完整信息。	assets/agents/IconRole1631.png	assets/camps/IconCampN.E.P.S.Metropolitan.png
+1641	菲欧妮	11	坎卜斯黑枝	2	11	额外线索	第1回合个人线索选购阶段，可额外购买1条线索，仍需支付费用。第2～4回合成功发起抢拍时，除基础奖励外，额外获得2条随机线索。	assets/agents/IconRole1641.png	assets/camps/IconCampBlackRoot.png
+1651	卡芙卡	12	未明界域	8	10	Z级检测	第1回合开始时，获知Z级藏品的数量。	assets/agents/IconRole1651.png	assets/camps/IconCampUnknownRealm.png

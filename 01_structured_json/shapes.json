@@ -1,0 +1,178 @@
+{
+  "shapes": [
+    {
+      "shape_id": 11,
+      "label": "1x1",
+      "label_rc": "1行×1列",
+      "cols_w": 1,
+      "rows_h": 1,
+      "cells": 1,
+      "orientation": "square",
+      "sort_order": 1,
+      "icon_path": "assets/shapes/BidKingQuick01.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick01.png"
+    },
+    {
+      "shape_id": 12,
+      "label": "2x1",
+      "label_rc": "1行×2列",
+      "cols_w": 2,
+      "rows_h": 1,
+      "cells": 2,
+      "orientation": "horizontal",
+      "sort_order": 2,
+      "icon_path": "assets/shapes/BidKingQuick02.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick02.png"
+    },
+    {
+      "shape_id": 21,
+      "label": "1x2",
+      "label_rc": "2行×1列",
+      "cols_w": 1,
+      "rows_h": 2,
+      "cells": 2,
+      "orientation": "vertical",
+      "sort_order": 3,
+      "icon_path": "assets/shapes/BidKingQuick06.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick06.png"
+    },
+    {
+      "shape_id": 22,
+      "label": "2x2",
+      "label_rc": "2行×2列",
+      "cols_w": 2,
+      "rows_h": 2,
+      "cells": 4,
+      "orientation": "square",
+      "sort_order": 7,
+      "icon_path": "assets/shapes/BidKingQuick07.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick07.png"
+    },
+    {
+      "shape_id": 23,
+      "label": "3x2",
+      "label_rc": "2行×3列",
+      "cols_w": 3,
+      "rows_h": 2,
+      "cells": 6,
+      "orientation": "horizontal",
+      "sort_order": 11,
+      "icon_path": "assets/shapes/BidKingQuick08.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick08.png"
+    },
+    {
+      "shape_id": 32,
+      "label": "2x3",
+      "label_rc": "3行×2列",
+      "cols_w": 2,
+      "rows_h": 3,
+      "cells": 6,
+      "orientation": "vertical",
+      "sort_order": 12,
+      "icon_path": "assets/shapes/BidKingQuick12.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick12.png"
+    },
+    {
+      "shape_id": 33,
+      "label": "3x3",
+      "label_rc": "3行×3列",
+      "cols_w": 3,
+      "rows_h": 3,
+      "cells": 9,
+      "orientation": "square",
+      "sort_order": 15,
+      "icon_path": "assets/shapes/BidKingQuick13.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick13.png"
+    },
+    {
+      "shape_id": 34,
+      "label": "4x3",
+      "label_rc": "3行×4列",
+      "cols_w": 4,
+      "rows_h": 3,
+      "cells": 12,
+      "orientation": "horizontal",
+      "sort_order": 18,
+      "icon_path": "assets/shapes/BidKingQuick14.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick14.png"
+    },
+    {
+      "shape_id": 43,
+      "label": "3x4",
+      "label_rc": "4行×3列",
+      "cols_w": 3,
+      "rows_h": 4,
+      "cells": 12,
+      "orientation": "vertical",
+      "sort_order": 19,
+      "icon_path": "assets/shapes/BidKingQuick18.png",
+      "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/BidKingQuick18.png"
+    }
+  ],
+  "shape_groups": [
+    {
+      "shape_group_id": 1,
+      "shape_ids": [
+        11,
+        12,
+        21
+      ],
+      "labels": [
+        "1x1",
+        "2x1",
+        "1x2"
+      ]
+    },
+    {
+      "shape_group_id": 2,
+      "shape_ids": [
+        22,
+        23,
+        32
+      ],
+      "labels": [
+        "2x2",
+        "3x2",
+        "2x3"
+      ]
+    },
+    {
+      "shape_group_id": 3,
+      "shape_ids": [
+        33,
+        34,
+        43
+      ],
+      "labels": [
+        "3x3",
+        "4x3",
+        "3x4"
+      ]
+    },
+    {
+      "shape_group_id": 4,
+      "shape_ids": [
+        11,
+        12,
+        21,
+        22,
+        23,
+        32,
+        33,
+        34,
+        43
+      ],
+      "labels": [
+        "1x1",
+        "2x1",
+        "1x2",
+        "2x2",
+        "3x2",
+        "2x3",
+        "3x3",
+        "4x3",
+        "3x4"
+      ]
+    }
+  ]
+}

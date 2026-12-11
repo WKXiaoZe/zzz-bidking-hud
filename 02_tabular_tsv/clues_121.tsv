@@ -1,0 +1,122 @@
+clue_id	group_id	star	name_cn	desc_template_cn	preview_desc_cn	rule_type_id	rule_expr	rule_kind	price_stage1	price_stage2	price_stage3	weight_stage1	weight_stage2	weight_stage3	is_grid_reveal	is_numeric_stat	is_key_6star	icon_path
+1001	1	6	全库透视	显示所有藏品的轮廓。	显示所有藏品的轮廓。	1	1	reveal_all	1000	3000	6000	5	15	40	1	0	1	assets/clues/IconClueF07.png
+1002	1	6	明镜之眼	显示所有藏品的品质。	显示所有藏品的品质。	1	2	reveal_all	1000	3000	6000	5	15	40	1	0	1	assets/clues/IconClueF05.png
+2001	2	3	随机抽检·一件	随机显示1件藏品的完整信息。	随机显示1件藏品的完整信息。	2	4|1	reveal_random_items	700	1800	3000	956	1535	1284	1	0	0	assets/clues/IconClueC06.png
+2002	2	4	随机抽检·两件	随机显示2件藏品的完整信息。	随机显示2件藏品的完整信息。	2	4|2	reveal_random_items	800	2200	4000	503	882	1202	1	0	0	assets/clues/IconClueD06.png
+2003	2	5	随机抽检·三件	随机显示3件藏品的完整信息。	随机显示3件藏品的完整信息。	2	4|3	reveal_random_items	900	2600	5000	157	402	1026	1	0	0	assets/clues/IconClueE06.png
+2004	2	6	随机抽检·四件	随机显示4件藏品的完整信息。	随机显示4件藏品的完整信息。	2	4|4	reveal_random_items	1000	3000	6000	30	102	286	1	0	1	assets/clues/IconClueF06.png
+2005	2	6	随机抽检·五件	随机显示5件藏品的完整信息。	随机显示5件藏品的完整信息。	2	4|5	reveal_random_items	1000	3000	6000	30	102	286	1	0	1	assets/clues/IconClueF06.png
+2006		6	随机抽检·六件	随机显示6件藏品的完整信息。	随机显示6件藏品的完整信息。	2	4|6	reveal_random_items	1000	3000	6000	30	102	286	1	0	1	assets/clues/IconClueF06.png
+2101		2	品质鉴别·一件	随机显示1件藏品的品质。	随机显示1件藏品的品质。	2	2|1	reveal_random_items	600	1400	2000	2762	2110	994	1	0	0	assets/clues/IconClueB05.png
+2102		3	宝光双鉴	随机显示2件藏品的品质。	随机显示2件藏品的品质。	2	2|2	reveal_random_items	700	1800	3000	956	1535	1284	1	0	0	assets/clues/IconClueC05.png
+2103		4	品质鉴别·三件	随机显示3件藏品的品质。	随机显示3件藏品的品质。	2	2|3	reveal_random_items	800	2200	4000	502	882	1202	1	0	0	assets/clues/IconClueD05.png
+2104		5	宝光四鉴	随机显示4件藏品的品质。	随机显示4件藏品的品质。	2	2|4	reveal_random_items	900	2600	5000	157	402	1026	1	0	0	assets/clues/IconClueE05.png
+2105		5	品质鉴别·五件	随机显示5件藏品的品质。	随机显示5件藏品的品质。	2	2|5	reveal_random_items	900	2600	5000	157	402	1025	1	0	0	assets/clues/IconClueE05.png
+2106		6	宝光六鉴	随机显示6件藏品的品质。	随机显示6件藏品的品质。	2	2|6	reveal_random_items	1000	3000	6000	30	102	286	1	0	1	assets/clues/IconClueF05.png
+2201		1	轮廓扫描·一件	随机显示1件藏品的轮廓。	随机显示1件藏品的轮廓。	2	1|1	reveal_random_items	500	1000	1000	12500	5000	1500	1	0	0	assets/clues/IconClueA07.png
+2202		2	轮廓扫描·二件	随机显示2件藏品的轮廓。	随机显示2件藏品的轮廓。	2	1|2	reveal_random_items	600	1400	2000	2762	2110	994	1	0	0	assets/clues/IconClueB07.png
+2203		3	轮廓扫描·三件	随机显示3件藏品的轮廓。	随机显示3件藏品的轮廓。	2	1|3	reveal_random_items	700	1800	3000	956	1535	1284	1	0	0	assets/clues/IconClueC07.png
+2204		4	四象窥影	随机显示4件藏品的轮廓。	随机显示4件藏品的轮廓。	2	1|4	reveal_random_items	800	2200	4000	502	882	1202	1	0	0	assets/clues/IconClueD07.png
+2205		5	轮廓扫描·五件	随机显示5件藏品的轮廓。	随机显示5件藏品的轮廓。	2	1|5	reveal_random_items	900	2600	5000	157	402	1025	1	0	0	assets/clues/IconClueE07.png
+2206		5	轮廓扫描·六件	随机显示6件藏品的轮廓。	随机显示6件藏品的轮廓。	2	1|6	reveal_random_items	900	2600	5000	157	402	1025	1	0	0	assets/clues/IconClueE07.png
+2301		3	随机1件·品质和轮廓	随机显示1件藏品的品质和轮廓。	随机显示1件藏品的品质和轮廓。	2	3|1	reveal_random_items	700	1800	3000	956	1535	1284	1	0	0	assets/clues/IconClueC06.png
+2302		4	随机2件·品质和轮廓	随机显示2件藏品的品质和轮廓。	随机显示2件藏品的品质和轮廓。	2	3|2	reveal_random_items	800	2200	4000	502	881	1202	1	0	0	assets/clues/IconClueD06.png
+2303		5	随机3件·品质和轮廓	随机显示3件藏品的品质和轮廓。	随机显示3件藏品的品质和轮廓。	2	3|3	reveal_random_items	900	2600	5000	156	402	1025	1	0	0	assets/clues/IconClueE06.png
+2304		5	随机4件·品质和轮廓	随机显示4件藏品的品质和轮廓。	随机显示4件藏品的品质和轮廓。	2	3|4	reveal_random_items	900	2600	5000	156	402	1025	1	0	0	assets/clues/IconClueE06.png
+2305		6	随机5件·品质和轮廓	随机显示5件藏品的品质和轮廓。	随机显示5件藏品的品质和轮廓。	2	3|5	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF06.png
+2306		6	随机6件·品质和轮廓	随机显示6件藏品的品质和轮廓。	随机显示6件藏品的品质和轮廓。	2	3|6	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF06.png
+2401		1	随机1件·类型	随机显示1件藏品的品类。	随机显示1件藏品的品类。	2	5|1	reveal_random_items	500	1000	1000	12500	5000	1500	1	0	0	assets/clues/IconClueA05.png
+2402		2	随机2件·类型	随机显示2件藏品的品类。	随机显示2件藏品的品类。	2	5|2	reveal_random_items	600	1400	2000	2762	2110	993	1	0	0	assets/clues/IconClueB05.png
+2403		2	随机3件·类型	随机显示3件藏品的品类。	随机显示3件藏品的品类。	2	5|3	reveal_random_items	600	1400	2000	2761	2109	993	1	0	0	assets/clues/IconClueB05.png
+2404		3	随机4件·类型	随机显示4件藏品的品类。	随机显示4件藏品的品类。	2	5|4	reveal_random_items	700	1800	3000	955	1535	1284	1	0	0	assets/clues/IconClueC05.png
+2405		3	随机5件·类型	随机显示5件藏品的品类。	随机显示5件藏品的品类。	2	5|5	reveal_random_items	700	1800	3000	955	1535	1284	1	0	0	assets/clues/IconClueC05.png
+2406		4	随机6件·类型	随机显示6件藏品的品类。	随机显示6件藏品的品类。	2	5|6	reveal_random_items	800	2200	4000	502	881	1202	1	0	0	assets/clues/IconClueD05.png
+2501		2	随机1件·轮廓和类型	随机显示1件藏品的轮廓和品类。	随机显示1件藏品的轮廓和品类。	2	6|1	reveal_random_items	600	1400	2000	2761	2109	993	1	0	0	assets/clues/IconClueB07.png
+2502		3	随机2件·轮廓和类型	随机显示2件藏品的轮廓和品类。	随机显示2件藏品的轮廓和品类。	2	6|2	reveal_random_items	700	1800	3000	955	1535	1283	1	0	0	assets/clues/IconClueC07.png
+2503		4	随机3件·轮廓和类型	随机显示3件藏品的轮廓和品类。	随机显示3件藏品的轮廓和品类。	2	6|3	reveal_random_items	800	2200	4000	502	881	1202	1	0	0	assets/clues/IconClueD07.png
+2504		4	随机4件·轮廓和类型	随机显示4件藏品的轮廓和品类。	随机显示4件藏品的轮廓和品类。	2	6|4	reveal_random_items	800	2200	4000	502	881	1201	1	0	0	assets/clues/IconClueD07.png
+2505		5	随机5件·轮廓和类型	随机显示5件藏品的轮廓和品类。	随机显示5件藏品的轮廓和品类。	2	6|5	reveal_random_items	900	2600	5000	156	401	1025	1	0	0	assets/clues/IconClueE07.png
+2506		6	随机6件·轮廓和类型	随机显示6件藏品的轮廓和品类。	随机显示6件藏品的轮廓和品类。	2	6|6	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF07.png
+2601		3	随机1件·轮廓、品质和类型	随机显示1件藏品的轮廓、品质和品类。	随机显示1件藏品的轮廓、品质和品类。	2	7|1	reveal_random_items	700	1800	3000	955	1535	1283	1	0	0	assets/clues/IconClueC06.png
+2602		4	随机2件·轮廓、品质和类型	随机显示2件藏品的轮廓、品质和品类。	随机显示2件藏品的轮廓、品质和品类。	2	7|2	reveal_random_items	800	2200	4000	502	881	1201	1	0	0	assets/clues/IconClueD06.png
+2603		5	随机3件·轮廓、品质和类型	随机显示3件藏品的轮廓、品质和品类。	随机显示3件藏品的轮廓、品质和品类。	2	7|3	reveal_random_items	900	2600	5000	156	401	1025	1	0	0	assets/clues/IconClueE06.png
+2604		6	随机4件·轮廓、品质和类型	随机显示4件藏品的轮廓、品质和品类。	随机显示4件藏品的轮廓、品质和品类。	2	7|4	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF06.png
+2605		6	随机5件·轮廓、品质和类型	随机显示5件藏品的轮廓、品质和品类。	随机显示5件藏品的轮廓、品质和品类。	2	7|5	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF06.png
+2606		6	随机6件·轮廓、品质和类型	随机显示6件藏品的轮廓、品质和品类。	随机显示6件藏品的轮廓、品质和品类。	2	7|6	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF06.png
+2701		3	随机1件·品质和类型	随机显示1件藏品的品质和品类。	随机显示1件藏品的品质和品类。	2	8|1	reveal_random_items	700	1800	3000	955	1535	1283	1	0	0	assets/clues/IconClueC05.png
+2702		4	随机2件·品质和类型	随机显示2件藏品的品质和品类。	随机显示2件藏品的品质和品类。	2	8|2	reveal_random_items	800	2200	4000	502	881	1201	1	0	0	assets/clues/IconClueD05.png
+2703		4	随机3件·品质和类型	随机显示3件藏品的品质和品类。	随机显示3件藏品的品质和品类。	2	8|3	reveal_random_items	800	2200	4000	502	881	1201	1	0	0	assets/clues/IconClueD05.png
+2704		5	随机4件·品质和类型	随机显示4件藏品的品质和品类。	随机显示4件藏品的品质和品类。	2	8|4	reveal_random_items	900	2600	5000	156	401	1025	1	0	0	assets/clues/IconClueE05.png
+2705		5	随机5件·品质和类型	随机显示5件藏品的品质和品类。	随机显示5件藏品的品质和品类。	2	8|5	reveal_random_items	900	2600	5000	156	401	1025	1	0	0	assets/clues/IconClueE05.png
+2706		6	随机6件·品质和类型	随机显示6件藏品的品质和品类。	随机显示6件藏品的品质和品类。	2	8|6	reveal_random_items	1000	3000	6000	29	102	285	1	0	1	assets/clues/IconClueF05.png
+3001	3	2	翠光显形	显示所有C级藏品的轮廓。	显示所有C级藏品的轮廓。	3	3|1	reveal_by_rarity	600	1400	2000	571	436	205	1	0	0	assets/clues/IconClueB06.png
+3002	3	3	蓝光显形	显示所有B级藏品的轮廓。	显示所有B级藏品的轮廓。	3	3|2	reveal_by_rarity	700	1800	3000	142	227	190	1	0	0	assets/clues/IconClueC06.png
+3003	3	4	紫色鉴影	显示所有A级藏品的轮廓。	显示所有A级藏品的轮廓。	3	3|3	reveal_by_rarity	800	2200	4000	82	144	197	1	0	0	assets/clues/IconClueD06.png
+3004	3	5	金色鉴影	显示所有S级藏品的轮廓。	显示所有S级藏品的轮廓。	3	3|4	reveal_by_rarity	900	2600	5000	38	98	251	1	0	0	assets/clues/IconClueE06.png
+3005	3	6	红色鉴影	显示所有Z级藏品的轮廓。	显示所有Z级藏品的轮廓。	3	3|5	reveal_by_rarity	1000	3000	6000	48	203	598	1	0	1	assets/clues/IconClueF06.png
+5001	5	3	品类探光·一类	已揭示{0}品类下全部藏品的品质与品类信息。	随机选择1种品类，显示所选品类全部藏品的品质。	5	8|1	reveal_random_categories	700	1800	3000	709	1138	952	1	0	0	assets/clues/IconClueC05.png
+5002	5	4	品类探光·两类	已揭示{0}、{1}品类下全部藏品的品质与品类信息。	随机选择2种品类，显示所选品类全部藏品的品质。	5	8|2	reveal_random_categories	800	2200	4000	383	673	919	1	0	0	assets/clues/IconClueD05.png
+5004	5	5	品类开箱	已揭示{0}品类下全部藏品的完整信息。	随机选择1种品类，显示该品类的所有藏品的完整信息。	5	4|1	reveal_random_categories	900	2600	5000	95	245	628	1	0	0	assets/clues/IconClueE06.png
+7001	7	4	专类鉴影	显示珠宝饰品类藏品的轮廓。	显示珠宝饰品类藏品的轮廓。	7	6|3|1|1	reveal_fixed_category	800	2200	4000	548	962	1313	1	0	0	assets/clues/IconClueD07.png
+7002	7	3	专类鉴影	显示战术装备类藏品的轮廓。	显示战术装备类藏品的轮廓。	7	6|1|1|1	reveal_fixed_category	700	1800	3000	709	1137	952	1	0	0	assets/clues/IconClueC07.png
+7003	7	5	专类鉴影	显示收藏纪念类藏品的轮廓。	显示收藏纪念类藏品的轮廓。	7	6|5|1|1	reveal_fixed_category	900	2600	5000	190	491	1255	1	0	0	assets/clues/IconClueE07.png
+7004	7	3	专类鉴影	显示音像文件类藏品的轮廓。	显示音像文件类藏品的轮廓。	7	6|4|1|1	reveal_fixed_category	700	1800	3000	709	1137	952	1	0	0	assets/clues/IconClueC07.png
+7005	7	3	专类鉴影	显示工业物资藏品的轮廓。	显示工业物资藏品的轮廓。	7	6|2|1|1	reveal_fixed_category	700	1800	3000	709	1137	952	1	0	0	assets/clues/IconClueC07.png
+7006		3	专类鉴影	显示服饰日用类藏品的轮廓。	显示服饰日用类藏品的轮廓。	7	6|6|1|1	reveal_fixed_category	700	1800	3000	709	1137	951	1	0	0	assets/clues/IconClueC07.png
+8001	8	2	顶阶探测	本场藏品的最高品质为{0}。	本场藏品的最高品质为?	8	6|1	stat_global	600	1400	2000	2798	1553	648	0	1	0	assets/clues/IconClueB05.png
+8002	8	6	全仓格价	所有藏品占格每格的均价为{0}。	所有藏品占格每格的均价为?	8	7|1	stat_global	1000	3000	6000	29	89	239	0	1	1	assets/clues/IconClueF02.png
+8102		3	蓝色测绘	所有B级藏品的总占格数为{0}格。	所有B级藏品的总占格数为?格。	8	3|2|2	stat_filtered	700	1800	3000	4045	4717	3505	0	1	0	assets/clues/IconClueC04.png
+8103		4	紫色测绘	所有A级藏品的总占格数为{0}格。	所有A级藏品的总占格数为?格。	8	3|2|3	stat_filtered	800	2200	4000	971	1242	1502	0	1	0	assets/clues/IconClueD04.png
+8104		5	金色测绘	所有S级藏品的总占格数为{0}格。	所有S级藏品的总占格数为?格。	8	3|2|4	stat_filtered	900	2600	5000	521	978	2220	0	1	0	assets/clues/IconClueE04.png
+8105		6	红色测绘	所有Z级藏品的总占格数为{0}格。	所有Z级藏品的总占格数为?格。	8	3|2|5	stat_filtered	1000	3000	6000	196	487	1201	0	1	1	assets/clues/IconClueF04.png
+8106		3	顶阶量尺	随机1件最高品质藏品的占格数为{0}格。	随机1件最高品质藏品的占格数为?格。	8	3|6|1	stat_single_sample	700	1800	3000	1618	1886	1403	0	1	0	assets/clues/IconClueC04.png
+8201		5	全仓清点	所有藏品的总数量为{0}件。	所有藏品的总数量为?件。	8	1|1	stat_global	900	2600	5000	88	166	377	0	1	0	assets/clues/IconClueE03.png
+8202		2	绿色清点	所有C级藏品的总数量为{0}件。	所有C级藏品的总数量为?件。	8	1|2|1	stat_filtered	600	1400	2000	9799	5444	2272	0	1	0	assets/clues/IconClueB03.png
+8203		3	蓝色清点	所有B级藏品的总数量为{0}件。	所有B级藏品的总数量为?件。	8	1|2|2	stat_filtered	700	1800	3000	4045	4717	3504	0	1	0	assets/clues/IconClueC03.png
+8204		4	紫色清点	所有A级藏品的总数量为{0}件。	所有A级藏品的总数量为?件。	8	1|2|3	stat_filtered	800	2200	4000	971	1241	1502	0	1	0	assets/clues/IconClueD03.png
+8205		5	金色清点	所有S级藏品的总数量为{0}件。	所有S级藏品的总数量为?件。	8	1|2|4	stat_filtered	900	2600	5000	521	977	2218	0	1	0	assets/clues/IconClueE03.png
+8206		6	红色清点	所有Z级藏品的总数量为{0}件。	所有Z级藏品的总数量为?件。	8	1|2|5	stat_filtered	1000	3000	6000	196	486	1201	0	1	1	assets/clues/IconClueF03.png
+8301		2	绿色总账	所有C级藏品的总价值为{0}。	所有C级藏品的总价值为?	8	2|2|1	stat_filtered	600	1400	2000	1400	778	324	0	1	0	assets/clues/IconClueB02.png
+8302		3	蓝色总账	所有B级藏品的总价值为{0}。	所有B级藏品的总价值为?	8	2|2|2	stat_filtered	700	1800	3000	767	895	664	0	1	0	assets/clues/IconClueC02.png
+8303		4	紫色总账	所有A级藏品的总价值为{0}。	所有A级藏品的总价值为?	8	2|2|3	stat_filtered	800	2200	4000	37	47	57	0	1	0	assets/clues/IconClueD02.png
+8304		5	金色总账	所有S级藏品的总价值为{0}。	所有S级藏品的总价值为?	8	2|2|4	stat_filtered	900	2600	5000	22	42	94	0	1	0	assets/clues/IconClueE02.png
+8305		6	红色总账	所有Z级藏品的总价值为{0}。	所有Z级藏品的总价值为?	8	2|2|5	stat_filtered	1000	3000	6000	10	25	60	0	1	1	assets/clues/IconClueF02.png
+8306		5	专类总账	战术装备类藏品的总价值为{0}。	战术装备类藏品的总价值为?	8	2|3|1	stat_filtered	900	2600	5000	88	166	377	0	1	0	assets/clues/IconClueE02.png
+8307		5	专类总账	珠宝饰品类藏品的总价值为{0}。	珠宝饰品类藏品的总价值为?	8	2|3|3	stat_filtered	900	2600	5000	88	166	377	0	1	0	assets/clues/IconClueE02.png
+8308		5	专类总账	音像文件类藏品的总价值为{0}。	音像文件类藏品的总价值为?	8	2|3|4	stat_filtered	900	2600	5000	88	166	377	0	1	0	assets/clues/IconClueE02.png
+8309		5	专类总账	收藏纪念类藏品的总价值为{0}。	收藏纪念类藏品的总价值为?	8	2|3|5	stat_filtered	900	2600	5000	88	165	377	0	1	0	assets/clues/IconClueE02.png
+8310		5	专类总账	服饰日用类藏品的总价值为{0}。	服饰日用类藏品的总价值为?	8	2|3|6	stat_filtered	900	2600	5000	88	165	377	0	1	0	assets/clues/IconClueE02.png
+8311		5	专类总账	工业物资藏品的总价值为{0}。	工业物资藏品的总价值为?	8	2|3|2	stat_filtered	900	2600	5000	87	165	377	0	1	0	assets/clues/IconClueE02.png
+8401		5	顶阶估价	随机1件最高品质藏品的价值为{0}。	随机1件最高品质藏品的价值为?	8	2|6|1	stat_single_sample	900	2600	5000	87	165	377	0	1	0	assets/clues/IconClueE02.png
+8402		3	巨物估价	随机1件占格最多藏品的价值为{0}。	随机1件占格最多藏品的价值为?	8	2|7|1	stat_single_sample	700	1800	3000	1227	1432	1063	0	1	0	assets/clues/IconClueC02.png
+8502		4	紫色均价	所有A级藏品的平均单件价值为{0}。	所有A级藏品的平均单件价值为?	8	5|2|3	stat_filtered	800	2200	4000	122	156	189	0	1	0	assets/clues/IconClueD02.png
+8503		5	金色均价	所有S级藏品的平均单件价值为{0}。	所有S级藏品的平均单件价值为?	8	5|2|4	stat_filtered	900	2600	5000	89	167	378	0	1	0	assets/clues/IconClueE02.png
+8504		6	红色均价	所有Z级藏品的平均单件价值为{0}。	所有Z级藏品的平均单件价值为?	8	5|2|5	stat_filtered	1000	3000	6000	30	74	180	0	1	1	assets/clues/IconClueF02.png
+8509		4	专类均价	战术装备类藏品的平均单件价值为{0}。	战术装备类藏品的平均单件价值为?	8	5|3|1	stat_filtered	800	2200	4000	489	625	756	0	1	0	assets/clues/IconClueD02.png
+8510		4	专类均价	工业物资藏品的平均单件价值为{0}。	工业物资藏品的平均单件价值为?	8	5|3|2	stat_filtered	800	2200	4000	489	625	756	0	1	0	assets/clues/IconClueD02.png
+8511		4	专类均价	珠宝饰品类藏品的平均单件价值为{0}。	珠宝饰品类藏品的平均单件价值为?	8	5|3|3	stat_filtered	800	2200	4000	489	625	756	0	1	0	assets/clues/IconClueD02.png
+8512		4	专类均价	音像文件类藏品的平均单件价值为{0}。	音像文件类藏品的平均单件价值为?	8	5|3|4	stat_filtered	800	2200	4000	489	624	756	0	1	0	assets/clues/IconClueD02.png
+8513		4	专类均价	收藏纪念类藏品的平均单件价值为{0}。	收藏纪念类藏品的平均单件价值为?	8	5|3|5	stat_filtered	800	2200	4000	488	624	756	0	1	0	assets/clues/IconClueD02.png
+8514		4	专类均价	服饰日用类藏品的平均单件价值为{0}。	服饰日用类藏品的平均单件价值为?	8	5|3|6	stat_filtered	800	2200	4000	488	624	756	0	1	0	assets/clues/IconClueD02.png
+8515		4	定格估价·一格	所有占格恰好为1格的藏品，其平均单件价值为{0}。	所有占格恰好为1格的藏品，其平均单件价值为?	8	5|5|1	stat_filtered	800	2200	4000	488	624	756	0	1	0	assets/clues/IconClueD02.png
+8516		4	定格估价·两格	所有占格恰好为2格的藏品，其平均单件价值为{0}。	所有占格恰好为2格的藏品，其平均单件价值为?	8	5|5|2	stat_filtered	800	2200	4000	488	624	756	0	1	0	assets/clues/IconClueD02.png
+8518		4	定格估价·四格	所有占格恰好为4格的藏品，其平均单件价值为{0}。	所有占格恰好为4格的藏品，其平均单件价值为?	8	5|5|4	stat_filtered	800	2200	4000	488	624	756	0	1	0	assets/clues/IconClueD02.png
+8519		4	定格估价·六格	所有占格恰好为6格的藏品，其平均单件价值为{0}。	所有占格恰好为6格的藏品，其平均单件价值为?	8	5|5|6	stat_filtered	800	2200	4000	488	624	756	0	1	0	assets/clues/IconClueD02.png
+14001	14	4	顶阶寻踪	随机显示1件最高品质藏品的轮廓。	随机显示1件最高品质藏品的轮廓。	14	1|1	reveal_extremum_item	800	2200	4000	1095	1924	2625	1	0	0	assets/clues/IconClueD07.png
+14002	14	6	顶阶现身	随机显示1件最高品质的藏品的完整信息。	随机显示1件最高品质的藏品的完整信息。	14	4|1	reveal_extremum_item	1000	3000	6000	139	418	1117	1	0	1	assets/clues/IconClueF06.png
+15001	15	2	巨物寻踪	随机显示1件占格最多藏品的轮廓。	随机显示1件占格最多藏品的轮廓。	15	1|1	reveal_extremum_item	600	1400	2000	812	621	292	1	0	0	assets/clues/IconClueB07.png
+15002	15	3	巨物鉴品	随机显示1件占格最多藏品的品质。	随机显示1件占格最多藏品的品质。	15	2|1	reveal_extremum_item	700	1800	3000	253	407	340	1	0	0	assets/clues/IconClueC05.png
+15003	15	4	巨物现身	随机显示1件占格最多的藏品的完整信息。	随机显示1件占格最多的藏品的完整信息。	15	4|1	reveal_extremum_item	800	2200	4000	296	519	707	1	0	0	assets/clues/IconClueD06.png
+15004	15	3	最大占格·品质和轮廓	随机显示1件占格最多藏品的品质和轮廓。	随机显示1件占格最多藏品的品质和轮廓。	15	3|1	reveal_extremum_item	700	1800	3000	253	406	340	1	0	0	assets/clues/IconClueC06.png
+15005	15	2	最大占格·类型	随机显示1件占格最多藏品的品类。	随机显示1件占格最多藏品的品类。	15	5|1	reveal_extremum_item	600	1400	2000	812	620	292	1	0	0	assets/clues/IconClueB05.png
+15006		3	最大占格·轮廓和类型	随机显示1件占格最多藏品的轮廓和品类。	随机显示1件占格最多藏品的轮廓和品类。	15	6|1	reveal_extremum_item	700	1800	3000	253	406	340	1	0	0	assets/clues/IconClueC07.png
+15007		4	最大占格·轮廓、品质和类型	随机显示1件占格最多藏品的轮廓、品质和品类。	随机显示1件占格最多藏品的轮廓、品质和品类。	15	7|1	reveal_extremum_item	800	2200	4000	295	518	706	1	0	0	assets/clues/IconClueD06.png
+15008		3	最大占格·品质和类型	随机显示1件占格最多藏品的品质和品类。	随机显示1件占格最多藏品的品质和品类。	15	8|1	reveal_extremum_item	700	1800	3000	253	406	339	1	0	0	assets/clues/IconClueC05.png
+16001	16	6	头筹现身	随机显示1件最高价值的藏品的完整信息。	随机显示1件最高价值的藏品的完整信息。	16	4|1	reveal_extremum_item	1000	3000	6000	10	33	93	1	0	1	assets/clues/IconClueF06.png
+16002	16	4	最高价值·轮廓	随机显示1件最高价值藏品的轮廓。	随机显示1件最高价值藏品的轮廓。	16	1|1	reveal_extremum_item	800	2200	4000	148	259	354	1	0	0	assets/clues/IconClueD07.png
+16003	16	5	最高价值·品质	随机显示1件最高价值藏品的品质。	随机显示1件最高价值藏品的品质。	16	2|1	reveal_extremum_item	900	2600	5000	26	65	166	1	0	0	assets/clues/IconClueE05.png
+16004	16	5	最高价值·品质和轮廓	随机显示1件最高价值藏品的品质和轮廓。	随机显示1件最高价值藏品的品质和轮廓。	16	3|1	reveal_extremum_item	900	2600	5000	25	65	166	1	0	0	assets/clues/IconClueE06.png
+16005	16	4	最高价值·类型	随机显示1件最高价值藏品的品类。	随机显示1件最高价值藏品的品类。	16	5|1	reveal_extremum_item	800	2200	4000	147	259	353	1	0	0	assets/clues/IconClueD05.png
+16006		5	最高价值·轮廓和类型	随机显示1件最高价值藏品的轮廓和品类。	随机显示1件最高价值藏品的轮廓和品类。	16	6|1	reveal_extremum_item	900	2600	5000	25	65	166	1	0	0	assets/clues/IconClueE07.png
+16007		6	最高价值·轮廓、品质和类型	随机显示1件最高价值藏品的轮廓、品质和品类。	随机显示1件最高价值藏品的轮廓、品质和品类。	16	7|1	reveal_extremum_item	1000	3000	6000	9	33	92	1	0	1	assets/clues/IconClueF06.png
+16008		5	最高价值·品质和类型	随机显示1件最高价值藏品的品质和品类。	随机显示1件最高价值藏品的品质和品类。	16	8|1	reveal_extremum_item	900	2600	5000	25	65	165	1	0	0	assets/clues/IconClueE05.png

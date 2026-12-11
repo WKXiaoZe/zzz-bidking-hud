@@ -1,0 +1,6490 @@
+{
+  "clues": [
+    {
+      "clue_id": 1001,
+      "group_id": 1,
+      "star": 6,
+      "name_cn": "全库透视",
+      "desc_template_cn": "显示所有藏品的轮廓。",
+      "preview_desc_cn": "显示所有藏品的轮廓。",
+      "rule_type_id": 1,
+      "rule_expr": "1",
+      "rule_parsed": {
+        "kind": "reveal_all",
+        "target": "all_items",
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 5,
+          "base_share": 5e-05
+        },
+        "stage_2": {
+          "weight": 15,
+          "base_share": 0.00015
+        },
+        "stage_3": {
+          "weight": 40,
+          "base_share": 0.0004
+        }
+      },
+      "icon_path": "assets/clues/IconClueF07.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 1002,
+      "group_id": 1,
+      "star": 6,
+      "name_cn": "明镜之眼",
+      "desc_template_cn": "显示所有藏品的品质。",
+      "preview_desc_cn": "显示所有藏品的品质。",
+      "rule_type_id": 1,
+      "rule_expr": "2",
+      "rule_parsed": {
+        "kind": "reveal_all",
+        "target": "all_items",
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 5,
+          "base_share": 5e-05
+        },
+        "stage_2": {
+          "weight": 15,
+          "base_share": 0.00015
+        },
+        "stage_3": {
+          "weight": 40,
+          "base_share": 0.0004
+        }
+      },
+      "icon_path": "assets/clues/IconClueF05.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2001,
+      "group_id": 2,
+      "star": 3,
+      "name_cn": "随机抽检·一件",
+      "desc_template_cn": "随机显示1件藏品的完整信息。",
+      "preview_desc_cn": "随机显示1件藏品的完整信息。",
+      "rule_type_id": 2,
+      "rule_expr": "4|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 956,
+          "base_share": 0.00956
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1284,
+          "base_share": 0.01284
+        }
+      },
+      "icon_path": "assets/clues/IconClueC06.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2002,
+      "group_id": 2,
+      "star": 4,
+      "name_cn": "随机抽检·两件",
+      "desc_template_cn": "随机显示2件藏品的完整信息。",
+      "preview_desc_cn": "随机显示2件藏品的完整信息。",
+      "rule_type_id": 2,
+      "rule_expr": "4|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 503,
+          "base_share": 0.00503
+        },
+        "stage_2": {
+          "weight": 882,
+          "base_share": 0.00882
+        },
+        "stage_3": {
+          "weight": 1202,
+          "base_share": 0.01202
+        }
+      },
+      "icon_path": "assets/clues/IconClueD06.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2003,
+      "group_id": 2,
+      "star": 5,
+      "name_cn": "随机抽检·三件",
+      "desc_template_cn": "随机显示3件藏品的完整信息。",
+      "preview_desc_cn": "随机显示3件藏品的完整信息。",
+      "rule_type_id": 2,
+      "rule_expr": "4|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 157,
+          "base_share": 0.00157
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1026,
+          "base_share": 0.01026
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2004,
+      "group_id": 2,
+      "star": 6,
+      "name_cn": "随机抽检·四件",
+      "desc_template_cn": "随机显示4件藏品的完整信息。",
+      "preview_desc_cn": "随机显示4件藏品的完整信息。",
+      "rule_type_id": 2,
+      "rule_expr": "4|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 30,
+          "base_share": 0.0003
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 286,
+          "base_share": 0.00286
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2005,
+      "group_id": 2,
+      "star": 6,
+      "name_cn": "随机抽检·五件",
+      "desc_template_cn": "随机显示5件藏品的完整信息。",
+      "preview_desc_cn": "随机显示5件藏品的完整信息。",
+      "rule_type_id": 2,
+      "rule_expr": "4|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 30,
+          "base_share": 0.0003
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 286,
+          "base_share": 0.00286
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2006,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机抽检·六件",
+      "desc_template_cn": "随机显示6件藏品的完整信息。",
+      "preview_desc_cn": "随机显示6件藏品的完整信息。",
+      "rule_type_id": 2,
+      "rule_expr": "4|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 30,
+          "base_share": 0.0003
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 286,
+          "base_share": 0.00286
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2101,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "品质鉴别·一件",
+      "desc_template_cn": "随机显示1件藏品的品质。",
+      "preview_desc_cn": "随机显示1件藏品的品质。",
+      "rule_type_id": 2,
+      "rule_expr": "2|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 2762,
+          "base_share": 0.02762
+        },
+        "stage_2": {
+          "weight": 2110,
+          "base_share": 0.0211
+        },
+        "stage_3": {
+          "weight": 994,
+          "base_share": 0.00994
+        }
+      },
+      "icon_path": "assets/clues/IconClueB05.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 2102,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "宝光双鉴",
+      "desc_template_cn": "随机显示2件藏品的品质。",
+      "preview_desc_cn": "随机显示2件藏品的品质。",
+      "rule_type_id": 2,
+      "rule_expr": "2|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 956,
+          "base_share": 0.00956
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1284,
+          "base_share": 0.01284
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2103,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "品质鉴别·三件",
+      "desc_template_cn": "随机显示3件藏品的品质。",
+      "preview_desc_cn": "随机显示3件藏品的品质。",
+      "rule_type_id": 2,
+      "rule_expr": "2|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 882,
+          "base_share": 0.00882
+        },
+        "stage_3": {
+          "weight": 1202,
+          "base_share": 0.01202
+        }
+      },
+      "icon_path": "assets/clues/IconClueD05.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2104,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "宝光四鉴",
+      "desc_template_cn": "随机显示4件藏品的品质。",
+      "preview_desc_cn": "随机显示4件藏品的品质。",
+      "rule_type_id": 2,
+      "rule_expr": "2|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 157,
+          "base_share": 0.00157
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1026,
+          "base_share": 0.01026
+        }
+      },
+      "icon_path": "assets/clues/IconClueE05.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2105,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "品质鉴别·五件",
+      "desc_template_cn": "随机显示5件藏品的品质。",
+      "preview_desc_cn": "随机显示5件藏品的品质。",
+      "rule_type_id": 2,
+      "rule_expr": "2|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 157,
+          "base_share": 0.00157
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE05.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2106,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "宝光六鉴",
+      "desc_template_cn": "随机显示6件藏品的品质。",
+      "preview_desc_cn": "随机显示6件藏品的品质。",
+      "rule_type_id": 2,
+      "rule_expr": "2|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 30,
+          "base_share": 0.0003
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 286,
+          "base_share": 0.00286
+        }
+      },
+      "icon_path": "assets/clues/IconClueF05.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2201,
+      "group_id": null,
+      "star": 1,
+      "name_cn": "轮廓扫描·一件",
+      "desc_template_cn": "随机显示1件藏品的轮廓。",
+      "preview_desc_cn": "随机显示1件藏品的轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "1|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 500,
+        "stage_2": 1000,
+        "stage_3": 1000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 500,
+        "stage_2": 1000,
+        "stage_3": 1000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 12500,
+          "base_share": 0.125
+        },
+        "stage_2": {
+          "weight": 5000,
+          "base_share": 0.05
+        },
+        "stage_3": {
+          "weight": 1500,
+          "base_share": 0.015
+        }
+      },
+      "icon_path": "assets/clues/IconClueA07.png",
+      "card_bg_icon_path": "assets/clues/IconClueA01.png"
+    },
+    {
+      "clue_id": 2202,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "轮廓扫描·二件",
+      "desc_template_cn": "随机显示2件藏品的轮廓。",
+      "preview_desc_cn": "随机显示2件藏品的轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "1|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 2762,
+          "base_share": 0.02762
+        },
+        "stage_2": {
+          "weight": 2110,
+          "base_share": 0.0211
+        },
+        "stage_3": {
+          "weight": 994,
+          "base_share": 0.00994
+        }
+      },
+      "icon_path": "assets/clues/IconClueB07.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 2203,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "轮廓扫描·三件",
+      "desc_template_cn": "随机显示3件藏品的轮廓。",
+      "preview_desc_cn": "随机显示3件藏品的轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "1|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 956,
+          "base_share": 0.00956
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1284,
+          "base_share": 0.01284
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2204,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "四象窥影",
+      "desc_template_cn": "随机显示4件藏品的轮廓。",
+      "preview_desc_cn": "随机显示4件藏品的轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "1|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 882,
+          "base_share": 0.00882
+        },
+        "stage_3": {
+          "weight": 1202,
+          "base_share": 0.01202
+        }
+      },
+      "icon_path": "assets/clues/IconClueD07.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2205,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "轮廓扫描·五件",
+      "desc_template_cn": "随机显示5件藏品的轮廓。",
+      "preview_desc_cn": "随机显示5件藏品的轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "1|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 157,
+          "base_share": 0.00157
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE07.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2206,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "轮廓扫描·六件",
+      "desc_template_cn": "随机显示6件藏品的轮廓。",
+      "preview_desc_cn": "随机显示6件藏品的轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "1|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 157,
+          "base_share": 0.00157
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE07.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2301,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "随机1件·品质和轮廓",
+      "desc_template_cn": "随机显示1件藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示1件藏品的品质和轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "3|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 956,
+          "base_share": 0.00956
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1284,
+          "base_share": 0.01284
+        }
+      },
+      "icon_path": "assets/clues/IconClueC06.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2302,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机2件·品质和轮廓",
+      "desc_template_cn": "随机显示2件藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示2件藏品的品质和轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "3|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1202,
+          "base_share": 0.01202
+        }
+      },
+      "icon_path": "assets/clues/IconClueD06.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2303,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "随机3件·品质和轮廓",
+      "desc_template_cn": "随机显示3件藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示3件藏品的品质和轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "3|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2304,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "随机4件·品质和轮廓",
+      "desc_template_cn": "随机显示4件藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示4件藏品的品质和轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "3|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_2": {
+          "weight": 402,
+          "base_share": 0.00402
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2305,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机5件·品质和轮廓",
+      "desc_template_cn": "随机显示5件藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示5件藏品的品质和轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "3|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2306,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机6件·品质和轮廓",
+      "desc_template_cn": "随机显示6件藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示6件藏品的品质和轮廓。",
+      "rule_type_id": 2,
+      "rule_expr": "3|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2401,
+      "group_id": null,
+      "star": 1,
+      "name_cn": "随机1件·类型",
+      "desc_template_cn": "随机显示1件藏品的品类。",
+      "preview_desc_cn": "随机显示1件藏品的品类。",
+      "rule_type_id": 2,
+      "rule_expr": "5|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 500,
+        "stage_2": 1000,
+        "stage_3": 1000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 500,
+        "stage_2": 1000,
+        "stage_3": 1000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 12500,
+          "base_share": 0.125
+        },
+        "stage_2": {
+          "weight": 5000,
+          "base_share": 0.05
+        },
+        "stage_3": {
+          "weight": 1500,
+          "base_share": 0.015
+        }
+      },
+      "icon_path": "assets/clues/IconClueA05.png",
+      "card_bg_icon_path": "assets/clues/IconClueA01.png"
+    },
+    {
+      "clue_id": 2402,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "随机2件·类型",
+      "desc_template_cn": "随机显示2件藏品的品类。",
+      "preview_desc_cn": "随机显示2件藏品的品类。",
+      "rule_type_id": 2,
+      "rule_expr": "5|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 2762,
+          "base_share": 0.02762
+        },
+        "stage_2": {
+          "weight": 2110,
+          "base_share": 0.0211
+        },
+        "stage_3": {
+          "weight": 993,
+          "base_share": 0.00993
+        }
+      },
+      "icon_path": "assets/clues/IconClueB05.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 2403,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "随机3件·类型",
+      "desc_template_cn": "随机显示3件藏品的品类。",
+      "preview_desc_cn": "随机显示3件藏品的品类。",
+      "rule_type_id": 2,
+      "rule_expr": "5|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 2761,
+          "base_share": 0.02761
+        },
+        "stage_2": {
+          "weight": 2109,
+          "base_share": 0.02109
+        },
+        "stage_3": {
+          "weight": 993,
+          "base_share": 0.00993
+        }
+      },
+      "icon_path": "assets/clues/IconClueB05.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 2404,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "随机4件·类型",
+      "desc_template_cn": "随机显示4件藏品的品类。",
+      "preview_desc_cn": "随机显示4件藏品的品类。",
+      "rule_type_id": 2,
+      "rule_expr": "5|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 955,
+          "base_share": 0.00955
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1284,
+          "base_share": 0.01284
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2405,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "随机5件·类型",
+      "desc_template_cn": "随机显示5件藏品的品类。",
+      "preview_desc_cn": "随机显示5件藏品的品类。",
+      "rule_type_id": 2,
+      "rule_expr": "5|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 955,
+          "base_share": 0.00955
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1284,
+          "base_share": 0.01284
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2406,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机6件·类型",
+      "desc_template_cn": "随机显示6件藏品的品类。",
+      "preview_desc_cn": "随机显示6件藏品的品类。",
+      "rule_type_id": 2,
+      "rule_expr": "5|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1202,
+          "base_share": 0.01202
+        }
+      },
+      "icon_path": "assets/clues/IconClueD05.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2501,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "随机1件·轮廓和类型",
+      "desc_template_cn": "随机显示1件藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示1件藏品的轮廓和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "6|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 2761,
+          "base_share": 0.02761
+        },
+        "stage_2": {
+          "weight": 2109,
+          "base_share": 0.02109
+        },
+        "stage_3": {
+          "weight": 993,
+          "base_share": 0.00993
+        }
+      },
+      "icon_path": "assets/clues/IconClueB07.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 2502,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "随机2件·轮廓和类型",
+      "desc_template_cn": "随机显示2件藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示2件藏品的轮廓和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "6|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 955,
+          "base_share": 0.00955
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1283,
+          "base_share": 0.01283
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2503,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机3件·轮廓和类型",
+      "desc_template_cn": "随机显示3件藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示3件藏品的轮廓和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "6|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1202,
+          "base_share": 0.01202
+        }
+      },
+      "icon_path": "assets/clues/IconClueD07.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2504,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机4件·轮廓和类型",
+      "desc_template_cn": "随机显示4件藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示4件藏品的轮廓和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "6|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1201,
+          "base_share": 0.01201
+        }
+      },
+      "icon_path": "assets/clues/IconClueD07.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2505,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "随机5件·轮廓和类型",
+      "desc_template_cn": "随机显示5件藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示5件藏品的轮廓和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "6|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_2": {
+          "weight": 401,
+          "base_share": 0.00401
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE07.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2506,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机6件·轮廓和类型",
+      "desc_template_cn": "随机显示6件藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示6件藏品的轮廓和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "6|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF07.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2601,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "随机1件·轮廓、品质和类型",
+      "desc_template_cn": "随机显示1件藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示1件藏品的轮廓、品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "7|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 955,
+          "base_share": 0.00955
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1283,
+          "base_share": 0.01283
+        }
+      },
+      "icon_path": "assets/clues/IconClueC06.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2602,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机2件·轮廓、品质和类型",
+      "desc_template_cn": "随机显示2件藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示2件藏品的轮廓、品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "7|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1201,
+          "base_share": 0.01201
+        }
+      },
+      "icon_path": "assets/clues/IconClueD06.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2603,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "随机3件·轮廓、品质和类型",
+      "desc_template_cn": "随机显示3件藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示3件藏品的轮廓、品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "7|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_2": {
+          "weight": 401,
+          "base_share": 0.00401
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2604,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机4件·轮廓、品质和类型",
+      "desc_template_cn": "随机显示4件藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示4件藏品的轮廓、品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "7|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2605,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机5件·轮廓、品质和类型",
+      "desc_template_cn": "随机显示5件藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示5件藏品的轮廓、品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "7|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2606,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机6件·轮廓、品质和类型",
+      "desc_template_cn": "随机显示6件藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示6件藏品的轮廓、品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "7|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 2701,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "随机1件·品质和类型",
+      "desc_template_cn": "随机显示1件藏品的品质和品类。",
+      "preview_desc_cn": "随机显示1件藏品的品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "8|1",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 1,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 955,
+          "base_share": 0.00955
+        },
+        "stage_2": {
+          "weight": 1535,
+          "base_share": 0.01535
+        },
+        "stage_3": {
+          "weight": 1283,
+          "base_share": 0.01283
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 2702,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机2件·品质和类型",
+      "desc_template_cn": "随机显示2件藏品的品质和品类。",
+      "preview_desc_cn": "随机显示2件藏品的品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "8|2",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 2,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1201,
+          "base_share": 0.01201
+        }
+      },
+      "icon_path": "assets/clues/IconClueD05.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2703,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "随机3件·品质和类型",
+      "desc_template_cn": "随机显示3件藏品的品质和品类。",
+      "preview_desc_cn": "随机显示3件藏品的品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "8|3",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 3,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 502,
+          "base_share": 0.00502
+        },
+        "stage_2": {
+          "weight": 881,
+          "base_share": 0.00881
+        },
+        "stage_3": {
+          "weight": 1201,
+          "base_share": 0.01201
+        }
+      },
+      "icon_path": "assets/clues/IconClueD05.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 2704,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "随机4件·品质和类型",
+      "desc_template_cn": "随机显示4件藏品的品质和品类。",
+      "preview_desc_cn": "随机显示4件藏品的品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "8|4",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 4,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_2": {
+          "weight": 401,
+          "base_share": 0.00401
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE05.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2705,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "随机5件·品质和类型",
+      "desc_template_cn": "随机显示5件藏品的品质和品类。",
+      "preview_desc_cn": "随机显示5件藏品的品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "8|5",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 5,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_2": {
+          "weight": 401,
+          "base_share": 0.00401
+        },
+        "stage_3": {
+          "weight": 1025,
+          "base_share": 0.01025
+        }
+      },
+      "icon_path": "assets/clues/IconClueE05.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 2706,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "随机6件·品质和类型",
+      "desc_template_cn": "随机显示6件藏品的品质和品类。",
+      "preview_desc_cn": "随机显示6件藏品的品质和品类。",
+      "rule_type_id": 2,
+      "rule_expr": "8|6",
+      "rule_parsed": {
+        "kind": "reveal_random_items",
+        "target": "random_items",
+        "count": 6,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 102,
+          "base_share": 0.00102
+        },
+        "stage_3": {
+          "weight": 285,
+          "base_share": 0.00285
+        }
+      },
+      "icon_path": "assets/clues/IconClueF05.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 3001,
+      "group_id": 3,
+      "star": 2,
+      "name_cn": "翠光显形",
+      "desc_template_cn": "显示所有C级藏品的轮廓。",
+      "preview_desc_cn": "显示所有C级藏品的轮廓。",
+      "rule_type_id": 3,
+      "rule_expr": "3|1",
+      "rule_parsed": {
+        "kind": "reveal_by_rarity",
+        "target": "all_items_of_rarity",
+        "rarity_id": 1,
+        "rarity_code": "C",
+        "reveal_fields": [
+          "shape",
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 571,
+          "base_share": 0.00571
+        },
+        "stage_2": {
+          "weight": 436,
+          "base_share": 0.00436
+        },
+        "stage_3": {
+          "weight": 205,
+          "base_share": 0.00205
+        }
+      },
+      "icon_path": "assets/clues/IconClueB06.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 3002,
+      "group_id": 3,
+      "star": 3,
+      "name_cn": "蓝光显形",
+      "desc_template_cn": "显示所有B级藏品的轮廓。",
+      "preview_desc_cn": "显示所有B级藏品的轮廓。",
+      "rule_type_id": 3,
+      "rule_expr": "3|2",
+      "rule_parsed": {
+        "kind": "reveal_by_rarity",
+        "target": "all_items_of_rarity",
+        "rarity_id": 2,
+        "rarity_code": "B",
+        "reveal_fields": [
+          "shape",
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 142,
+          "base_share": 0.00142
+        },
+        "stage_2": {
+          "weight": 227,
+          "base_share": 0.00227
+        },
+        "stage_3": {
+          "weight": 190,
+          "base_share": 0.0019
+        }
+      },
+      "icon_path": "assets/clues/IconClueC06.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 3003,
+      "group_id": 3,
+      "star": 4,
+      "name_cn": "紫色鉴影",
+      "desc_template_cn": "显示所有A级藏品的轮廓。",
+      "preview_desc_cn": "显示所有A级藏品的轮廓。",
+      "rule_type_id": 3,
+      "rule_expr": "3|3",
+      "rule_parsed": {
+        "kind": "reveal_by_rarity",
+        "target": "all_items_of_rarity",
+        "rarity_id": 3,
+        "rarity_code": "A",
+        "reveal_fields": [
+          "shape",
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 82,
+          "base_share": 0.00082
+        },
+        "stage_2": {
+          "weight": 144,
+          "base_share": 0.00144
+        },
+        "stage_3": {
+          "weight": 197,
+          "base_share": 0.00197
+        }
+      },
+      "icon_path": "assets/clues/IconClueD06.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 3004,
+      "group_id": 3,
+      "star": 5,
+      "name_cn": "金色鉴影",
+      "desc_template_cn": "显示所有S级藏品的轮廓。",
+      "preview_desc_cn": "显示所有S级藏品的轮廓。",
+      "rule_type_id": 3,
+      "rule_expr": "3|4",
+      "rule_parsed": {
+        "kind": "reveal_by_rarity",
+        "target": "all_items_of_rarity",
+        "rarity_id": 4,
+        "rarity_code": "S",
+        "reveal_fields": [
+          "shape",
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 38,
+          "base_share": 0.00038
+        },
+        "stage_2": {
+          "weight": 98,
+          "base_share": 0.00098
+        },
+        "stage_3": {
+          "weight": 251,
+          "base_share": 0.00251
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 3005,
+      "group_id": 3,
+      "star": 6,
+      "name_cn": "红色鉴影",
+      "desc_template_cn": "显示所有Z级藏品的轮廓。",
+      "preview_desc_cn": "显示所有Z级藏品的轮廓。",
+      "rule_type_id": 3,
+      "rule_expr": "3|5",
+      "rule_parsed": {
+        "kind": "reveal_by_rarity",
+        "target": "all_items_of_rarity",
+        "rarity_id": 5,
+        "rarity_code": "Z",
+        "reveal_fields": [
+          "shape",
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 48,
+          "base_share": 0.00048
+        },
+        "stage_2": {
+          "weight": 203,
+          "base_share": 0.00203
+        },
+        "stage_3": {
+          "weight": 598,
+          "base_share": 0.00598
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 5001,
+      "group_id": 5,
+      "star": 3,
+      "name_cn": "品类探光·一类",
+      "desc_template_cn": "已揭示{0}品类下全部藏品的品质与品类信息。",
+      "preview_desc_cn": "随机选择1种品类，显示所选品类全部藏品的品质。",
+      "rule_type_id": 5,
+      "rule_expr": "8|1",
+      "rule_parsed": {
+        "kind": "reveal_random_categories",
+        "target": "all_items_in_random_categories",
+        "category_count": 1,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 709,
+          "base_share": 0.00709
+        },
+        "stage_2": {
+          "weight": 1138,
+          "base_share": 0.01138
+        },
+        "stage_3": {
+          "weight": 952,
+          "base_share": 0.00952
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 5002,
+      "group_id": 5,
+      "star": 4,
+      "name_cn": "品类探光·两类",
+      "desc_template_cn": "已揭示{0}、{1}品类下全部藏品的品质与品类信息。",
+      "preview_desc_cn": "随机选择2种品类，显示所选品类全部藏品的品质。",
+      "rule_type_id": 5,
+      "rule_expr": "8|2",
+      "rule_parsed": {
+        "kind": "reveal_random_categories",
+        "target": "all_items_in_random_categories",
+        "category_count": 2,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 383,
+          "base_share": 0.00383
+        },
+        "stage_2": {
+          "weight": 673,
+          "base_share": 0.00673
+        },
+        "stage_3": {
+          "weight": 919,
+          "base_share": 0.00919
+        }
+      },
+      "icon_path": "assets/clues/IconClueD05.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 5004,
+      "group_id": 5,
+      "star": 5,
+      "name_cn": "品类开箱",
+      "desc_template_cn": "已揭示{0}品类下全部藏品的完整信息。",
+      "preview_desc_cn": "随机选择1种品类，显示该品类的所有藏品的完整信息。",
+      "rule_type_id": 5,
+      "rule_expr": "4|1",
+      "rule_parsed": {
+        "kind": "reveal_random_categories",
+        "target": "all_items_in_random_categories",
+        "category_count": 1,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 95,
+          "base_share": 0.00095
+        },
+        "stage_2": {
+          "weight": 245,
+          "base_share": 0.00245
+        },
+        "stage_3": {
+          "weight": 628,
+          "base_share": 0.00628
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 7001,
+      "group_id": 7,
+      "star": 4,
+      "name_cn": "专类鉴影",
+      "desc_template_cn": "显示珠宝饰品类藏品的轮廓。",
+      "preview_desc_cn": "显示珠宝饰品类藏品的轮廓。",
+      "rule_type_id": 7,
+      "rule_expr": "6|3|1|1",
+      "rule_parsed": {
+        "kind": "reveal_fixed_category",
+        "target": "items_of_category",
+        "category_id": 3,
+        "fraction": [
+          1,
+          1
+        ],
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 548,
+          "base_share": 0.00548
+        },
+        "stage_2": {
+          "weight": 962,
+          "base_share": 0.00962
+        },
+        "stage_3": {
+          "weight": 1313,
+          "base_share": 0.01313
+        }
+      },
+      "icon_path": "assets/clues/IconClueD07.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 7002,
+      "group_id": 7,
+      "star": 3,
+      "name_cn": "专类鉴影",
+      "desc_template_cn": "显示战术装备类藏品的轮廓。",
+      "preview_desc_cn": "显示战术装备类藏品的轮廓。",
+      "rule_type_id": 7,
+      "rule_expr": "6|1|1|1",
+      "rule_parsed": {
+        "kind": "reveal_fixed_category",
+        "target": "items_of_category",
+        "category_id": 1,
+        "fraction": [
+          1,
+          1
+        ],
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 709,
+          "base_share": 0.00709
+        },
+        "stage_2": {
+          "weight": 1137,
+          "base_share": 0.01137
+        },
+        "stage_3": {
+          "weight": 952,
+          "base_share": 0.00952
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 7003,
+      "group_id": 7,
+      "star": 5,
+      "name_cn": "专类鉴影",
+      "desc_template_cn": "显示收藏纪念类藏品的轮廓。",
+      "preview_desc_cn": "显示收藏纪念类藏品的轮廓。",
+      "rule_type_id": 7,
+      "rule_expr": "6|5|1|1",
+      "rule_parsed": {
+        "kind": "reveal_fixed_category",
+        "target": "items_of_category",
+        "category_id": 5,
+        "fraction": [
+          1,
+          1
+        ],
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 190,
+          "base_share": 0.0019
+        },
+        "stage_2": {
+          "weight": 491,
+          "base_share": 0.00491
+        },
+        "stage_3": {
+          "weight": 1255,
+          "base_share": 0.01255
+        }
+      },
+      "icon_path": "assets/clues/IconClueE07.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 7004,
+      "group_id": 7,
+      "star": 3,
+      "name_cn": "专类鉴影",
+      "desc_template_cn": "显示音像文件类藏品的轮廓。",
+      "preview_desc_cn": "显示音像文件类藏品的轮廓。",
+      "rule_type_id": 7,
+      "rule_expr": "6|4|1|1",
+      "rule_parsed": {
+        "kind": "reveal_fixed_category",
+        "target": "items_of_category",
+        "category_id": 4,
+        "fraction": [
+          1,
+          1
+        ],
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 709,
+          "base_share": 0.00709
+        },
+        "stage_2": {
+          "weight": 1137,
+          "base_share": 0.01137
+        },
+        "stage_3": {
+          "weight": 952,
+          "base_share": 0.00952
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 7005,
+      "group_id": 7,
+      "star": 3,
+      "name_cn": "专类鉴影",
+      "desc_template_cn": "显示工业物资藏品的轮廓。",
+      "preview_desc_cn": "显示工业物资藏品的轮廓。",
+      "rule_type_id": 7,
+      "rule_expr": "6|2|1|1",
+      "rule_parsed": {
+        "kind": "reveal_fixed_category",
+        "target": "items_of_category",
+        "category_id": 2,
+        "fraction": [
+          1,
+          1
+        ],
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 709,
+          "base_share": 0.00709
+        },
+        "stage_2": {
+          "weight": 1137,
+          "base_share": 0.01137
+        },
+        "stage_3": {
+          "weight": 952,
+          "base_share": 0.00952
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 7006,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "专类鉴影",
+      "desc_template_cn": "显示服饰日用类藏品的轮廓。",
+      "preview_desc_cn": "显示服饰日用类藏品的轮廓。",
+      "rule_type_id": 7,
+      "rule_expr": "6|6|1|1",
+      "rule_parsed": {
+        "kind": "reveal_fixed_category",
+        "target": "items_of_category",
+        "category_id": 6,
+        "fraction": [
+          1,
+          1
+        ],
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 709,
+          "base_share": 0.00709
+        },
+        "stage_2": {
+          "weight": 1137,
+          "base_share": 0.01137
+        },
+        "stage_3": {
+          "weight": 951,
+          "base_share": 0.00951
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 8001,
+      "group_id": 8,
+      "star": 2,
+      "name_cn": "顶阶探测",
+      "desc_template_cn": "本场藏品的最高品质为{0}。",
+      "preview_desc_cn": "本场藏品的最高品质为?",
+      "rule_type_id": 8,
+      "rule_expr": "6|1",
+      "rule_parsed": {
+        "kind": "stat_global",
+        "metric": "max_rarity",
+        "filter": "all_items"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 2798,
+          "base_share": 0.02798
+        },
+        "stage_2": {
+          "weight": 1553,
+          "base_share": 0.01553
+        },
+        "stage_3": {
+          "weight": 648,
+          "base_share": 0.00648
+        }
+      },
+      "icon_path": "assets/clues/IconClueB05.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 8002,
+      "group_id": 8,
+      "star": 6,
+      "name_cn": "全仓格价",
+      "desc_template_cn": "所有藏品占格每格的均价为{0}。",
+      "preview_desc_cn": "所有藏品占格每格的均价为?",
+      "rule_type_id": 8,
+      "rule_expr": "7|1",
+      "rule_parsed": {
+        "kind": "stat_global",
+        "metric": "mean_cell_value",
+        "filter": "all_items"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 29,
+          "base_share": 0.00029
+        },
+        "stage_2": {
+          "weight": 89,
+          "base_share": 0.00089
+        },
+        "stage_3": {
+          "weight": 239,
+          "base_share": 0.00239
+        }
+      },
+      "icon_path": "assets/clues/IconClueF02.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 8102,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "蓝色测绘",
+      "desc_template_cn": "所有B级藏品的总占格数为{0}格。",
+      "preview_desc_cn": "所有B级藏品的总占格数为?格。",
+      "rule_type_id": 8,
+      "rule_expr": "3|2|2",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_cells",
+        "filter": "rarity",
+        "rarity_id": 2,
+        "rarity_code": "B"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 4045,
+          "base_share": 0.04045
+        },
+        "stage_2": {
+          "weight": 4717,
+          "base_share": 0.04717
+        },
+        "stage_3": {
+          "weight": 3505,
+          "base_share": 0.03505
+        }
+      },
+      "icon_path": "assets/clues/IconClueC04.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 8103,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "紫色测绘",
+      "desc_template_cn": "所有A级藏品的总占格数为{0}格。",
+      "preview_desc_cn": "所有A级藏品的总占格数为?格。",
+      "rule_type_id": 8,
+      "rule_expr": "3|2|3",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_cells",
+        "filter": "rarity",
+        "rarity_id": 3,
+        "rarity_code": "A"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 971,
+          "base_share": 0.00971
+        },
+        "stage_2": {
+          "weight": 1242,
+          "base_share": 0.01242
+        },
+        "stage_3": {
+          "weight": 1502,
+          "base_share": 0.01502
+        }
+      },
+      "icon_path": "assets/clues/IconClueD04.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8104,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "金色测绘",
+      "desc_template_cn": "所有S级藏品的总占格数为{0}格。",
+      "preview_desc_cn": "所有S级藏品的总占格数为?格。",
+      "rule_type_id": 8,
+      "rule_expr": "3|2|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_cells",
+        "filter": "rarity",
+        "rarity_id": 4,
+        "rarity_code": "S"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 521,
+          "base_share": 0.00521
+        },
+        "stage_2": {
+          "weight": 978,
+          "base_share": 0.00978
+        },
+        "stage_3": {
+          "weight": 2220,
+          "base_share": 0.0222
+        }
+      },
+      "icon_path": "assets/clues/IconClueE04.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8105,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "红色测绘",
+      "desc_template_cn": "所有Z级藏品的总占格数为{0}格。",
+      "preview_desc_cn": "所有Z级藏品的总占格数为?格。",
+      "rule_type_id": 8,
+      "rule_expr": "3|2|5",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_cells",
+        "filter": "rarity",
+        "rarity_id": 5,
+        "rarity_code": "Z"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 196,
+          "base_share": 0.00196
+        },
+        "stage_2": {
+          "weight": 487,
+          "base_share": 0.00487
+        },
+        "stage_3": {
+          "weight": 1201,
+          "base_share": 0.01201
+        }
+      },
+      "icon_path": "assets/clues/IconClueF04.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 8106,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "顶阶量尺",
+      "desc_template_cn": "随机1件最高品质藏品的占格数为{0}格。",
+      "preview_desc_cn": "随机1件最高品质藏品的占格数为?格。",
+      "rule_type_id": 8,
+      "rule_expr": "3|6|1",
+      "rule_parsed": {
+        "kind": "stat_single_sample",
+        "metric": "sum_cells",
+        "filter": "highest_rarity_item",
+        "sample_count": 1
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 1618,
+          "base_share": 0.01618
+        },
+        "stage_2": {
+          "weight": 1886,
+          "base_share": 0.01886
+        },
+        "stage_3": {
+          "weight": 1403,
+          "base_share": 0.01403
+        }
+      },
+      "icon_path": "assets/clues/IconClueC04.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 8201,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "全仓清点",
+      "desc_template_cn": "所有藏品的总数量为{0}件。",
+      "preview_desc_cn": "所有藏品的总数量为?件。",
+      "rule_type_id": 8,
+      "rule_expr": "1|1",
+      "rule_parsed": {
+        "kind": "stat_global",
+        "metric": "count_items",
+        "filter": "all_items"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 88,
+          "base_share": 0.00088
+        },
+        "stage_2": {
+          "weight": 166,
+          "base_share": 0.00166
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE03.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8202,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "绿色清点",
+      "desc_template_cn": "所有C级藏品的总数量为{0}件。",
+      "preview_desc_cn": "所有C级藏品的总数量为?件。",
+      "rule_type_id": 8,
+      "rule_expr": "1|2|1",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "count_items",
+        "filter": "rarity",
+        "rarity_id": 1,
+        "rarity_code": "C"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 9799,
+          "base_share": 0.09799
+        },
+        "stage_2": {
+          "weight": 5444,
+          "base_share": 0.05444
+        },
+        "stage_3": {
+          "weight": 2272,
+          "base_share": 0.02272
+        }
+      },
+      "icon_path": "assets/clues/IconClueB03.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 8203,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "蓝色清点",
+      "desc_template_cn": "所有B级藏品的总数量为{0}件。",
+      "preview_desc_cn": "所有B级藏品的总数量为?件。",
+      "rule_type_id": 8,
+      "rule_expr": "1|2|2",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "count_items",
+        "filter": "rarity",
+        "rarity_id": 2,
+        "rarity_code": "B"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 4045,
+          "base_share": 0.04045
+        },
+        "stage_2": {
+          "weight": 4717,
+          "base_share": 0.04717
+        },
+        "stage_3": {
+          "weight": 3504,
+          "base_share": 0.03504
+        }
+      },
+      "icon_path": "assets/clues/IconClueC03.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 8204,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "紫色清点",
+      "desc_template_cn": "所有A级藏品的总数量为{0}件。",
+      "preview_desc_cn": "所有A级藏品的总数量为?件。",
+      "rule_type_id": 8,
+      "rule_expr": "1|2|3",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "count_items",
+        "filter": "rarity",
+        "rarity_id": 3,
+        "rarity_code": "A"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 971,
+          "base_share": 0.00971
+        },
+        "stage_2": {
+          "weight": 1241,
+          "base_share": 0.01241
+        },
+        "stage_3": {
+          "weight": 1502,
+          "base_share": 0.01502
+        }
+      },
+      "icon_path": "assets/clues/IconClueD03.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8205,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "金色清点",
+      "desc_template_cn": "所有S级藏品的总数量为{0}件。",
+      "preview_desc_cn": "所有S级藏品的总数量为?件。",
+      "rule_type_id": 8,
+      "rule_expr": "1|2|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "count_items",
+        "filter": "rarity",
+        "rarity_id": 4,
+        "rarity_code": "S"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 521,
+          "base_share": 0.00521
+        },
+        "stage_2": {
+          "weight": 977,
+          "base_share": 0.00977
+        },
+        "stage_3": {
+          "weight": 2218,
+          "base_share": 0.02218
+        }
+      },
+      "icon_path": "assets/clues/IconClueE03.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8206,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "红色清点",
+      "desc_template_cn": "所有Z级藏品的总数量为{0}件。",
+      "preview_desc_cn": "所有Z级藏品的总数量为?件。",
+      "rule_type_id": 8,
+      "rule_expr": "1|2|5",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "count_items",
+        "filter": "rarity",
+        "rarity_id": 5,
+        "rarity_code": "Z"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 196,
+          "base_share": 0.00196
+        },
+        "stage_2": {
+          "weight": 486,
+          "base_share": 0.00486
+        },
+        "stage_3": {
+          "weight": 1201,
+          "base_share": 0.01201
+        }
+      },
+      "icon_path": "assets/clues/IconClueF03.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 8301,
+      "group_id": null,
+      "star": 2,
+      "name_cn": "绿色总账",
+      "desc_template_cn": "所有C级藏品的总价值为{0}。",
+      "preview_desc_cn": "所有C级藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|2|1",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "rarity",
+        "rarity_id": 1,
+        "rarity_code": "C"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 1400,
+          "base_share": 0.014
+        },
+        "stage_2": {
+          "weight": 778,
+          "base_share": 0.00778
+        },
+        "stage_3": {
+          "weight": 324,
+          "base_share": 0.00324
+        }
+      },
+      "icon_path": "assets/clues/IconClueB02.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 8302,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "蓝色总账",
+      "desc_template_cn": "所有B级藏品的总价值为{0}。",
+      "preview_desc_cn": "所有B级藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|2|2",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "rarity",
+        "rarity_id": 2,
+        "rarity_code": "B"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 767,
+          "base_share": 0.00767
+        },
+        "stage_2": {
+          "weight": 895,
+          "base_share": 0.00895
+        },
+        "stage_3": {
+          "weight": 664,
+          "base_share": 0.00664
+        }
+      },
+      "icon_path": "assets/clues/IconClueC02.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 8303,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "紫色总账",
+      "desc_template_cn": "所有A级藏品的总价值为{0}。",
+      "preview_desc_cn": "所有A级藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|2|3",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "rarity",
+        "rarity_id": 3,
+        "rarity_code": "A"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 37,
+          "base_share": 0.00037
+        },
+        "stage_2": {
+          "weight": 47,
+          "base_share": 0.00047
+        },
+        "stage_3": {
+          "weight": 57,
+          "base_share": 0.00057
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8304,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "金色总账",
+      "desc_template_cn": "所有S级藏品的总价值为{0}。",
+      "preview_desc_cn": "所有S级藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|2|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "rarity",
+        "rarity_id": 4,
+        "rarity_code": "S"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 22,
+          "base_share": 0.00022
+        },
+        "stage_2": {
+          "weight": 42,
+          "base_share": 0.00042
+        },
+        "stage_3": {
+          "weight": 94,
+          "base_share": 0.00094
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8305,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "红色总账",
+      "desc_template_cn": "所有Z级藏品的总价值为{0}。",
+      "preview_desc_cn": "所有Z级藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|2|5",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "rarity",
+        "rarity_id": 5,
+        "rarity_code": "Z"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 10,
+          "base_share": 0.0001
+        },
+        "stage_2": {
+          "weight": 25,
+          "base_share": 0.00025
+        },
+        "stage_3": {
+          "weight": 60,
+          "base_share": 0.0006
+        }
+      },
+      "icon_path": "assets/clues/IconClueF02.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 8306,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "专类总账",
+      "desc_template_cn": "战术装备类藏品的总价值为{0}。",
+      "preview_desc_cn": "战术装备类藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|3|1",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "category",
+        "category_id": 1
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 88,
+          "base_share": 0.00088
+        },
+        "stage_2": {
+          "weight": 166,
+          "base_share": 0.00166
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8307,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "专类总账",
+      "desc_template_cn": "珠宝饰品类藏品的总价值为{0}。",
+      "preview_desc_cn": "珠宝饰品类藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|3|3",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "category",
+        "category_id": 3
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 88,
+          "base_share": 0.00088
+        },
+        "stage_2": {
+          "weight": 166,
+          "base_share": 0.00166
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8308,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "专类总账",
+      "desc_template_cn": "音像文件类藏品的总价值为{0}。",
+      "preview_desc_cn": "音像文件类藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|3|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "category",
+        "category_id": 4
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 88,
+          "base_share": 0.00088
+        },
+        "stage_2": {
+          "weight": 166,
+          "base_share": 0.00166
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8309,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "专类总账",
+      "desc_template_cn": "收藏纪念类藏品的总价值为{0}。",
+      "preview_desc_cn": "收藏纪念类藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|3|5",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "category",
+        "category_id": 5
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 88,
+          "base_share": 0.00088
+        },
+        "stage_2": {
+          "weight": 165,
+          "base_share": 0.00165
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8310,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "专类总账",
+      "desc_template_cn": "服饰日用类藏品的总价值为{0}。",
+      "preview_desc_cn": "服饰日用类藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|3|6",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "category",
+        "category_id": 6
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 88,
+          "base_share": 0.00088
+        },
+        "stage_2": {
+          "weight": 165,
+          "base_share": 0.00165
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8311,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "专类总账",
+      "desc_template_cn": "工业物资藏品的总价值为{0}。",
+      "preview_desc_cn": "工业物资藏品的总价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|3|2",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "sum_value",
+        "filter": "category",
+        "category_id": 2
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 87,
+          "base_share": 0.00087
+        },
+        "stage_2": {
+          "weight": 165,
+          "base_share": 0.00165
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8401,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "顶阶估价",
+      "desc_template_cn": "随机1件最高品质藏品的价值为{0}。",
+      "preview_desc_cn": "随机1件最高品质藏品的价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|6|1",
+      "rule_parsed": {
+        "kind": "stat_single_sample",
+        "metric": "sum_value",
+        "filter": "highest_rarity_item",
+        "sample_count": 1
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 87,
+          "base_share": 0.00087
+        },
+        "stage_2": {
+          "weight": 165,
+          "base_share": 0.00165
+        },
+        "stage_3": {
+          "weight": 377,
+          "base_share": 0.00377
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8402,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "巨物估价",
+      "desc_template_cn": "随机1件占格最多藏品的价值为{0}。",
+      "preview_desc_cn": "随机1件占格最多藏品的价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "2|7|1",
+      "rule_parsed": {
+        "kind": "stat_single_sample",
+        "metric": "sum_value",
+        "filter": "largest_cells_item",
+        "sample_count": 1
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 1227,
+          "base_share": 0.01227
+        },
+        "stage_2": {
+          "weight": 1432,
+          "base_share": 0.01432
+        },
+        "stage_3": {
+          "weight": 1063,
+          "base_share": 0.01063
+        }
+      },
+      "icon_path": "assets/clues/IconClueC02.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 8502,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "紫色均价",
+      "desc_template_cn": "所有A级藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "所有A级藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|2|3",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "rarity",
+        "rarity_id": 3,
+        "rarity_code": "A"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 122,
+          "base_share": 0.00122
+        },
+        "stage_2": {
+          "weight": 156,
+          "base_share": 0.00156
+        },
+        "stage_3": {
+          "weight": 189,
+          "base_share": 0.00189
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8503,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "金色均价",
+      "desc_template_cn": "所有S级藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "所有S级藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|2|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "rarity",
+        "rarity_id": 4,
+        "rarity_code": "S"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 89,
+          "base_share": 0.00089
+        },
+        "stage_2": {
+          "weight": 167,
+          "base_share": 0.00167
+        },
+        "stage_3": {
+          "weight": 378,
+          "base_share": 0.00378
+        }
+      },
+      "icon_path": "assets/clues/IconClueE02.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 8504,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "红色均价",
+      "desc_template_cn": "所有Z级藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "所有Z级藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|2|5",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "rarity",
+        "rarity_id": 5,
+        "rarity_code": "Z"
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 30,
+          "base_share": 0.0003
+        },
+        "stage_2": {
+          "weight": 74,
+          "base_share": 0.00074
+        },
+        "stage_3": {
+          "weight": 180,
+          "base_share": 0.0018
+        }
+      },
+      "icon_path": "assets/clues/IconClueF02.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 8509,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "专类均价",
+      "desc_template_cn": "战术装备类藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "战术装备类藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|3|1",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "category",
+        "category_id": 1
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 489,
+          "base_share": 0.00489
+        },
+        "stage_2": {
+          "weight": 625,
+          "base_share": 0.00625
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8510,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "专类均价",
+      "desc_template_cn": "工业物资藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "工业物资藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|3|2",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "category",
+        "category_id": 2
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 489,
+          "base_share": 0.00489
+        },
+        "stage_2": {
+          "weight": 625,
+          "base_share": 0.00625
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8511,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "专类均价",
+      "desc_template_cn": "珠宝饰品类藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "珠宝饰品类藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|3|3",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "category",
+        "category_id": 3
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 489,
+          "base_share": 0.00489
+        },
+        "stage_2": {
+          "weight": 625,
+          "base_share": 0.00625
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8512,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "专类均价",
+      "desc_template_cn": "音像文件类藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "音像文件类藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|3|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "category",
+        "category_id": 4
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 489,
+          "base_share": 0.00489
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8513,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "专类均价",
+      "desc_template_cn": "收藏纪念类藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "收藏纪念类藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|3|5",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "category",
+        "category_id": 5
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 488,
+          "base_share": 0.00488
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8514,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "专类均价",
+      "desc_template_cn": "服饰日用类藏品的平均单件价值为{0}。",
+      "preview_desc_cn": "服饰日用类藏品的平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|3|6",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "category",
+        "category_id": 6
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 488,
+          "base_share": 0.00488
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8515,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "定格估价·一格",
+      "desc_template_cn": "所有占格恰好为1格的藏品，其平均单件价值为{0}。",
+      "preview_desc_cn": "所有占格恰好为1格的藏品，其平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|5|1",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "exact_cells",
+        "cells": 1
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 488,
+          "base_share": 0.00488
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8516,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "定格估价·两格",
+      "desc_template_cn": "所有占格恰好为2格的藏品，其平均单件价值为{0}。",
+      "preview_desc_cn": "所有占格恰好为2格的藏品，其平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|5|2",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "exact_cells",
+        "cells": 2
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 488,
+          "base_share": 0.00488
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8518,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "定格估价·四格",
+      "desc_template_cn": "所有占格恰好为4格的藏品，其平均单件价值为{0}。",
+      "preview_desc_cn": "所有占格恰好为4格的藏品，其平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|5|4",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "exact_cells",
+        "cells": 4
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 488,
+          "base_share": 0.00488
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 8519,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "定格估价·六格",
+      "desc_template_cn": "所有占格恰好为6格的藏品，其平均单件价值为{0}。",
+      "preview_desc_cn": "所有占格恰好为6格的藏品，其平均单件价值为?",
+      "rule_type_id": 8,
+      "rule_expr": "5|5|6",
+      "rule_parsed": {
+        "kind": "stat_filtered",
+        "metric": "mean_item_value",
+        "filter": "exact_cells",
+        "cells": 6
+      },
+      "is_grid_reveal_clue": false,
+      "is_numeric_stat_clue": true,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 488,
+          "base_share": 0.00488
+        },
+        "stage_2": {
+          "weight": 624,
+          "base_share": 0.00624
+        },
+        "stage_3": {
+          "weight": 756,
+          "base_share": 0.00756
+        }
+      },
+      "icon_path": "assets/clues/IconClueD02.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 14001,
+      "group_id": 14,
+      "star": 4,
+      "name_cn": "顶阶寻踪",
+      "desc_template_cn": "随机显示1件最高品质藏品的轮廓。",
+      "preview_desc_cn": "随机显示1件最高品质藏品的轮廓。",
+      "rule_type_id": 14,
+      "rule_expr": "1|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_rarity_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 1095,
+          "base_share": 0.01095
+        },
+        "stage_2": {
+          "weight": 1924,
+          "base_share": 0.01924
+        },
+        "stage_3": {
+          "weight": 2625,
+          "base_share": 0.02625
+        }
+      },
+      "icon_path": "assets/clues/IconClueD07.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 14002,
+      "group_id": 14,
+      "star": 6,
+      "name_cn": "顶阶现身",
+      "desc_template_cn": "随机显示1件最高品质的藏品的完整信息。",
+      "preview_desc_cn": "随机显示1件最高品质的藏品的完整信息。",
+      "rule_type_id": 14,
+      "rule_expr": "4|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_rarity_item",
+        "count": 1,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 139,
+          "base_share": 0.00139
+        },
+        "stage_2": {
+          "weight": 418,
+          "base_share": 0.00418
+        },
+        "stage_3": {
+          "weight": 1117,
+          "base_share": 0.01117
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 15001,
+      "group_id": 15,
+      "star": 2,
+      "name_cn": "巨物寻踪",
+      "desc_template_cn": "随机显示1件占格最多藏品的轮廓。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的轮廓。",
+      "rule_type_id": 15,
+      "rule_expr": "1|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 812,
+          "base_share": 0.00812
+        },
+        "stage_2": {
+          "weight": 621,
+          "base_share": 0.00621
+        },
+        "stage_3": {
+          "weight": 292,
+          "base_share": 0.00292
+        }
+      },
+      "icon_path": "assets/clues/IconClueB07.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 15002,
+      "group_id": 15,
+      "star": 3,
+      "name_cn": "巨物鉴品",
+      "desc_template_cn": "随机显示1件占格最多藏品的品质。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的品质。",
+      "rule_type_id": 15,
+      "rule_expr": "2|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 253,
+          "base_share": 0.00253
+        },
+        "stage_2": {
+          "weight": 407,
+          "base_share": 0.00407
+        },
+        "stage_3": {
+          "weight": 340,
+          "base_share": 0.0034
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 15003,
+      "group_id": 15,
+      "star": 4,
+      "name_cn": "巨物现身",
+      "desc_template_cn": "随机显示1件占格最多的藏品的完整信息。",
+      "preview_desc_cn": "随机显示1件占格最多的藏品的完整信息。",
+      "rule_type_id": 15,
+      "rule_expr": "4|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 296,
+          "base_share": 0.00296
+        },
+        "stage_2": {
+          "weight": 519,
+          "base_share": 0.00519
+        },
+        "stage_3": {
+          "weight": 707,
+          "base_share": 0.00707
+        }
+      },
+      "icon_path": "assets/clues/IconClueD06.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 15004,
+      "group_id": 15,
+      "star": 3,
+      "name_cn": "最大占格·品质和轮廓",
+      "desc_template_cn": "随机显示1件占格最多藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的品质和轮廓。",
+      "rule_type_id": 15,
+      "rule_expr": "3|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 253,
+          "base_share": 0.00253
+        },
+        "stage_2": {
+          "weight": 406,
+          "base_share": 0.00406
+        },
+        "stage_3": {
+          "weight": 340,
+          "base_share": 0.0034
+        }
+      },
+      "icon_path": "assets/clues/IconClueC06.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 15005,
+      "group_id": 15,
+      "star": 2,
+      "name_cn": "最大占格·类型",
+      "desc_template_cn": "随机显示1件占格最多藏品的品类。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的品类。",
+      "rule_type_id": 15,
+      "rule_expr": "5|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 600,
+        "stage_2": 1400,
+        "stage_3": 2000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 812,
+          "base_share": 0.00812
+        },
+        "stage_2": {
+          "weight": 620,
+          "base_share": 0.0062
+        },
+        "stage_3": {
+          "weight": 292,
+          "base_share": 0.00292
+        }
+      },
+      "icon_path": "assets/clues/IconClueB05.png",
+      "card_bg_icon_path": "assets/clues/IconClueB01.png"
+    },
+    {
+      "clue_id": 15006,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "最大占格·轮廓和类型",
+      "desc_template_cn": "随机显示1件占格最多藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的轮廓和品类。",
+      "rule_type_id": 15,
+      "rule_expr": "6|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 253,
+          "base_share": 0.00253
+        },
+        "stage_2": {
+          "weight": 406,
+          "base_share": 0.00406
+        },
+        "stage_3": {
+          "weight": 340,
+          "base_share": 0.0034
+        }
+      },
+      "icon_path": "assets/clues/IconClueC07.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 15007,
+      "group_id": null,
+      "star": 4,
+      "name_cn": "最大占格·轮廓、品质和类型",
+      "desc_template_cn": "随机显示1件占格最多藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的轮廓、品质和品类。",
+      "rule_type_id": 15,
+      "rule_expr": "7|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 295,
+          "base_share": 0.00295
+        },
+        "stage_2": {
+          "weight": 518,
+          "base_share": 0.00518
+        },
+        "stage_3": {
+          "weight": 706,
+          "base_share": 0.00706
+        }
+      },
+      "icon_path": "assets/clues/IconClueD06.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 15008,
+      "group_id": null,
+      "star": 3,
+      "name_cn": "最大占格·品质和类型",
+      "desc_template_cn": "随机显示1件占格最多藏品的品质和品类。",
+      "preview_desc_cn": "随机显示1件占格最多藏品的品质和品类。",
+      "rule_type_id": 15,
+      "rule_expr": "8|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "largest_cells_item",
+        "count": 1,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 700,
+        "stage_2": 1800,
+        "stage_3": 3000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 253,
+          "base_share": 0.00253
+        },
+        "stage_2": {
+          "weight": 406,
+          "base_share": 0.00406
+        },
+        "stage_3": {
+          "weight": 339,
+          "base_share": 0.00339
+        }
+      },
+      "icon_path": "assets/clues/IconClueC05.png",
+      "card_bg_icon_path": "assets/clues/IconClueC01.png"
+    },
+    {
+      "clue_id": 16001,
+      "group_id": 16,
+      "star": 6,
+      "name_cn": "头筹现身",
+      "desc_template_cn": "随机显示1件最高价值的藏品的完整信息。",
+      "preview_desc_cn": "随机显示1件最高价值的藏品的完整信息。",
+      "rule_type_id": 16,
+      "rule_expr": "4|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "full_item"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 10,
+          "base_share": 0.0001
+        },
+        "stage_2": {
+          "weight": 33,
+          "base_share": 0.00033
+        },
+        "stage_3": {
+          "weight": 93,
+          "base_share": 0.00093
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 16002,
+      "group_id": 16,
+      "star": 4,
+      "name_cn": "最高价值·轮廓",
+      "desc_template_cn": "随机显示1件最高价值藏品的轮廓。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的轮廓。",
+      "rule_type_id": 16,
+      "rule_expr": "1|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 148,
+          "base_share": 0.00148
+        },
+        "stage_2": {
+          "weight": 259,
+          "base_share": 0.00259
+        },
+        "stage_3": {
+          "weight": 354,
+          "base_share": 0.00354
+        }
+      },
+      "icon_path": "assets/clues/IconClueD07.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 16003,
+      "group_id": 16,
+      "star": 5,
+      "name_cn": "最高价值·品质",
+      "desc_template_cn": "随机显示1件最高价值藏品的品质。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的品质。",
+      "rule_type_id": 16,
+      "rule_expr": "2|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "rarity"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 26,
+          "base_share": 0.00026
+        },
+        "stage_2": {
+          "weight": 65,
+          "base_share": 0.00065
+        },
+        "stage_3": {
+          "weight": 166,
+          "base_share": 0.00166
+        }
+      },
+      "icon_path": "assets/clues/IconClueE05.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 16004,
+      "group_id": 16,
+      "star": 5,
+      "name_cn": "最高价值·品质和轮廓",
+      "desc_template_cn": "随机显示1件最高价值藏品的品质和轮廓。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的品质和轮廓。",
+      "rule_type_id": 16,
+      "rule_expr": "3|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "rarity",
+          "shape"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 25,
+          "base_share": 0.00025
+        },
+        "stage_2": {
+          "weight": 65,
+          "base_share": 0.00065
+        },
+        "stage_3": {
+          "weight": 166,
+          "base_share": 0.00166
+        }
+      },
+      "icon_path": "assets/clues/IconClueE06.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 16005,
+      "group_id": 16,
+      "star": 4,
+      "name_cn": "最高价值·类型",
+      "desc_template_cn": "随机显示1件最高价值藏品的品类。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的品类。",
+      "rule_type_id": 16,
+      "rule_expr": "5|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 800,
+        "stage_2": 2200,
+        "stage_3": 4000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 147,
+          "base_share": 0.00147
+        },
+        "stage_2": {
+          "weight": 259,
+          "base_share": 0.00259
+        },
+        "stage_3": {
+          "weight": 353,
+          "base_share": 0.00353
+        }
+      },
+      "icon_path": "assets/clues/IconClueD05.png",
+      "card_bg_icon_path": "assets/clues/IconClueD01.png"
+    },
+    {
+      "clue_id": 16006,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "最高价值·轮廓和类型",
+      "desc_template_cn": "随机显示1件最高价值藏品的轮廓和品类。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的轮廓和品类。",
+      "rule_type_id": 16,
+      "rule_expr": "6|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 25,
+          "base_share": 0.00025
+        },
+        "stage_2": {
+          "weight": 65,
+          "base_share": 0.00065
+        },
+        "stage_3": {
+          "weight": 166,
+          "base_share": 0.00166
+        }
+      },
+      "icon_path": "assets/clues/IconClueE07.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    },
+    {
+      "clue_id": 16007,
+      "group_id": null,
+      "star": 6,
+      "name_cn": "最高价值·轮廓、品质和类型",
+      "desc_template_cn": "随机显示1件最高价值藏品的轮廓、品质和品类。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的轮廓、品质和品类。",
+      "rule_type_id": 16,
+      "rule_expr": "7|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "shape",
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": true,
+      "prices_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 1000,
+        "stage_2": 3000,
+        "stage_3": 6000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 9,
+          "base_share": 9e-05
+        },
+        "stage_2": {
+          "weight": 33,
+          "base_share": 0.00033
+        },
+        "stage_3": {
+          "weight": 92,
+          "base_share": 0.00092
+        }
+      },
+      "icon_path": "assets/clues/IconClueF06.png",
+      "card_bg_icon_path": "assets/clues/IconClueF01.png"
+    },
+    {
+      "clue_id": 16008,
+      "group_id": null,
+      "star": 5,
+      "name_cn": "最高价值·品质和类型",
+      "desc_template_cn": "随机显示1件最高价值藏品的品质和品类。",
+      "preview_desc_cn": "随机显示1件最高价值藏品的品质和品类。",
+      "rule_type_id": 16,
+      "rule_expr": "8|1",
+      "rule_parsed": {
+        "kind": "reveal_extremum_item",
+        "target": "highest_value_item",
+        "count": 1,
+        "reveal_fields": [
+          "rarity",
+          "category"
+        ]
+      },
+      "is_grid_reveal_clue": true,
+      "is_numeric_stat_clue": false,
+      "is_key_6star_highlight": false,
+      "prices_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "auction_increment_by_stage": {
+        "stage_1": 900,
+        "stage_2": 2600,
+        "stage_3": 5000
+      },
+      "raw_f12_by_stage": [
+        1000,
+        3000,
+        6000
+      ],
+      "stage_weights": {
+        "stage_1": {
+          "weight": 25,
+          "base_share": 0.00025
+        },
+        "stage_2": {
+          "weight": 65,
+          "base_share": 0.00065
+        },
+        "stage_3": {
+          "weight": 165,
+          "base_share": 0.00165
+        }
+      },
+      "icon_path": "assets/clues/IconClueE05.png",
+      "card_bg_icon_path": "assets/clues/IconClueE01.png"
+    }
+  ],
+  "clue_groups": [
+    {
+      "group_id": 1,
+      "exclusive_flag": 1,
+      "clue_ids": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ]
+    },
+    {
+      "group_id": 2,
+      "exclusive_flag": 1,
+      "clue_ids": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005
+      ]
+    },
+    {
+      "group_id": 3,
+      "exclusive_flag": 1,
+      "clue_ids": [
+        3001,
+        3002,
+        3003,
+        3004,
+        3005
+      ]
+    },
+    {
+      "group_id": 4,
+      "exclusive_flag": 1,
+      "clue_ids": [
+        4001,
+        4002,
+        4003,
+        4004,
+        4005
+      ]
+    },
+    {
+      "group_id": 5,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        5001,
+        5002,
+        5003,
+        5004,
+        5005
+      ]
+    },
+    {
+      "group_id": 6,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        6001,
+        6002,
+        6003,
+        6004,
+        6005
+      ]
+    },
+    {
+      "group_id": 7,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        7001,
+        7002,
+        7003,
+        7004,
+        7005
+      ]
+    },
+    {
+      "group_id": 8,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        8001,
+        8002,
+        8003,
+        8004,
+        8005
+      ]
+    },
+    {
+      "group_id": 9,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        9001,
+        9002,
+        9003,
+        9004,
+        9005
+      ]
+    },
+    {
+      "group_id": 10,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        10001,
+        10002,
+        10003,
+        10004,
+        10005
+      ]
+    },
+    {
+      "group_id": 11,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        11001,
+        11002,
+        11003,
+        11004,
+        11005
+      ]
+    },
+    {
+      "group_id": 12,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        12001,
+        12002,
+        12003,
+        12004,
+        12005
+      ]
+    },
+    {
+      "group_id": 13,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        13001,
+        13002,
+        13003,
+        13004,
+        13005
+      ]
+    },
+    {
+      "group_id": 14,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        14001,
+        14002,
+        14003,
+        14004,
+        14005
+      ]
+    },
+    {
+      "group_id": 15,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        15001,
+        15002,
+        15003,
+        15004,
+        15005
+      ]
+    },
+    {
+      "group_id": 16,
+      "exclusive_flag": 0,
+      "clue_ids": [
+        16001,
+        16002,
+        16003,
+        16004,
+        16005
+      ]
+    }
+  ]
+}

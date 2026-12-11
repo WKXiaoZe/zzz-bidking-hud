@@ -1,0 +1,399 @@
+{
+  "currency": {
+    "item_id": 467,
+    "name_cn": "竞拍硬币",
+    "desc_cn": "用于参与拍卖大亨玩法的唯一代币，也可以在竞拍限购中直接兑换奖励。",
+    "icon_path": "assets/ui/BlackMarketCoin.png"
+  },
+  "voucher_cards": [
+    {
+      "item_id": 4364016,
+      "name_cn": "竞拍铜卡",
+      "desc_text_cn": "成功撤离后自动转化为10,000枚竞拍硬币，可用于参与「拍卖大亨」。每周最多转化100张本类型代金券。",
+      "live_convert_table_coins": 10000,
+      "icon_path": "assets/ui/Zenkov_Consumables_013.png"
+    },
+    {
+      "item_id": 4364017,
+      "name_cn": "竞拍银卡",
+      "desc_text_cn": "成功撤离后自动转化为30,000枚竞拍硬币，可用于参与「拍卖大亨」。每周最多转化20张本类型代金券。",
+      "live_convert_table_coins": 50000,
+      "icon_path": "assets/ui/Zenkov_Consumables_014.png"
+    },
+    {
+      "item_id": 4364018,
+      "name_cn": "竞拍金卡",
+      "desc_text_cn": "成功撤离后自动转化为50,000枚竞拍硬币，可用于参与「拍卖大亨」。每周最多转化40张本类型代金券。",
+      "live_convert_table_coins": 100000,
+      "icon_path": "assets/ui/Zenkov_Consumables_015.png"
+    }
+  ],
+  "shop_903010_goods": [
+    {
+      "goods_id": 90301001,
+      "item_id": 412001349,
+      "item_name_cn": "绳匠配饰[蛇我其谁]",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 80000,
+      "buy_limit": 1,
+      "sort_order": 3010,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301002,
+      "item_id": 100,
+      "item_name_cn": "菲林",
+      "bundle_qty": 40,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 20000000,
+      "buy_limit": 2,
+      "sort_order": 3009,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301006,
+      "item_id": 1358043,
+      "item_name_cn": "[语音表情]全体目光向我看齐！",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3008,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301007,
+      "item_id": 1358044,
+      "item_name_cn": "[语音表情]给你倒杯乌龙茶奶。",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3007,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301008,
+      "item_id": 1358045,
+      "item_name_cn": "[语音表情]讨厌！",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3006,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301009,
+      "item_id": 1358046,
+      "item_name_cn": "[语音表情]打工是不可能打工的…",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3005,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301010,
+      "item_id": 1358047,
+      "item_name_cn": "[语音表情]你的胆子真是嗯呢呢的！",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3004,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301011,
+      "item_id": 1358048,
+      "item_name_cn": "[语音表情]还能再抢救一下吗？",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3003,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301012,
+      "item_id": 1358049,
+      "item_name_cn": "[语音表情]我全都要！",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3002,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301013,
+      "item_id": 1358050,
+      "item_name_cn": "[语音表情]这得花不少钱，小姐。",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 100000,
+      "buy_limit": 1,
+      "sort_order": 3001,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301003,
+      "item_id": 468,
+      "item_name_cn": "数据金",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 40000,
+      "buy_limit": 20,
+      "sort_order": 2002,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301004,
+      "item_id": 4360128,
+      "item_name_cn": "常规迷宫存盘",
+      "bundle_qty": 1,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 40000,
+      "buy_limit": 10,
+      "sort_order": 2001,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    },
+    {
+      "goods_id": 90301005,
+      "item_id": 457,
+      "item_name_cn": "齿轮硬币",
+      "bundle_qty": 10000,
+      "currency_item_id": 467,
+      "currency_name_cn": "竞拍硬币",
+      "price": 500000000,
+      "buy_limit": 600,
+      "sort_order": 1001,
+      "unlock_tip_cn": "完成委托「拍卖大亨」后解锁"
+    }
+  ],
+  "tutorial_preset_box": {
+    "f[0]": 1,
+    "f[1]": 4,
+    "f[2]": [
+      4200405,
+      412021110,
+      4301303,
+      4334404,
+      4223024,
+      412011131,
+      4301303,
+      412021118,
+      4222011,
+      412021324,
+      4300111,
+      412011131,
+      412011110,
+      4200802,
+      4223025,
+      4200001,
+      412021116,
+      412021317,
+      412021309,
+      4300311,
+      4300402,
+      412011125,
+      4301303,
+      4300201,
+      412011124,
+      4300321,
+      4311003
+    ]
+  },
+  "tutorial_guided_steps": [
+    {
+      "f[0]": 1,
+      "f[1]": [
+        2204,
+        7001,
+        3004
+      ],
+      "f[2]": 700024900,
+      "f[5]": 1,
+      "f[6]": 1,
+      "f[7]": 3
+    },
+    {
+      "f[0]": 2,
+      "f[1]": [
+        2103
+      ],
+      "f[2]": 700025000,
+      "f[5]": 1,
+      "f[6]": 1,
+      "f[7]": 4
+    },
+    {
+      "f[0]": 3,
+      "f[1]": [
+        2001,
+        2002,
+        5004
+      ],
+      "f[2]": 700025100,
+      "f[5]": 1,
+      "f[6]": 1,
+      "f[7]": 5
+    },
+    {
+      "f[0]": 4,
+      "f[5]": 1,
+      "f[6]": 1,
+      "f[7]": 9
+    },
+    {
+      "f[0]": 5,
+      "f[1]": [
+        2503,
+        8502,
+        2104
+      ],
+      "f[5]": 1,
+      "f[6]": 2,
+      "f[7]": 3
+    },
+    {
+      "f[0]": 6,
+      "f[1]": [
+        8306
+      ],
+      "f[2]": 700025300,
+      "f[5]": 1,
+      "f[6]": 2,
+      "f[7]": 4
+    },
+    {
+      "f[0]": 7,
+      "f[1]": [
+        3002,
+        15003,
+        8201
+      ],
+      "f[5]": 1,
+      "f[6]": 2,
+      "f[7]": 5
+    },
+    {
+      "f[0]": 8,
+      "f[5]": 1,
+      "f[6]": 2,
+      "f[7]": 9
+    },
+    {
+      "f[0]": 9,
+      "f[1]": [
+        14002
+      ],
+      "f[2]": 700025400,
+      "f[5]": 1,
+      "f[6]": 3,
+      "f[7]": 8
+    },
+    {
+      "f[0]": 10,
+      "f[1]": [
+        2703,
+        14001,
+        8307
+      ],
+      "f[2]": 700025500,
+      "f[5]": 1,
+      "f[6]": 3,
+      "f[7]": 3
+    },
+    {
+      "f[0]": 11,
+      "f[1]": [
+        8204
+      ],
+      "f[5]": 1,
+      "f[6]": 3,
+      "f[7]": 4
+    },
+    {
+      "f[0]": 12,
+      "f[1]": [
+        8402,
+        5002,
+        2003
+      ],
+      "f[5]": 1,
+      "f[6]": 3,
+      "f[7]": 5
+    },
+    {
+      "f[0]": 13,
+      "f[5]": 1,
+      "f[6]": 3,
+      "f[7]": 9
+    },
+    {
+      "f[0]": 14,
+      "f[1]": [
+        2302,
+        8512,
+        8311
+      ],
+      "f[5]": 1,
+      "f[6]": 4,
+      "f[7]": 3
+    },
+    {
+      "f[0]": 15,
+      "f[1]": [
+        8104
+      ],
+      "f[5]": 1,
+      "f[6]": 4,
+      "f[7]": 4
+    },
+    {
+      "f[0]": 16,
+      "f[1]": [
+        7004,
+        8511,
+        16001
+      ],
+      "f[5]": 1,
+      "f[6]": 4,
+      "f[7]": 5
+    },
+    {
+      "f[0]": 17,
+      "f[5]": 1,
+      "f[6]": 4,
+      "f[7]": 9
+    },
+    {
+      "f[0]": 18,
+      "f[2]": 700025600,
+      "f[5]": 2
+    }
+  ],
+  "tutorial_screenshots": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

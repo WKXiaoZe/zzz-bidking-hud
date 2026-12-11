@@ -1,0 +1,116 @@
+[
+  {
+    "category_id": 1,
+    "name_key": "BidKing_Tag_Name_1",
+    "name_cn": "战术装备",
+    "icon_path": "assets/categories/IconType05.png",
+    "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/IconType05.png",
+    "item_count": 79,
+    "rarity_counts": {
+      "C": 5,
+      "B": 13,
+      "A": 17,
+      "S": 32,
+      "Z": 12
+    },
+    "min_value": 500,
+    "max_value": 1250000,
+    "mean_value": 257082.91,
+    "median_value": 156000
+  },
+  {
+    "category_id": 2,
+    "name_key": "BidKing_Tag_Name_2",
+    "name_cn": "工业物资",
+    "icon_path": "assets/categories/IconType02.png",
+    "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/IconType02.png",
+    "item_count": 78,
+    "rarity_counts": {
+      "C": 7,
+      "B": 16,
+      "A": 49,
+      "S": 6,
+      "Z": 0
+    },
+    "min_value": 400,
+    "max_value": 500000,
+    "mean_value": 90027.56,
+    "median_value": 42500.0
+  },
+  {
+    "category_id": 3,
+    "name_key": "BidKing_Tag_Name_3",
+    "name_cn": "珠宝饰品",
+    "icon_path": "assets/categories/IconType06.png",
+    "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/IconType06.png",
+    "item_count": 46,
+    "rarity_counts": {
+      "C": 9,
+      "B": 9,
+      "A": 10,
+      "S": 13,
+      "Z": 5
+    },
+    "min_value": 500,
+    "max_value": 1500000,
+    "mean_value": 188591.3,
+    "median_value": 36000.0
+  },
+  {
+    "category_id": 4,
+    "name_key": "BidKing_Tag_Name_4",
+    "name_cn": "音像文件",
+    "icon_path": "assets/categories/IconType01.png",
+    "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/IconType01.png",
+    "item_count": 41,
+    "rarity_counts": {
+      "C": 2,
+      "B": 4,
+      "A": 5,
+      "S": 14,
+      "Z": 16
+    },
+    "min_value": 500,
+    "max_value": 4000000,
+    "mean_value": 1047517.07,
+    "median_value": 500000
+  },
+  {
+    "category_id": 5,
+    "name_key": "BidKing_Tag_Name_5",
+    "name_cn": "收藏纪念",
+    "icon_path": "assets/categories/IconType03.png",
+    "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/IconType03.png",
+    "item_count": 57,
+    "rarity_counts": {
+      "C": 0,
+      "B": 0,
+      "A": 6,
+      "S": 41,
+      "Z": 10
+    },
+    "min_value": 36000,
+    "max_value": 1800000,
+    "mean_value": 776245.61,
+    "median_value": 900000
+  },
+  {
+    "category_id": 6,
+    "name_key": "BidKing_Tag_Name_6",
+    "name_cn": "日用服饰",
+    "icon_path": "assets/categories/IconType04.png",
+    "unity_icon_path": "Assets/NapResources/UI/Sprite/Zenkov/Packer/BidKing/IconType04.png",
+    "item_count": 54,
+    "rarity_counts": {
+      "C": 9,
+      "B": 12,
+      "A": 14,
+      "S": 15,
+      "Z": 4
+    },
+    "min_value": 300,
+    "max_value": 1150000,
+    "mean_value": 117464.81,
+    "median_value": 25000.0
+  }
+]
