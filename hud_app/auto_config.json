@@ -1,6 +1,6 @@
 {
   "enabled": false,
-  "target_stage_id": 2,
+  "target_stage_id": 0,
   "target_agent_skill": "",
   "allow_flash_bid": false,
   "bid_style": "frugal",

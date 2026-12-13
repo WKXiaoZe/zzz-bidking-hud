@@ -194,8 +194,9 @@ class BidKingApp(tk.Tk):
         self.alpha_var = tk.DoubleVar(value=0.97)
         self.mini_mode = False
         self.auto_win_var = tk.BooleanVar(value=True)      # 默认全自动锁定《绝区零》游戏窗口，免手动框选
-        self.auto_poll_var = tk.BooleanVar(value=True)     # 默认开启每2秒自动扫描
+        self.auto_poll_var = tk.BooleanVar(value=True)     # 默认开启自动扫描
         self._poll_job: Optional[str] = None
+        self._fast_rescan_job: Optional[str] = None
         self._ocr_busy = False
 
         # HUD 外部模式当前状态
@@ -211,6 +212,7 @@ class BidKingApp(tk.Tk):
         self.hud_my_leading_final: bool = False
         self.hud_flash_seat: Optional[str] = None
         self.hud_high_bid_var = tk.StringVar(value="0")
+        self._pending_hb_spike: Optional[Tuple[int, int]] = None  # (候选尖峰价, 连续命中帧数) 防单帧 OCR 粘字永久毒化单调锁
         self.hud_sunk_var = tk.StringVar(value="0")
         self.hud_flash_var = tk.StringVar(value="0")
         self.hud_ref_min: Optional[int] = None
@@ -226,6 +228,7 @@ class BidKingApp(tk.Tk):
         self.hud_stat_clues: List[ParsedStatClue] = []
         self.hud_exhausted_categories: set = set()
         self.hud_exhausted_rarities: set = set()
+        self.hud_all_items_visible: bool = False
         self.hud_revealed_item_votes: Dict[Tuple[int, int, int, int], Tuple[int, int]] = {}
         self.hud_revealed_item_locks: Dict[Tuple[int, int, int, int], Dict[str, Any]] = {}
         self.hud_status_text = tk.StringVar(value="🤖 自动转场已就绪：进入对局自动建档，开箱跳完真值自动归档（也可随时点开始/结束按钮）。")
@@ -2041,6 +2044,24 @@ class BidKingApp(tk.Tk):
                 self._poll_job = None
             self._schedule_next_poll()
 
+    def _schedule_fast_rescan(self, delay_ms: int) -> None:
+        """统一去重的快速复扫定时器（兼容有动作后复核与无动作保弹/加时高频盯盘）"""
+        if delay_ms <= 0 or not self.autopilot.config.enabled:
+            return
+        if self._fast_rescan_job is not None:
+            try:
+                self.after_cancel(self._fast_rescan_job)
+            except Exception:
+                pass
+            self._fast_rescan_job = None
+
+        def _fire() -> None:
+            self._fast_rescan_job = None
+            if self.autopilot.config.enabled:
+                self.trigger_hud_capture_once(manual_one_shot=False)
+
+        self._fast_rescan_job = self.after(max(120, int(delay_ms)), _fire)
+
     def _dispatch_autopilot(
         self,
         scan: ScreenScanResult,
@@ -2053,14 +2074,16 @@ class BidKingApp(tk.Tk):
         def _on_pad_done(ok: bool, info: str, fast_ms: int) -> None:
             self.after(0, self._refresh_auto_buttons_ui)
             if ok and fast_ms > 0 and self.autopilot.config.enabled:
-                self.after(fast_ms, lambda: self.trigger_hud_capture_once(manual_one_shot=False))
+                self.after(0, lambda ms=fast_ms: self._schedule_fast_rescan(ms))
 
-        self.autopilot.step(
+        dec = self.autopilot.step(
             scan,
             report,
             on_action_done=_on_pad_done,
             known_stat_clue_count=len(self.hud_stat_clues),
         )
+        if dec is not None and (not dec.actions) and dec.request_fast_rescan_ms > 0:
+            self._schedule_fast_rescan(dec.request_fast_rescan_ms)
         self._refresh_auto_buttons_ui()
 
     def _on_toggle_auto_lifecycle(self) -> None:
@@ -2376,6 +2399,9 @@ class BidKingApp(tk.Tk):
             if scan.all_shapes_revealed_clue and not self.hud_all_shapes_var.get():
                 self.hud_all_shapes_var.set(True)
                 all_rev_changed = True
+            if scan.all_rarities_revealed_clue and not self.hud_all_items_visible:
+                self.hud_all_items_visible = True
+                all_rev_changed = True
             cat_added = len(self.hud_exhausted_categories) - prev_cat_n
             rar_added = len(self.hud_exhausted_rarities) - prev_rar_n
             if added_stat or cat_added or rar_added or all_rev_changed:
@@ -2548,10 +2574,11 @@ class BidKingApp(tk.Tk):
                         self.hud_final_grid_frozen = True
                         final_grid_updated_now = True
                 else:
-                    # 已有线索阶段稳定盘面：仅允许首帧干净终局画面（非白光且槽位合理增幅 0~4）刷新一次，随后立即冻结
+                    # 已有线索阶段稳定盘面：允许首帧干净终局画面（非白光，兼容集中揭示技能导致的新增槽位）刷新一次后冻结
                     prev_n = len(self.hud_grid_items)
                     cur_n = len(scan.grid_items)
-                    if (not is_final_unsafe) and (prev_n <= cur_n <= prev_n + 4):
+                    max_allowed_n = max(prev_n + 14, int(prev_n * 1.8) + 4)
+                    if (not is_final_unsafe) and (prev_n <= cur_n <= max_allowed_n):
                         self.hud_grid_items = list(scan.grid_items)
                         final_grid_updated_now = True
                     self.hud_final_grid_frozen = True
@@ -2568,14 +2595,35 @@ class BidKingApp(tk.Tk):
         if scan.stage_id in (1, 2, 3):
             names = {1: "1 - 大众场", 2: "2 - 新贵场", 3: "3 - 富豪场"}
             self.hud_stage_var.set(names[scan.stage_id])
+        cur_st_id = scan.stage_id if scan.stage_id in (1, 2, 3) else self._parse_safe_int(self.hud_stage_var.get().split("-")[0])
         if scan.highest_bid is not None:
+            cand_hb = int(scan.highest_bid)
             if is_final_phase and life_evt != "new_match":
-                # 同一局终局拍卖期间最高价物理上只升不降，单调不减保护防 1st 闪光单帧漏识倒退回低价引发 750k↔500k 倒车！
-                prev_hb = self._parse_safe_int(self.hud_high_bid_var.get())
-                self.hud_high_bid_var.set(str(max(prev_hb, int(scan.highest_bid))))
+                # 双保险：先做官方场次合法格点/上限校验，再做单帧极端尖峰 2 帧复核，严防 92,600,000/11,600,000 单帧粘字永久毒化单调锁！
+                if BidKingVisionRecognizer.is_valid_final_bid_amount(cand_hb, cur_st_id, allow_zero=True):
+                    prev_hb = self._parse_safe_int(self.hud_high_bid_var.get())
+                    if cand_hb > prev_hb:
+                        spike_lim = {1: 800_000, 2: 4_500_000, 3: 8_500_000}.get(cur_st_id, 8_500_000)
+                        if (cand_hb - prev_hb) > spike_lim:
+                            if self._pending_hb_spike is not None and abs(self._pending_hb_spike[0] - cand_hb) <= 1_000_000:
+                                streak = self._pending_hb_spike[1] + 1
+                            else:
+                                streak = 1
+                            self._pending_hb_spike = (cand_hb, streak)
+                            if streak >= 2:
+                                self.hud_high_bid_var.set(str(cand_hb))
+                                self._pending_hb_spike = None
+                        else:
+                            self._pending_hb_spike = None
+                            self.hud_high_bid_var.set(str(cand_hb))
+                    else:
+                        self._pending_hb_spike = None
             else:
-                self.hud_high_bid_var.set(str(scan.highest_bid))
+                self._pending_hb_spike = None
+                if cand_hb == 0 or BidKingVisionRecognizer.is_valid_final_bid_amount(cand_hb, cur_st_id, allow_zero=True):
+                    self.hud_high_bid_var.set(str(cand_hb))
         elif scan.phase in ("clue_buy", "clue_public", "clue_auction", "clue_phase"):
+            self._pending_hb_spike = None
             self.hud_high_bid_var.set("0")
 
         if scan.sunk_cost is not None:
@@ -2592,7 +2640,15 @@ class BidKingApp(tk.Tk):
         self.hud_phase = scan.phase
         if scan.round_num in (1, 2, 3, 4):
             self.hud_round_num = scan.round_num
-        self.hud_opponent_bids = list(scan.final_opponent_bids) if scan.phase == "final_auction" else []
+        self.hud_opponent_bids = (
+            [
+                int(b)
+                for b in scan.final_opponent_bids
+                if BidKingVisionRecognizer.is_valid_final_bid_amount(int(b), cur_st_id, allow_zero=False)
+            ]
+            if scan.phase == "final_auction"
+            else []
+        )
         self.hud_round_purchased_done = scan.round_purchased_done
         self.hud_my_phase_ready = bool(getattr(scan, "my_phase_ready", False))
         self.hud_my_leading_final = bool(scan.my_leading_final)
@@ -2614,6 +2670,8 @@ class BidKingApp(tk.Tk):
                 self.hud_exhausted_rarities.update(scan.exhausted_rarities)
             if scan.all_shapes_revealed_clue and not self.hud_all_shapes_var.get():
                 self.hud_all_shapes_var.set(True)
+            if scan.all_rarities_revealed_clue:
+                self.hud_all_items_visible = True
 
         self._sync_match_state_badge()
         mid_tag = f"对局 {self.match_logger.current.match_id} · " if self.match_logger.is_recording_active() and self.match_logger.current else "单次预览 · "
@@ -2665,6 +2723,7 @@ class BidKingApp(tk.Tk):
             opponent_bids=self.hud_opponent_bids if self.hud_phase == "final_auction" else None,
             exhausted_categories=sorted(self.hud_exhausted_categories) if self.hud_exhausted_categories else None,
             exhausted_rarities_hidden=sorted(self.hud_exhausted_rarities) if self.hud_exhausted_rarities else None,
+            all_items_visible=bool(self.hud_all_items_visible),
         )
         self._apply_report_to_dashboard(rep, self.hud_grid_items)
 
@@ -2781,8 +2840,10 @@ class BidKingApp(tk.Tk):
         """清空本局全显品类/品质排除集合及已现身藏品坐标记忆锁（严防跨局残留污染隐藏黑格池！）"""
         self.hud_exhausted_categories.clear()
         self.hud_exhausted_rarities.clear()
+        self.hud_all_items_visible = False
         self.hud_revealed_item_votes.clear()
         self.hud_revealed_item_locks.clear()
+        self._pending_hb_spike = None
 
     def _stabilize_revealed_grid_items(self, items: List[RecognizedGridItem]) -> List[RecognizedGridItem]:
         """对完整现身槽位施加局内坐标记忆锁：同一坐标连续 2 帧一致（或单帧置信 >=0.72）后锁死原画身份，免疫动态流光闪瞎"""

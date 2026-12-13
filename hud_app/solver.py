@@ -313,6 +313,8 @@ class BidKingBayesianSolver:
         phys_hi: float,
         exhausted_hidden_categories: Optional[set] = None,
         exhausted_hidden_rarities: Optional[set] = None,
+        all_items_visible: bool = False,
+        tot_ref_min_value: Optional[int] = None,
     ) -> Tuple[Optional[int], Optional[int], int]:
         """
         基于 scipy HiGHS 线性规划求解满足全部已知统计线索 + 槽位候选 + 空间约束的全箱数学可行区间 [lp_min, lp_max]。
@@ -323,7 +325,8 @@ class BidKingBayesianSolver:
 
         try:
             n_vis = len(slot_cand_indices)
-            if all_shapes_revealed:
+            no_hidden_items = bool(all_shapes_revealed or all_items_visible)
+            if no_hidden_items:
                 hid_idx = np.zeros(0, dtype=np.int32)
             else:
                 hm = (self.arr_rar <= max_rarity_cap) & feasible_item_mask
@@ -409,15 +412,21 @@ class BidKingBayesianSolver:
                     A_ub_rows.append(-v_cells)
                     b_ub.append(-(90.0 - fixed_cells))
 
-                # 顶部官方「参考估值」约束可见槽位总价
-                if use_ref and n_vis > 0:
-                    vis_v = np.where(v_is_vis, v_val, 0.0)
-                    if ref_min_value is not None and ref_min_value > 0:
-                        A_ub_rows.append(-vis_v)
-                        b_ub.append(-(float(ref_min_value) * (1.0 - stat_tol) - fixed_val))
-                    if ref_max_value is not None and ref_max_value > 0:
-                        A_ub_rows.append(vis_v)
-                        b_ub.append(float(ref_max_value) * (1.0 + stat_tol) - fixed_val)
+                # 顶部官方「参考估值」精确观测模型：
+                # - (ref_min_value, ref_max_value) 仅在已确认为纯可见槽区间(或精确扣除互不重叠总账后)才约束可见槽 vis_v
+                # - tot_ref_min_value (官方参考下界) 永远是全箱总价值 v_val 的合法下界
+                if use_ref:
+                    if n_vis > 0:
+                        vis_v = np.where(v_is_vis, v_val, 0.0)
+                        if ref_min_value is not None and ref_min_value > 0:
+                            A_ub_rows.append(-vis_v)
+                            b_ub.append(-(float(ref_min_value) * (1.0 - stat_tol) - fixed_val))
+                        if ref_max_value is not None and ref_max_value > 0:
+                            A_ub_rows.append(vis_v)
+                            b_ub.append(float(ref_max_value) * (1.0 + stat_tol) - fixed_val)
+                    if tot_ref_min_value is not None and tot_ref_min_value > 0:
+                        A_ub_rows.append(-v_val)
+                        b_ub.append(-(float(tot_ref_min_value) * (1.0 - stat_tol) - fixed_val))
 
                 def _add_eq_or_band(coeff: np.ndarray, fixed_part: float, target: float) -> None:
                     rhs = float(target) - float(fixed_part)
@@ -575,6 +584,7 @@ class BidKingBayesianSolver:
         opponent_bids: Optional[List[int]] = None,
         exhausted_categories: Optional[List[int]] = None,
         exhausted_rarities_hidden: Optional[List[str]] = None,
+        all_items_visible: bool = False,
         use_lp: bool = True,
         n_mc: int = 2400,
         rng_seed: int = 20260304,
@@ -615,11 +625,88 @@ class BidKingBayesianSolver:
             else:
                 soft_stat_clues.append(cl)
 
+        # 1.5) 利用全量 355 件藏品价值均为 50 整数倍的数学性质，从精确小数均价反推合法件数与精确总账
+        # 例：A 级均价 31,888.89 + 件数 9 -> 精确锁死 A 级总账 287,000；战术均价 80,722.22 -> 件数必为 9 的倍数
+        mean_valid_ks: Dict[int, List[int]] = {}
+        visible_cat_counts: Dict[int, int] = {c: 0 for c in range(1, 7)}
+        visible_cell_counts: Dict[int, int] = {}
+        for gi in grid_items:
+            if gi.category_id in visible_cat_counts:
+                visible_cat_counts[gi.category_id] += 1
+            if gi.shape_known and gi.rows_h and gi.cols_w:
+                c_area = int(gi.rows_h * gi.cols_w)
+                visible_cell_counts[c_area] = visible_cell_counts.get(c_area, 0) + 1
+
         # 如果某品质总数量已被线索证实等于当前已观测到的该品质槽位数，则其余未知品质槽位不可能是该品质
         visible_rar_counts: Dict[int, int] = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
         for gi in grid_items:
             if gi.rarity_code in RARITY_ORDER:
                 visible_rar_counts[RARITY_ORDER[gi.rarity_code]] += 1
+
+        remaining_soft: List[ParsedStatClue] = []
+        for idx_s, scl in enumerate(soft_stat_clues):
+            if scl.metric == "mean_item_value" and isinstance(scl.target_value, (int, float)) and float(scl.target_value) > 0:
+                tv = float(scl.target_value)
+                promoted_exact = False
+                # 情况 1：已同时知道该品质的精确件数 -> 直接乘出 50 倍数精确总账
+                if scl.filter_type == "rarity" and scl.rarity_code in RARITY_ORDER:
+                    rid = RARITY_ORDER[scl.rarity_code]
+                    known_k = locked_rarity_count.get(rid)
+                    if known_k is not None and known_k > 0 and rid not in locked_rarity_sum_val:
+                        est_50 = int(round((tv * known_k) / 50.0) * 50)
+                        if est_50 >= 0 and abs(est_50 / float(known_k) - tv) <= max(0.06, 0.6 / float(known_k)):
+                            locked_rarity_sum_val[rid] = est_50
+                            promoted_exact = True
+                if promoted_exact:
+                    continue
+
+                # 情况 2：均价带两位小数（如 .89 / .22 / .33 / .67）-> 枚举 50 整数倍合法件数集合
+                if abs(tv - round(tv)) > 1e-4:
+                    if scl.filter_type == "rarity" and scl.rarity_code in RARITY_ORDER:
+                        rid = RARITY_ORDER[scl.rarity_code]
+                        sub_vals = self.arr_val[self.arr_rar == rid]
+                        min_k = max(1, visible_rar_counts.get(rid, 0))
+                        max_k = min(36, locked_total_count if locked_total_count else 36)
+                    elif scl.filter_type == "category" and scl.category_id in (1, 2, 3, 4, 5, 6):
+                        cid = int(scl.category_id)
+                        sub_vals = self.arr_val[self.arr_cat == cid]
+                        min_k = max(1, visible_cat_counts.get(cid, 0))
+                        max_k = min(36, locked_total_count if locked_total_count else 36)
+                    elif scl.filter_type == "exact_cells" and scl.exact_cells:
+                        ec = int(scl.exact_cells)
+                        sub_vals = self.arr_val[self.arr_cells == ec]
+                        min_k = max(1, visible_cell_counts.get(ec, 0))
+                        max_k = min(max(1, 118 // max(1, ec)), locked_total_count if locked_total_count else 45)
+                    else:
+                        sub_vals = np.zeros(0)
+                        min_k, max_k = 1, 0
+
+                    if len(sub_vals) > 0 and max_k >= min_k:
+                        lo_u, hi_u = float(sub_vals.min()), float(sub_vals.max())
+                        valid_ks = []
+                        for k_try in range(min_k, max_k + 1):
+                            est_50 = int(round((tv * k_try) / 50.0) * 50)
+                            if est_50 < k_try * lo_u - 1e-6 or est_50 > k_try * hi_u + 1e-6:
+                                continue
+                            if abs(est_50 / float(k_try) - tv) <= 0.015:
+                                valid_ks.append(k_try)
+                        if valid_ks:
+                            mean_valid_ks[len(remaining_soft)] = valid_ks
+                            # 若合法件数唯一且为品质均价，直接顺带推导出精确件数与总账！
+                            if len(valid_ks) == 1:
+                                uk = valid_ks[0]
+                                u_sum = int(round((tv * uk) / 50.0) * 50)
+                                if scl.filter_type == "rarity" and scl.rarity_code in RARITY_ORDER:
+                                    rid = RARITY_ORDER[scl.rarity_code]
+                                    locked_rarity_count.setdefault(rid, uk)
+                                    locked_rarity_sum_val.setdefault(rid, u_sum)
+                                    continue
+                                elif scl.filter_type == "category" and scl.category_id in (1, 2, 3, 4, 5, 6):
+                                    cid = int(scl.category_id)
+                                    locked_cat_sum_val.setdefault(cid, u_sum)
+                                    continue
+            remaining_soft.append(scl)
+        soft_stat_clues = remaining_soft
         exhausted_rarities = {
             rid
             for rid, tot_cnt in locked_rarity_count.items()
@@ -797,12 +884,52 @@ class BidKingBayesianSolver:
             else:
                 all_shapes_revealed = False
 
+        # 3.4) 顶栏官方「参考估值 ref_min ~ ref_max」精确观测模型：
+        # 实盘验证：无统计总账时顶栏严格等于可见槽位极值之和；获取互不重叠统计总账后顶栏会精确叠加该总账（如 173712 +2,540,000）；
+        # 获取均价等复合统计线索后顶栏下界也会抬升。强行把叠加后的顶栏约束到纯可见槽会破坏 LP 与 MC！
+        vis_raw_lo = sum(sv.min_val for sv in slot_valuations)
+        vis_raw_hi = sum(sv.max_val for sv in slot_valuations)
+        disjoint_locked_sum = 0
+        if slot_valuations:
+            all_vis_have_cat = all(gi.category_id in (1, 2, 3, 4, 5, 6) for gi in grid_items)
+            vis_cat_set = {gi.category_id for gi in grid_items if gi.category_id in (1, 2, 3, 4, 5, 6)}
+            if all_vis_have_cat and locked_cat_sum_val:
+                for cid, csum in locked_cat_sum_val.items():
+                    if cid not in vis_cat_set:
+                        disjoint_locked_sum += int(csum)
+            elif not locked_cat_sum_val and locked_rarity_sum_val:
+                all_vis_have_rar = all(gi.rarity_code in RARITY_ORDER for gi in grid_items)
+                vis_rar_set = {RARITY_ORDER[gi.rarity_code] for gi in grid_items if gi.rarity_code in RARITY_ORDER}
+                if all_vis_have_rar:
+                    for rid, rsum in locked_rarity_sum_val.items():
+                        if rid not in vis_rar_set:
+                            disjoint_locked_sum += int(rsum)
+
+        vis_ref_min: Optional[int] = None
+        vis_ref_max: Optional[int] = None
+        tot_ref_min: Optional[int] = ref_min_value if (ref_min_value is not None and ref_min_value > 0) else None
+        if slot_valuations and ref_min_value is not None and ref_min_value > 0:
+            rmax_eff = ref_max_value if (ref_max_value is not None and ref_max_value > 0) else None
+            # 情形 A：纯可见槽极值直接吻合
+            if ref_min_value <= vis_raw_hi * 1.03 + 5000 and (rmax_eff is None or rmax_eff >= vis_raw_lo * 0.97 - 5000):
+                vis_ref_min = ref_min_value
+                vis_ref_max = rmax_eff
+            # 情形 B：精确扣除互不重叠统计总账后与可见槽极值吻合（逐元复原 173712 等场景）
+            elif disjoint_locked_sum > 0:
+                adj_lo = ref_min_value - disjoint_locked_sum
+                adj_hi = (rmax_eff - disjoint_locked_sum) if rmax_eff is not None else None
+                if adj_lo >= 0 and adj_lo <= vis_raw_hi * 1.03 + 5000 and (adj_hi is None or adj_hi >= vis_raw_lo * 0.97 - 5000):
+                    vis_ref_min = adj_lo
+                    vis_ref_max = adj_hi
+            # 情形 C：顶栏已融合均价/复合隐藏信息（如 173344），不再误约束纯可见槽，仅保留 tot_ref_min 约束全箱下界
+
         # 3.5) HiGHS 线性规划精确可行边界求解 (仅 ~8ms，100% 实机覆盖真值)
-        # 正式服实测：大众场 128 局 100% <= 40万；新贵场 20% 存在尾件合法溢出超 500万(实测高达 662万)，放宽软上限避免误杀肥箱
+        # 正式服实测：大众场 100% <= 40万；新贵场 131 局有 23 局 > 500万、9 局 > 680万（最高 771万），放宽右尾上限避免误杀顶级肥箱
         revealed_exact_sum = sum(int(g.revealed_item_value or 0) for g in grid_items)
-        overflow_hi = 6_800_000 if stage_id == 2 else (13_000_000 if stage_id == 3 else stage_hard_max)
+        overflow_hi = 8_500_000 if stage_id == 2 else (14_500_000 if stage_id == 3 else stage_hard_max)
         phys_lo = float(stage_hard_min)
-        phys_hi = float(max(overflow_hi, revealed_exact_sum))
+        phys_hi = float(max(overflow_hi, revealed_exact_sum, tot_ref_min or 0))
+        no_hidden_items = bool(all_shapes_revealed or all_items_visible)
         lp_min_total: Optional[int] = None
         lp_max_total: Optional[int] = None
         lp_relax_level: int = -1
@@ -821,12 +948,14 @@ class BidKingBayesianSolver:
                 locked_total_count=locked_total_count,
                 locked_mean_cell_val=locked_mean_cell_val,
                 soft_stat_clues=soft_stat_clues,
-                ref_min_value=ref_min_value,
-                ref_max_value=ref_max_value,
+                ref_min_value=vis_ref_min,
+                ref_max_value=vis_ref_max,
                 phys_lo=phys_lo,
                 phys_hi=phys_hi,
                 exhausted_hidden_categories=ex_hid_cats,
                 exhausted_hidden_rarities=ex_hid_rars,
+                all_items_visible=bool(all_items_visible),
+                tot_ref_min_value=tot_ref_min,
             )
 
         # 4) 蒙特卡洛结构化条件采样：可见槽位 + 隐藏黑格强制补足已知品质件数/占格/最高品质 + 自由黑格填充
@@ -850,7 +979,7 @@ class BidKingBayesianSolver:
         forced_masks_list: List[np.ndarray] = []
         excluded_from_free = set(exhausted_rarities) | set(ex_hid_rars)
 
-        if not all_shapes_revealed:
+        if not no_hidden_items:
             for rid, target_cnt in sorted(locked_rarity_count.items()):
                 excluded_from_free.add(rid)
                 vis_r_cnt = (self.arr_rar[vis_draw] == rid).sum(axis=1) if n_vis > 0 else np.zeros(n_mc, dtype=np.int32)
@@ -967,7 +1096,7 @@ class BidKingBayesianSolver:
         hid_mean_cells = float(np.dot(self.arr_cells[hid_indices], hid_probs))
 
         # 抽样目标全箱总占格数 ~ Uniform(90, 118)
-        if all_shapes_revealed:
+        if no_hidden_items:
             target_cells = vis_cells.copy()
             n_free_items = np.zeros(n_mc, dtype=np.int32)
         else:
@@ -1008,8 +1137,9 @@ class BidKingBayesianSolver:
         tot_cells = np.clip(vis_cells + actual_hid_cells, 1.0, 120.0)
 
         # 5) 精确覆盖所有已由「总账」或「全仓格价」锁死的部分!
+        # 防重复修正交集物品：仅同时存在品质总账和品类总账时，对品质总账做精确替换，品类总账转入后文紧致高斯似然联合约束（LP 已在矩阵中精确联立）
+        deferred_cat_sums: Dict[int, int] = {}
         if locked_rarity_sum_val or locked_cat_sum_val:
-            # 将样本中对应品质/品类的随机波动值替换为线索给出的精确总账值!
             for rid, exact_sum in locked_rarity_sum_val.items():
                 vis_r_val = (
                     (self.arr_val[vis_draw] * (self.arr_rar[vis_draw] == rid)).sum(axis=1)
@@ -1023,51 +1153,75 @@ class BidKingBayesianSolver:
                 )
                 tot_vals = tot_vals - (vis_r_val + hid_r_val) + float(exact_sum)
 
-            for cid, exact_csum in locked_cat_sum_val.items():
-                vis_c_val = (
-                    (self.arr_val[vis_draw] * (self.arr_cat[vis_draw] == cid)).sum(axis=1)
-                    if n_vis > 0
-                    else 0.0
-                )
-                hid_c_val = (
-                    (self.arr_val[hid_draw_matrix] * k_grid * (self.arr_cat[hid_draw_matrix] == cid)).sum(axis=1)
-                    if max_hid_k > 0
-                    else 0.0
-                )
-                tot_vals = tot_vals - (vis_c_val + hid_c_val) + float(exact_csum)
+            if locked_rarity_sum_val and locked_cat_sum_val:
+                deferred_cat_sums = dict(locked_cat_sum_val)
+            else:
+                for cid, exact_csum in locked_cat_sum_val.items():
+                    vis_c_val = (
+                        (self.arr_val[vis_draw] * (self.arr_cat[vis_draw] == cid)).sum(axis=1)
+                        if n_vis > 0
+                        else 0.0
+                    )
+                    hid_c_val = (
+                        (self.arr_val[hid_draw_matrix] * k_grid * (self.arr_cat[hid_draw_matrix] == cid)).sum(axis=1)
+                        if max_hid_k > 0
+                        else 0.0
+                    )
+                    tot_vals = tot_vals - (vis_c_val + hid_c_val) + float(exact_csum)
 
         if locked_mean_cell_val is not None:
-            # 全仓格价: 总价值 = 每格均价 * 实际占格数 (若已全显轮廓则占格数精确已知!)
-            cell_ref = vis_cells if all_shapes_revealed else target_cells
+            # 全仓格价: 总价值 = 每格均价 * 实际占格数 (仅全显轮廓或全显物品且用粒子抽样占格时才用 vis_cells)
+            cell_ref = vis_cells if no_hidden_items else target_cells
             tot_vals = float(locked_mean_cell_val) * cell_ref
 
         # 6) 计算盲盒池区间似然权重 + 均价/单样统计线索似然权重
         log_w = np.zeros(n_mc, dtype=np.float64)
 
-        # 场次 3 个子池等权混合 (1/3 概率选中每个子池 k，子池内按区间宽度归一化密度；S2/S3 允许真实尾件溢出至 overflow_hi)
+        # 交集品类总账联合似然（当同时有品质总账时，不破坏无交集替换的前提下精确收束品类总账）
+        for cid, exact_csum in deferred_cat_sums.items():
+            vis_c_val = (
+                (self.arr_val[vis_draw] * (self.arr_cat[vis_draw] == cid)).sum(axis=1)
+                if n_vis > 0
+                else 0.0
+            )
+            hid_c_val = (
+                (self.arr_val[hid_draw_matrix] * k_grid * (self.arr_cat[hid_draw_matrix] == cid)).sum(axis=1)
+                if max_hid_k > 0
+                else 0.0
+            )
+            c_diff = (vis_c_val + hid_c_val) - float(exact_csum)
+            c_sig = max(12000.0, float(exact_csum) * 0.04)
+            log_w -= 0.5 * np.minimum(20.0, (c_diff / c_sig) ** 2)
+
+        # 场次 3 个子池等权混合 (1/3 概率选中每个子池 k，真正按子池宽度归一化密度；S2/S3 平滑衔接右尾溢出至 overflow_hi)
         pool_density = np.zeros(n_mc, dtype=np.float64)
+        full_span = max(1.0, float(stage_hard_max - stage_hard_min))
         for pmin, pmax in zip(pool_mins, pool_maxs):
-            span_scale = max(1.0, float(pmax - pmin) / max(1.0, float(stage_hard_max - stage_hard_min)))
-            pool_density += ((tot_vals >= pmin) & (tot_vals <= pmax)).astype(np.float64) / span_scale
+            span_ratio = max(0.20, float(pmax - pmin) / full_span)
+            pool_density += ((tot_vals >= pmin) & (tot_vals <= pmax)).astype(np.float64) / span_ratio
         if stage_id in (2, 3) and overflow_hi > stage_hard_max:
-            # 实测 S2 有 ~20% 超级肥箱落于 500万~662万，给予平滑右尾先验密度而非一刀切截断
+            # 实测 S2 131 局有 23 局 > 500万、9 局 > 680万（最高 771万），从 500万处平滑衔接密度 1.0 避免人为向 300万以下猛拽
             in_overflow = (tot_vals > stage_hard_max) & (tot_vals <= overflow_hi)
-            tail_decay = np.exp(-2.2 * np.maximum(0.0, tot_vals - stage_hard_max) / float(overflow_hi - stage_hard_max))
-            pool_density += np.where(in_overflow, 0.35 * tail_decay, 0.0)
+            tail_decay = np.exp(-2.0 * np.maximum(0.0, tot_vals - stage_hard_max) / float(overflow_hi - stage_hard_max))
+            pool_density += np.where(in_overflow, 1.0 * tail_decay, 0.0)
         under_gap = np.maximum(0.0, stage_hard_min - tot_vals) / max(1.0, float(stage_hard_min) * 0.12)
         over_gap = np.maximum(0.0, tot_vals - overflow_hi) / max(1.0, float(overflow_hi) * 0.12)
         safe_density = np.maximum(1e-9, pool_density)
         log_w += np.where(pool_density > 0, np.log(safe_density), -4.0 - 4.0 * (under_gap ** 2 + over_gap ** 2))
 
-        # 游戏顶部官方「参考估值 min ~ max」是【仅当前已揭示可见槽位 (vis_vals)】的价值上下界，绝非全箱含黑格上限！
-        # 修复历史 BUG：改为正确约束 vis_vals（仅当全显轮廓 all_shapes_revealed=True 时 vis_vals == tot_vals）
+        # 顶部官方「参考估值」正确观测模型：
+        # - 仅当 vis_ref_min/max 已确认为纯可见槽区间（或精确扣除互不重叠总账后）才约束 vis_vals
+        # - tot_ref_min 永远作为全箱总价值 tot_vals 的合法下界
         if n_vis > 0:
-            if ref_min_value is not None and ref_min_value > 0:
-                gap_lo = np.maximum(0.0, float(ref_min_value) - vis_vals) / max(3500.0, float(ref_min_value) * 0.05)
+            if vis_ref_min is not None and vis_ref_min > 0:
+                gap_lo = np.maximum(0.0, float(vis_ref_min) - vis_vals) / max(3500.0, float(vis_ref_min) * 0.05)
                 log_w -= 3.0 * np.minimum(25.0, gap_lo ** 2)
-            if ref_max_value is not None and ref_max_value > 0:
-                gap_hi = np.maximum(0.0, vis_vals - float(ref_max_value)) / max(8000.0, float(ref_max_value) * 0.08)
+            if vis_ref_max is not None and vis_ref_max > 0:
+                gap_hi = np.maximum(0.0, vis_vals - float(vis_ref_max)) / max(8000.0, float(vis_ref_max) * 0.08)
                 log_w -= 2.5 * np.minimum(25.0, gap_hi ** 2)
+        if tot_ref_min is not None and tot_ref_min > 0:
+            gap_tot_lo = np.maximum(0.0, float(tot_ref_min) - tot_vals) / max(5000.0, float(tot_ref_min) * 0.04)
+            log_w -= 3.5 * np.minimum(25.0, gap_tot_lo ** 2)
 
         # 品质总占格 (测绘线索) 与箱体总占格合理性似然
         for rid, tc_r in locked_rarity_cells.items():
@@ -1086,7 +1240,7 @@ class BidKingBayesianSolver:
             log_w -= 1.5 * (over_c ** 2 + under_c ** 2)
 
         # 软约束线索似然加权 (如 专类均价、定格估价、紫色/金色/红色均价、顶阶估价、巨物估价)
-        for scl in soft_stat_clues:
+        for scl_i, scl in enumerate(soft_stat_clues):
             target_v = float(scl.target_value)
             if scl.metric == "mean_item_value":
                 if scl.filter_type == "rarity" and scl.rarity_code:
@@ -1116,8 +1270,14 @@ class BidKingBayesianSolver:
                 else:
                     continue
                 mean_est = np.where(v_cnt > 0, v_sum / np.maximum(1.0, v_cnt), 0.0)
-                sigma = max(15000.0, target_v * 0.14)
-                log_w += np.where(v_cnt > 0, -0.5 * ((mean_est - target_v) / sigma) ** 2, -6.0)
+                sigma = max(4500.0, target_v * 0.045)
+                log_w += np.where(v_cnt > 0, -0.5 * np.minimum(25.0, ((mean_est - target_v) / sigma) ** 2), -6.0)
+                if scl_i in mean_valid_ks:
+                    # 50 倍数小数均价反推出的合法件数集合：对非法件数施以温和惩罚保留容错
+                    vk_arr = np.array(mean_valid_ks[scl_i], dtype=np.int32)
+                    cnt_int = np.rint(v_cnt).astype(np.int32)
+                    in_valid_k = np.isin(cnt_int, vk_arr)
+                    log_w += np.where(in_valid_k, 0.0, -2.2)
             elif scl.is_single_sample and scl.filter_type in ("largest_cells_item", "highest_rarity_item"):
                 # 单件极值抽样约束 (如 8402 巨物估价: 随机1件占格最多藏品的价值为 2,250；8401 顶阶估价)
                 all_draw = np.concatenate([vis_draw, np.where(k_grid, hid_draw_matrix, -1)], axis=1) if max_hid_k > 0 else vis_draw
@@ -1220,7 +1380,7 @@ class BidKingBayesianSolver:
             hard_min_total = max(hard_min_total, min(int(phys_hi), lp_min_total))
             hard_max_total = max(hard_min_total, min(hard_max_total, lp_max_total))
 
-        hidden_exp_cells = 0.0 if all_shapes_revealed else float(np.dot(actual_hid_cells, weights))
+        hidden_exp_cells = 0.0 if no_hidden_items else float(np.dot(actual_hid_cells, weights))
         hidden_ev_sum = max(0, ev_total - visible_ev_sum)
 
         # 8) 博弈竞拍最优解计算 (剥离沉没成本 + 计入 25% 溢价分红期权 + 4人共同价值拍卖赢家诅咒折价)
@@ -1229,8 +1389,12 @@ class BidKingBayesianSolver:
         next_min_raise = max(start_bid, current_highest_bid + min_inc) if current_highest_bid > 0 else start_bid
 
         # 若此时停手，对手以 current_highest_bid 成交时我方获得的 25% 溢价分红期望
+        # 实盘证实分红基数为获拍者总花费（裸拍价 + 门票 + 线索/抢拍费），按场次补入保守对手附加成本估计
         if current_highest_bid > 0:
-            overpay_samples = np.maximum(0.0, float(current_highest_bid) - tot_vals_clamped)
+            opp_extra_fee = {1: 6_000, 2: 60_000, 3: 120_000}.get(stage_id, 0)
+            if opponent_flash_bid:
+                opp_extra_fee += int(flash_bid_fee or {1: 20_000, 2: 100_000, 3: 200_000}.get(stage_id, 0))
+            overpay_samples = np.maximum(0.0, float(current_highest_bid + opp_extra_fee) - tot_vals_clamped)
             exp_pass_div = int(round(0.25 * float(np.dot(overpay_samples, weights))))
         else:
             exp_pass_div = 0
@@ -1289,8 +1453,8 @@ class BidKingBayesianSolver:
         # 实盘铁证：第 2 回合信息不足且抢拍费最高(15万/30万)，盲目抢拍既砍掉 R3/R4 免费线索又向对手广播肥箱信号，严重负 EV！
         # 因此：严禁第 2 回合抢拍；仅在 R3/R4 信息充分(隐藏黑格 <= 45)、且保底分位 P25 扣除抢拍费后仍远超真实场均时才建议抢拍。
         stage_mid = int(round(sum((a + b) * 0.5 for a, b in zip(pool_mins, pool_maxs)) / len(pool_mins)))
-        # 新贵/富豪场真实分布右偏，基准线需对齐实测真实均值而非简单子池均值
-        emp_base = {1: 315_000, 2: 3_150_000, 3: 6_800_000}.get(stage_id, stage_mid)
+        # 新贵/富豪场真实分布右偏，基准线对齐实测真实均值（18局 S3 实测均值约 535万）
+        emp_base = {1: 315_000, 2: 3_150_000, 3: 5_350_000}.get(stage_id, stage_mid)
         flash_ref_mid = max(stage_mid, emp_base)
         flash_adv = None
         should_flash_bid = False
@@ -1447,7 +1611,9 @@ class BidKingBayesianSolver:
                     required_max_rarity=required_max_rarity,
                     locked_rarity_count=locked_rarity_count,
                     locked_rarity_cells=locked_rarity_cells,
-                    exhausted_rarities=exhausted_rarities,
+                    exhausted_rarities=exhausted_rarities | ex_hid_rars,
+                    exhausted_categories=ex_hid_cats,
+                    all_items_visible=bool(all_items_visible),
                     lp_min_total=lp_min_total,
                     lp_max_total=lp_max_total,
                 )
@@ -1651,6 +1817,8 @@ class BidKingBayesianSolver:
         locked_rarity_count: Optional[Dict[int, int]] = None,
         locked_rarity_cells: Optional[Dict[int, int]] = None,
         exhausted_rarities: Optional[set] = None,
+        exhausted_categories: Optional[set] = None,
+        all_items_visible: bool = False,
         lp_min_total: Optional[int] = None,
         lp_max_total: Optional[int] = None,
     ) -> Tuple[int, str]:
@@ -1661,6 +1829,7 @@ class BidKingBayesianSolver:
         locked_rarity_count = locked_rarity_count or {}
         locked_rarity_cells = locked_rarity_cells or {}
         exhausted_rarities = exhausted_rarities or set()
+        exhausted_categories = exhausted_categories or set()
 
         stage_key = f"stage_{stage_id}"
         # 个人线索商店统一售价: 大众场1,000 / 新贵场3,000 / 富豪场6,000
@@ -1706,6 +1875,8 @@ class BidKingBayesianSolver:
                 return int(stage_mid * 0.08), "配合已知总格数100%锁死真值"
             return int(round(shop_p * 5.0 * unc_mult * rnd_mult_global)), "直接锁定全箱总价±12%"
         if kind == "reveal_all" and "rarity" in fields:
+            if all_items_visible:
+                return int(shop_p * 0.15), "全箱品质已亮，无需重买"
             return int(round(shop_p * 4.2 * unc_mult * rnd_mult_global)), "全箱品质颜色一次全亮"
 
         # 2) 数值统计类 (总账 / 均价 / 清点 / 测绘 / 顶阶探测)
@@ -1775,7 +1946,48 @@ class BidKingBayesianSolver:
             m = {3: 2.48, 2: 1.65, 1: 0.78}.get(n_f, 1.1)
             return int(round(shop_p * m * unc_mult * rnd_mult_random)), f"揭示极值大件{n_f}项属性"
 
-        # 4) 按条件整批揭示 (如 品类开箱 / 整类轮廓品质)
+        # 4) 按条件整批揭示（修复 14 张卡实际 rule_parsed.kind 分派：reveal_by_rarity / reveal_random_categories / reveal_fixed_category）
+        if kind == "reveal_by_rarity":
+            rc = rp.get("rarity_code", "A")
+            rid = RARITY_ORDER.get(rc, 3)
+            if rid > max_rarity_cap:
+                return 0, f"已证实箱内无{rc}级藏品，废卡别买"
+            if rid in exhausted_rarities:
+                return int(shop_p * 0.20), f"{rc}级已全部摸清，无需重买"
+            m_map = {
+                "Z": 3.6 if stage_id >= 2 else 1.30,
+                "S": 2.8 if stage_id >= 2 else 1.40,
+                "A": 1.65,
+                "B": 0.95,
+                "C": 0.60,
+            }
+            m = m_map.get(rc, 1.2)
+            syn_tag = ""
+            if rc == "Z" and required_max_rarity == 5:
+                m *= 1.25
+                syn_tag = "·已确认有Z协同提权"
+            return int(round(shop_p * m * unc_mult * rnd_mult_global)), f"整组揭示全部{rc}级轮廓{syn_tag}"
+
+        if kind == "reveal_random_categories":
+            rem_ratio = max(0.20, float(6 - len(exhausted_categories)) / 6.0)
+            cnt = rp.get("count") or 1
+            if "full_item" in fields:
+                m = 4.2 * (0.40 + 0.60 * rem_ratio)
+                return int(round(shop_p * m * unc_mult * rnd_mult_global)), "整类藏品直接开箱现身"
+            m = (2.35 if cnt >= 2 else 1.55) * (0.35 + 0.65 * rem_ratio)
+            return int(round(shop_p * m * unc_mult * rnd_mult_global)), f"随机{cnt}品类全亮品质与品类"
+
+        if kind == "reveal_fixed_category":
+            cid = rp.get("category_id")
+            if cid in exhausted_categories:
+                return int(shop_p * 0.25), "该品类已被揭示，避免重复购买"
+            m = 1.55
+            if cid == top_theme_cat:
+                m *= 1.22
+            if cid in (3, 4, 5):
+                m *= 1.18
+            return int(round(shop_p * m * unc_mult * rnd_mult_global)), "专类整组轮廓鉴影"
+
         if kind == "reveal_filtered_items":
             if "full_item" in fields:
                 return int(round(shop_p * 4.2 * unc_mult * rnd_mult_global)), "整类藏品直接开箱现身"

@@ -8,9 +8,9 @@ r"""
    - 对局结束 (MATCH_END: 出现 BID WON / 盲盒价值 / 获拍者花费 / 获拍者收益 / 下一步 弹窗)
 2. 自动提取开箱结算真值 (盲盒价值、获拍者花费、获拍者收益、获拍者昵称)，与赛前最后一次有效 HUD 估值做偏差复盘
 3. 落盘保存：
-   - logs\matches_summary.jsonl (结构化每局汇总)
-   - logs\matches_summary.tsv   (Excel/记事本可直接打开的对账表)
-   - logs\matches\<match_id>\events.jsonl + 关键帧截图 (.jpg)
+   - logs/matches_summary.jsonl (结构化每局汇总)
+   - logs/matches_summary.tsv   (Excel/记事本可直接打开的对账表)
+   - logs/matches/<match_id>/events.jsonl + 关键帧截图 (.jpg)
 """
 
 from __future__ import annotations
@@ -50,6 +50,7 @@ class ActiveMatchSession:
     pre_settle_ceiling: int = 0
     pre_settle_highest_bid: int = 0
     pre_settle_visible_slots: int = 0
+    wallet_start: Optional[int] = None
     stat_clues_texts: List[str] = field(default_factory=list)
     settled: bool = False
     settled_box_value: Optional[int] = None
@@ -280,11 +281,12 @@ class MatchLifecycleLogger:
         cur = self.current
         cur.stage_id = report.stage_id
         cur.stage_name = report.stage_name
-        if scan.phase == "final_auction":
-            cur.last_round = max(cur.last_round, 4)
-        elif scan.round_num:
+        if scan.round_num:
             cur.last_round = scan.round_num
         cur.last_phase = scan.phase
+        wc_cur = getattr(scan, "wallet_coins", None)
+        if cur.wallet_start is None and wc_cur is not None and int(wc_cur) > 0:
+            cur.wallet_start = int(wc_cur)
         if scan.sunk_cost is not None and 0 <= scan.sunk_cost <= 500_000:
             # 仅在线索/抢拍阶段记录沉没投入；终局获拍瞬间游戏会把成交价叠加进右上角「本局投入」，避免污染线索投入统计
             if scan.phase != "final_auction" or (cur.last_sunk_cost == 0 and scan.sunk_cost < 50_000):
@@ -339,6 +341,11 @@ class MatchLifecycleLogger:
             "phase": scan.phase,
             "stage_id": cur.stage_id,
             "sunk_cost": scan.sunk_cost,
+            "wallet_coins": getattr(scan, "wallet_coins", None),
+            "countdown_sec": getattr(scan, "countdown_sec", None),
+            "bids_left": getattr(scan, "final_bids_left", None),
+            "my_leading": bool(getattr(scan, "my_leading_final", False)),
+            "opp_bids": list(getattr(scan, "final_opponent_bids", None) or []),
             "ref_range": [scan.ref_min_value, scan.ref_max_value],
             "highest_bid": report.current_highest_bid,
             "visible_slots": eff_slots,
@@ -480,6 +487,8 @@ class MatchLifecycleLogger:
             "pre_settle_ev": cur.pre_settle_ev,
             "pre_settle_safe_bid": cur.pre_settle_safe_bid,
             "pre_settle_ceiling": cur.pre_settle_ceiling,
+            "final_naked_bid": cur.pre_settle_highest_bid,
+            "wallet_start": cur.wallet_start,
             "true_box_value": true_val,
             "winner_name": winner,
             "winner_spend": spend,

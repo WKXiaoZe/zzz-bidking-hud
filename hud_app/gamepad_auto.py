@@ -59,32 +59,37 @@ STAGE_MIN_FUNDS = {1: 0, 2: 500_000, 3: 1_000_000}
 
 # 按余额保守自动选场阈值（带迟滞缓冲带，防止在门槛边缘反复横跳，同时确保进高阶场能打满顶级肥箱终局报价）
 # - 大众场 (S1): 0门票 / 盒价20万~40万 -> 余额 < 520万 默认刷大众场；若从新贵场回撤至 < 460万 自动退回
-# - 新贵场 (S2): 5万门票 / 盒价50万~500万 -> 余额 >= 520万 才稳健升级进入；跌破 460万 立即降回大众场
-# - 富豪场 (S3): 10万门票 / 盒价300万~1000万 -> 余额 >= 1,200万 才稳健升级进入；跌破 1,050万 立即降回新贵场
+# - 新贵场 (S2): 5万门票 / 盒价50万~500万 -> 余额 >= 520万 升级进入并作为长期主力场；跌破 460万 退回大众场
+# - 富豪场 (S3): 10万门票 / 盒价300万~1000万 -> 余额 >= 1,500万 稳健升级进入；跌破 1,350万 自动降回新贵场
 AUTO_STAGE_UP_S2 = 5_200_000
 AUTO_STAGE_DOWN_S1 = 4_600_000
-AUTO_STAGE_UP_S3 = 12_000_000
-AUTO_STAGE_DOWN_S2 = 10_500_000
+AUTO_STAGE_UP_S3 = 15_000_000
+AUTO_STAGE_DOWN_S2 = 13_500_000
+AUTO_STAGE_ALLOW_S3 = True
 STAGE_NAMES_CN = {1: "大众场", 2: "新贵场", 3: "富豪场"}
 
 
-def resolve_conservative_stage(wallet_coins: int, current_stage: int = 1) -> int:
-    """根据当前余额与上一锁定场次，做带迟滞缓冲的保守自动选场"""
+def resolve_conservative_stage(
+    wallet_coins: int,
+    current_stage: int = 1,
+    allow_s3: bool = AUTO_STAGE_ALLOW_S3,
+) -> int:
+    """根据当前余额与上一锁定场次，做带迟滞缓冲的保守自动选场（≥520万进S2，≥1500万进S3）"""
     cur = current_stage if current_stage in (1, 2, 3) else 1
     if cur == 3:
         if wallet_coins < AUTO_STAGE_DOWN_S1:
             return 1
-        if wallet_coins < AUTO_STAGE_DOWN_S2:
+        if (not allow_s3) or (wallet_coins < AUTO_STAGE_DOWN_S2):
             return 2
         return 3
     if cur == 2:
-        if wallet_coins >= AUTO_STAGE_UP_S3:
+        if allow_s3 and wallet_coins >= AUTO_STAGE_UP_S3:
             return 3
         if wallet_coins < AUTO_STAGE_DOWN_S1:
             return 1
         return 2
     # cur == 1
-    if wallet_coins >= AUTO_STAGE_UP_S3:
+    if allow_s3 and wallet_coins >= AUTO_STAGE_UP_S3:
         return 3
     if wallet_coins >= AUTO_STAGE_UP_S2:
         return 2
@@ -326,6 +331,7 @@ class AutoDecision:
     cooldown_sec: float = 0.0
     request_fast_rescan_ms: int = 0
     stop_reason: Optional[str] = None
+    fast_input: bool = False
 
 
 class BidKingAutoPilot:
@@ -393,6 +399,10 @@ class BidKingAutoPilot:
         self._final_bid_stable_count: int = 0
         self._final_known_floor_bid: int = 0
         self._final_last_submitted_bid: int = 0
+        self._final_hb_changed_ts: float = 0.0
+        self._final_my_accepted_bids: int = 0
+        self._final_last_my_lead_bid: int = 0
+        self._final_bids_left_est: int = 5
         self._clue_move_streak: int = 0
         self._clue_buy_stat_clicked_ts: float = 0.0
         self._clue_buy_stat_pre_count: int = 0
@@ -430,6 +440,10 @@ class BidKingAutoPilot:
         self._final_no_my_bid_since = None
         self._final_known_floor_bid = 0
         self._final_last_submitted_bid = 0
+        self._final_hb_changed_ts = 0.0
+        self._final_my_accepted_bids = 0
+        self._final_last_my_lead_bid = 0
+        self._final_bids_left_est = 5
         self._clue_move_streak = 0
         self._clue_buy_stat_clicked_ts = 0.0
         self._clue_buy_stat_pre_count = 0
@@ -480,6 +494,10 @@ class BidKingAutoPilot:
         self._final_bid_stable_count = 0
         self._final_known_floor_bid = 0
         self._final_last_submitted_bid = 0
+        self._final_hb_changed_ts = 0.0
+        self._final_my_accepted_bids = 0
+        self._final_last_my_lead_bid = 0
+        self._final_bids_left_est = 5
         self._clue_move_streak = 0
         self._clue_buy_stat_clicked_ts = 0.0
         self._clue_buy_stat_pre_count = 0
@@ -566,7 +584,8 @@ class BidKingAutoPilot:
             return AutoDecision(reason="虚拟手柄正在执行上一组按键...")
         if t_now < self._cooldown_until:
             rem = self._cooldown_until - t_now
-            return AutoDecision(reason=f"冷却等待中 ({rem:.1f}s)")
+            fast_cd = min(360, max(180, int(rem * 1000) + 50)) if scan.phase == "final_auction" else 0
+            return AutoDecision(reason=f"冷却等待中 ({rem:.1f}s)", request_fast_rescan_ms=fast_cd)
 
         dec = self._decide(scan, report, t_now)
         if dec.stop_reason:
@@ -579,7 +598,8 @@ class BidKingAutoPilot:
                 safe_acts = [a for a in dec.actions if a.strip().upper() != "B"]
                 dec.actions = safe_acts
             if dec.actions:
-                self._cooldown_until = t_now + max(0.35, dec.cooldown_sec)
+                min_cd = 0.16 if dec.fast_input else 0.35
+                self._cooldown_until = t_now + max(min_cd, dec.cooldown_sec)
                 self._set_status(f"运行中（第 {self.completed_matches + 1} 局）· {dec.reason}")
                 self._log(f"[{scan.phase}] {' '.join(dec.actions)} ← {dec.reason}")
                 fast_ms = dec.request_fast_rescan_ms
@@ -590,7 +610,15 @@ class BidKingAutoPilot:
                     if on_action_done:
                         on_action_done(ok, info, fast_ms)
 
-                self.driver.send_actions_async(dec.actions, on_done=_cb)
+                if dec.fast_input:
+                    self.driver.send_actions_async(
+                        dec.actions,
+                        on_done=_cb,
+                        hold_range=(45, 65),
+                        gap_range=(82, 118),
+                    )
+                else:
+                    self.driver.send_actions_async(dec.actions, on_done=_cb)
         elif dec.reason:
             self._set_status(f"运行中（第 {self.completed_matches + 1} 局）· {dec.reason}")
 
@@ -1108,13 +1136,32 @@ class BidKingAutoPilot:
                 return AutoDecision(reason="终局倒计时归 0，等待开箱结算或退回大厅...")
             self._final_zero_since = None
             self._final_zero_probe_count = 0
+
+            # 实时维护 5 次出价配额与对手抬价活跃度状态
+            if scan.final_bids_left is not None:
+                self._final_bids_left_est = max(0, min(5, int(scan.final_bids_left)))
+            if self._last_final_bid_seen != report.current_highest_bid:
+                self._last_final_bid_seen = report.current_highest_bid
+                self._final_bid_stable_count = 1
+                self._final_hb_changed_ts = t_now
+            else:
+                self._final_bid_stable_count += 1
+                if self._final_hb_changed_ts <= 0.0:
+                    self._final_hb_changed_ts = t_now
+
             if scan.my_leading_final or scan.final_cannot_bid_reason == "leading":
-                self._final_bid_stable_count = 0
+                if report.current_highest_bid > self._final_last_my_lead_bid:
+                    self._final_last_my_lead_bid = report.current_highest_bid
+                    self._final_my_accepted_bids += 1
+                    if scan.final_bids_left is None:
+                        self._final_bids_left_est = max(0, 5 - self._final_my_accepted_bids)
                 self._final_no_my_bid_since = None
                 return AutoDecision(
-                    reason=f"终局我方最高价领先（{report.current_highest_bid:,}），静待结算！"
+                    reason=f"终局我方最高价领先（{report.current_highest_bid:,}，余 {self._final_bids_left_est} 手），静待结算！",
+                    request_fast_rescan_ms=320,
                 )
             if scan.final_bids_left == 0 or scan.final_cannot_bid_reason == "no_count":
+                self._final_bids_left_est = 0
                 self._final_no_my_bid_since = None
                 return AutoDecision(reason="终局出价次数已用尽，等待开箱结算")
             if scan.final_cannot_bid_reason == "no_funds":
@@ -1173,33 +1220,101 @@ class BidKingAutoPilot:
                     reason=f"估值单帧突涨({prev_ev:,}→{cur_ev:,})，复核稳定后再跟价...",
                     request_fast_rescan_ms=260,
                 )
-            if self._last_final_bid_seen == report.current_highest_bid:
-                self._final_bid_stable_count += 1
-            else:
-                self._last_final_bid_seen = report.current_highest_bid
-                self._final_bid_stable_count = 1
 
-            # 极速出价模式：直接使用手柄 ≡ (START) 一键【最低出价】，避免慢速调价被压哨截胡
-            # 仅在紧贴上限最后 1 档且倒计时仍充裕(>6s)时多复核 1 帧防对手同步抬价狙击；倒计时 <=6s 压哨期零迟疑秒反击！
-            _, small_inc, _ = self.stage_bid_steps.get(report.stage_id, (20000, 20000, 100000))
+            # 五手配额动态规划状态机（精确适配正式服「30s开局不重置 + ≤5s加时每次出价重置回5s」机制）：
+            _, small_inc, big_inc = self.stage_bid_steps.get(report.stage_id, (20000, 20000, 100000))
+            bids_left = self._final_bids_left_est
+            steps_to_cap = max(1, (bid_cap - nxt) // max(1, small_inc) + 1)
+            hb_quiet_sec = max(0.0, t_now - self._final_hb_changed_ts)
+            cd = scan.countdown_sec
+            # 真正生死压哨仅 <= 2s；3~5s 为正常加时重置搏杀窗；>= 8s 为开局充裕倒计时（不重置）
+            is_hard_buzzer = (cd is not None) and (cd <= 2)
+            active_opp_cnt = len([b for b in (scan.final_opponent_bids or []) if b and int(b) > 0])
+
+            # 铁律 1（开局 30s→8s 憋子弹期）：离落锤还远，绝不在 24s/19s/14s 往低价白扔前 1~2 手！
+            # 等对手替我们互耗手数，或自然走到 cd <= 7s（离 5s 加时仍有 2s 安全余量）再出第一枪，零流拍且不暴露底牌！
+            if cd is not None and (cd >= 10 or (cd >= 8 and steps_to_cap > bids_left)):
+                # 顺手零成本焦点预摆位：大肥箱且倒计时充裕(>=12s)时，若黄框停在默认 idx=0(-步长)，提前右移至 idx=1(+步长)为加时跳档省出 1 键
+                if cd >= 12 and steps_to_cap >= 5 and scan.focus_raise_idx == 0:
+                    return AutoDecision(
+                        actions=["R"],
+                        reason=f"开局憋弹观望({cd}s)：肥箱预将调价焦点 0→1(+小步)，不提前耗手",
+                        cooldown_sec=0.45,
+                        request_fast_rescan_ms=360,
+                    )
+                return AutoDecision(
+                    reason=(
+                        f"开局憋弹观望：倒计时 {cd}s 充裕，不提前在 {nxt:,} 耗手"
+                        f"（余 {bids_left} 手 / 距上限 {steps_to_cap} 档），待 ≤7s 或对手抬价后再出手"
+                    ),
+                    request_fast_rescan_ms=360,
+                )
+
+            # 铁律 2A（加时多对手互抬短观望 1.5s）：刚重置到 4~5s、场上 >=2 名对手正激烈互抬且子弹远不够一路 +1 档时，
+            #         极速观望至多 1.5s 看对手是否继续互耗手数；满 1.5s 或掉到 <=3s 立刻出手！
+            if (
+                report.current_highest_bid > 0
+                and cd is not None
+                and cd >= 4
+                and steps_to_cap > max(2, bids_left)
+                and active_opp_cnt >= 2
+                and hb_quiet_sec < 1.5
+            ):
+                return AutoDecision(
+                    reason=(
+                        f"加时保弹短观望：现价 {report.current_highest_bid:,} 远低于上限 {bid_cap:,}"
+                        f"（余 {bids_left} 手 / 距上限 {steps_to_cap} 档，静默 {hb_quiet_sec:.1f}s，倒计时 {cd}s）"
+                    ),
+                    request_fast_rescan_ms=220,
+                )
+
+            # 铁律 2B（加时稀缺子弹极速跳档）：前 3 手低价 START 试探不浪费钱；
+            #         打到仅剩 1~2 手且距安全线仍 >= 5 档（S2 ≥125万 / S3 ≥250万）时，
+            #         严格仅在实打实刚重置回 4~5s 加时窗 (cd is not None and cd >= 4) 内触发极速 2 帧跳档宏：
+            #         单批组合宏(~0.65s)调到位 -> 140ms 复扫核验 <= bid_cap -> 极速 X 提交（全程 ~1.3s，不盲交超价）；
+            #         若 cd <= 3 或 cd=None 一律不进调价，直接走铁律 3 单键 START 秒抢，彻底杜绝 081459_S3 式超时丢箱！
+            if (
+                (cd is not None and cd >= 4)
+                and bids_left <= 2
+                and steps_to_cap >= 5
+                and scan.my_bid is not None
+                and scan.my_bid > 0
+                and report.current_highest_bid > 0
+            ):
+                half_gap = ((bid_cap - nxt) // 2 // max(1, small_inc)) * small_inc
+                jump_add = min(big_inc, half_gap)
+                if jump_add >= 2 * small_inc:
+                    jump_target = min(bid_cap, nxt + jump_add)
+                    return self._final_limit_order(
+                        scan=scan,
+                        report=report,
+                        bid_cap=bid_cap,
+                        t_now=t_now,
+                        target_price=jump_target,
+                        fast_overtime=True,
+                    )
+
+            # 铁律 3（常规 & 压哨极速出价）：单键 ≡ (START) 一键【最低出价】；
+            #         仅在紧贴上限最后 1 档且倒计时 >= 4s 充裕时复核 1 帧防同步狙击，<= 3s 或跳变帧零迟疑极速秒抢！
             near_cap = (nxt + small_inc) > bid_cap
-            is_buzzer = (scan.countdown_sec is not None) and (scan.countdown_sec <= 6)
-            if near_cap and (not is_buzzer) and self._final_bid_stable_count < 2:
+            if near_cap and (cd is not None and cd >= 4) and self._final_bid_stable_count < 2:
                 return AutoDecision(
                     reason=f"下口 {nxt:,} 紧贴上限 {bid_cap:,}，复核 1 帧防同步抬价...",
-                    request_fast_rescan_ms=240,
+                    request_fast_rescan_ms=200,
                 )
 
             self._final_last_submitted_bid = nxt
             min_bid_btn = self._key("final_min_bid")
-            cd_sec = 0.95 if is_buzzer else 1.35
-            rescan_ms = 280 if is_buzzer else 360
-            tag = "⚡压哨秒抢" if is_buzzer else "一键最低出价"
+            urgent = (cd is None) or (cd <= 3)
+            cd_sec = 0.65 if urgent else 1.00
+            rescan_ms = 200 if urgent else 260
+            tag = "⚡压哨秒抢" if is_hard_buzzer else ("⚡加时急抢" if urgent else "一键最低出价")
             return AutoDecision(
                 actions=[min_bid_btn],
-                reason=f"{tag}按 {min_bid_btn}【最低出价】{nxt:,}（上限 {bid_cap:,}）",
+                reason=f"{tag}按 {min_bid_btn}【最低出价】{nxt:,}（上限 {bid_cap:,}，余 {bids_left} 手）",
                 cooldown_sec=cd_sec,
                 request_fast_rescan_ms=rescan_ms,
+                fast_input=urgent,
             )
 
         return AutoDecision(reason=f"当前阶段 {phase} 无需操作")
@@ -1210,8 +1325,10 @@ class BidKingAutoPilot:
         report: ValuationReport,
         bid_cap: int,
         t_now: Optional[float] = None,
+        target_price: Optional[int] = None,
+        fast_overtime: bool = False,
     ) -> AutoDecision:
-        """终局精确限价单执行器：通过 - / + / ++ 调准「我的出价」后按 X 提交，100% 免疫市价单狙击"""
+        """终局精确限价单执行器：通过 - / + / ++ 调准「我的出价」至 target_price（默认最低合法口）后按 X 提交"""
         cur_my = scan.my_bid
         if cur_my is None or cur_my <= 0:
             now_v = time.monotonic() if t_now is None else t_now
@@ -1237,14 +1354,15 @@ class BidKingAutoPilot:
         if scan.final_cannot_bid_reason == "price_low" and cur_my > 0:
             self._final_known_floor_bid = max(self._final_known_floor_bid, cur_my + small_inc)
 
-        lo_ok = max(report.next_min_raise_bid, self._final_known_floor_bid)
-        if lo_ok > bid_cap:
+        lo_min = max(report.next_min_raise_bid, self._final_known_floor_bid)
+        if lo_min > bid_cap:
             return AutoDecision(
-                reason=f"实测最低合法口 {lo_ok:,} 已超上限 {bid_cap:,}，停手坐等 +{report.expected_pass_dividend:,} 分红！"
+                reason=f"实测最低合法口 {lo_min:,} 已超上限 {bid_cap:,}，停手坐等 +{report.expected_pass_dividend:,} 分红！"
             )
-        # 仅在无人出价首口(hb==0 且无实测下界)时容忍游戏自带默认拟出价（大众场 80k / 新贵场 250k / 富豪场 500k）；
-        # 一旦有人出价(hb>0)或存在实测下界，严卡精确最低一口 hi_ok == lo_ok，杜绝多交 1 档(如 750k 错交成 1,000k)！
-        if report.current_highest_bid == 0 and self._final_known_floor_bid == 0:
+        lo_ok = min(bid_cap, max(lo_min, int(target_price))) if (target_price is not None and target_price > 0) else lo_min
+        # 仅在无人出价首口(hb==0 且无实测下界且未指定跳档目标价)时容忍游戏自带默认拟出价；
+        # 一旦有人出价(hb>0)或指定了目标价，严卡精确 hi_ok == lo_ok，杜绝多交 1 档！
+        if report.current_highest_bid == 0 and self._final_known_floor_bid == 0 and target_price is None:
             slack = max(small_inc, 30000) if report.stage_id == 1 else max(small_inc, 50000)
         else:
             slack = 0
@@ -1253,24 +1371,102 @@ class BidKingAutoPilot:
         need_raise = (cur_my < lo_ok) or (scan.final_cannot_bid_reason == "price_low")
         need_lower = (cur_my > hi_ok) or (cur_my > bid_cap)
 
-        # 1) 拟出价已落在精确安全区间 [lo_ok, hi_ok] 且严格 <= bid_cap -> 发 X 限价提交！
-        # 防对手同步加价顶穿上限：若当前拟出价已贴近 bid_cap，且最高价刚变动，多复核 1 帧再按 X
-        if not need_raise and not need_lower:
+        # 1) 拟出价已落在安全验收区间且严格 <= bid_cap -> 发 X 限价提交！
+        # 加时跳档(fast_overtime)宽容验收：只要已超过最低合法口且严格 <= bid_cap（例如目标跳+3档，途中对手抢加1档导致拟价落到+2~+4档且仍<=bid_cap），
+        # 直接秒按 X 成交，绝不为了差 1 档去反复倒车按 - 浪费宝贵 5 秒加时！
+        fast_accept = (
+            fast_overtime
+            and (scan.final_cannot_bid_reason != "price_low")
+            and (lo_min <= cur_my <= bid_cap)
+            and (cur_my >= min(lo_ok, lo_min + small_inc))
+        )
+        if fast_accept or (not need_raise and not need_lower):
             near_cap = (cur_my + small_inc) > bid_cap
-            if near_cap and self._final_bid_stable_count < 2:
+            if (not fast_overtime) and near_cap and self._final_bid_stable_count < 2:
                 return AutoDecision(
                     reason=f"拟出价 {cur_my:,} 紧贴上限 {bid_cap:,}，复核 1 帧防对手同步顶穿...",
                     request_fast_rescan_ms=260,
                 )
             self._final_last_submitted_bid = cur_my
+            tag_l = "⚡跳档限价单" if (target_price is not None and target_price > lo_min) else "限价单"
             return AutoDecision(
                 actions=[self._key("final_confirm_bid")],
-                reason=f"限价单按 X【确认出价】{cur_my:,}（上限 {bid_cap:,}，精确最低口）",
-                cooldown_sec=1.8,
-                request_fast_rescan_ms=480,
+                reason=f"{tag_l}按 X【确认出价】{cur_my:,}（上限 {bid_cap:,}，目标 {lo_ok:,}）",
+                cooldown_sec=0.65 if fast_overtime else 1.6,
+                request_fast_rescan_ms=220 if fast_overtime else 420,
+                fast_input=fast_overtime,
             )
 
-        # 2) 拟出价过低 -> 单步闭环调高至精确 lo_ok（严禁连按 A×2 或在 cur_my<=hb 时按 ++！）
+        # 2) 加时极速跳档一步合并调价宏（不含 X 绝不盲交！约 0.65s 调到位 -> 140ms 复扫核验 <= bid_cap 再交 X）
+        if fast_overtime:
+            cur_f = scan.focus_raise_idx
+            if cur_f is None:
+                return AutoDecision(
+                    actions=["R"],
+                    reason=f"加时跳档唤醒调价焦点（{cur_my:,}→{lo_ok:,}）",
+                    cooldown_sec=0.16,
+                    request_fast_rescan_ms=140,
+                    fast_input=True,
+                )
+            if need_raise:
+                macro: List[str] = []
+                if cur_my <= report.current_highest_bid:
+                    # 实机规律：cur_my<=hb 时在 idx=1(+小步) 按第 1 下 A 会直接同步到 lo_min (=hb+small_inc)
+                    if cur_f == 0:
+                        macro.append("R")
+                    elif cur_f == 2:
+                        macro.append("L")
+                    macro.append("A")  # 同步至 lo_min
+                    rem_jump = max(0, lo_ok - lo_min)
+                    if rem_jump >= big_inc and (lo_min + big_inc) <= bid_cap:
+                        macro.extend(["R", "A"])  # 移至 idx=2(+大步) 一步跳高
+                        est_next = lo_min + big_inc
+                    else:
+                        max_safe_extra = max(0, (bid_cap - lo_min) // max(1, small_inc))
+                        extra_small = min(3, max_safe_extra, rem_jump // max(1, small_inc))
+                        if extra_small > 0:
+                            macro.extend(["A"] * extra_small)
+                        est_next = lo_min + extra_small * small_inc
+                else:
+                    gap = max(small_inc, lo_ok - cur_my)
+                    if gap >= big_inc and (cur_my + big_inc) <= bid_cap and (cur_my + big_inc) <= lo_ok:
+                        if cur_f < 2:
+                            macro.extend(["R"] * (2 - cur_f))
+                        macro.append("A")
+                        est_next = cur_my + big_inc
+                    else:
+                        max_safe_extra = max(0, (bid_cap - cur_my) // max(1, small_inc))
+                        if max_safe_extra <= 0:
+                            return AutoDecision(
+                                reason=f"调高一档({cur_my + small_inc:,})将超上限 {bid_cap:,}，停手保本等分红"
+                            )
+                        extra_small = max(1, min(3, max_safe_extra, (gap + small_inc - 1) // max(1, small_inc)))
+                        if cur_f == 0:
+                            macro.append("R")
+                        elif cur_f == 2:
+                            macro.append("L")
+                        macro.extend(["A"] * extra_small)
+                        est_next = cur_my + extra_small * small_inc
+                return AutoDecision(
+                    actions=macro,
+                    reason=f"⚡加时跳档极速宏 {cur_my:,}→约{est_next:,} (目标={lo_ok:,}，不含X核验后再交)",
+                    cooldown_sec=0.18,
+                    request_fast_rescan_ms=140,
+                    fast_input=True,
+                )
+            # fast_overtime 下仅当真超过 bid_cap 才需要极速调低
+            over = max(dec_abs, cur_my - bid_cap)
+            clicks = max(1, min(3, (over + dec_abs - 1) // max(1, dec_abs)))
+            macro_low: List[str] = (["L"] * cur_f) + (["A"] * clicks)
+            return AutoDecision(
+                actions=macro_low,
+                reason=f"⚡加时拟出价超限({cur_my:,}>{bid_cap:,})，极速宏下调 {clicks} 档核验",
+                cooldown_sec=0.18,
+                request_fast_rescan_ms=140,
+                fast_input=True,
+            )
+
+        # 3) 常规限价单：拟出价过低 -> 单步闭环调高至精确 lo_ok（严禁连按 A×2 或在 cur_my<=hb 时按 ++！）
         # 实机证实：当 cur_my <= hb 时在 +small_inc 上按第 1 下 A，游戏客户端会直接跳升至最低合法价 hb + small_inc；
         # 若连发 A×2 或盲按 ++，第 2 下会直接多顶一档 +250k 甚至顶穿 bid_cap！
         if need_raise:
@@ -1299,9 +1495,10 @@ class BidKingAutoPilot:
                 target_idx=target_idx,
                 clicks=clicks,
                 desc=f"单步调高拟出价 {cur_my:,}→{est_next:,} (目标={lo_ok:,})",
+                fast_overtime=fast_overtime,
             )
 
-        # 3) 拟出价偏高 (> hi_ok 或 > bid_cap) -> 调低至精确安全区间
+        # 4) 常规限价单：拟出价偏高 (> hi_ok 或 > bid_cap) -> 调低至精确安全区间
         over = max(dec_abs, cur_my - hi_ok)
         clicks = max(1, min(3, (over + dec_abs - 1) // dec_abs))
         return self._adjust_raise_button(
@@ -1309,6 +1506,7 @@ class BidKingAutoPilot:
             target_idx=0,
             clicks=clicks,
             desc=f"调低拟出价 {cur_my:,}→{max(0, cur_my - clicks * dec_abs):,} (目标≤{hi_ok:,})",
+            fast_overtime=fast_overtime,
         )
 
     @staticmethod
@@ -1317,13 +1515,14 @@ class BidKingAutoPilot:
         target_idx: int,
         clicks: int,
         desc: str,
+        fast_overtime: bool = False,
     ) -> AutoDecision:
         if cur_focus is None:
             return AutoDecision(
                 actions=["R"],
                 reason=f"未见调价按钮焦点框，发 R 唤醒（{desc}）",
-                cooldown_sec=0.45,
-                request_fast_rescan_ms=220,
+                cooldown_sec=0.30 if fast_overtime else 0.45,
+                request_fast_rescan_ms=180 if fast_overtime else 220,
             )
         if cur_focus != target_idx:
             diff = target_idx - cur_focus
@@ -1331,14 +1530,14 @@ class BidKingAutoPilot:
             return AutoDecision(
                 actions=[btn] * min(2, abs(diff)),
                 reason=f"移调价焦点 {cur_focus}→{target_idx}（{desc}）",
-                cooldown_sec=0.42,
-                request_fast_rescan_ms=220,
+                cooldown_sec=0.28 if fast_overtime else 0.42,
+                request_fast_rescan_ms=180 if fast_overtime else 220,
             )
         return AutoDecision(
             actions=["A"] * clicks,
             reason=f"按 A×{clicks} {desc}",
-            cooldown_sec=0.48,
-            request_fast_rescan_ms=250,
+            cooldown_sec=0.30 if fast_overtime else 0.48,
+            request_fast_rescan_ms=180 if fast_overtime else 250,
         )
 
     def _pick_stable_clue_card(
@@ -1453,7 +1652,7 @@ class BidKingAutoPilot:
         获拍入库页（7列×2行=14格）闭环视觉状态机：
         - keep_rz_s：自动勾选全部红(Z)+金(S)藏品并取消普通绿/蓝/紫误勾，确认对齐后按 X 放入仓库
         - keep_z_only：仅自动勾选红(Z)藏品，其余卖成硬币
-        - pause_on_rz_s：检测到红(Z)或金(S)时自动暂停等待用户手动挑选，无红金则全卖
+        - pause_on_rz_s：检测到红(Z)或金(S)时自动暂停等待用户手动挑，无红金则全卖
         - sell_all：不带出全部折算硬币（若检测到默认勾中的格子先取消再按 X）
         """
         cfg = self.config
@@ -1583,7 +1782,7 @@ class BidKingAutoPilot:
             )
 
         # 6) 全部目标格对齐完毕 -> 按 X 放入仓库/结算！
-        # 防研究站仓库满格死循环：若已勾选红/金且连续按 X >= 4 次仍停在仓库页，立即安全停机提醒用户清理仓库
+        # 防研究站仓库满格死循环：若已勾选红/金且连续按 X >= 4 次仍停在仓库页，立即安全停机提醒用户清仓库
         if self._warehouse_retry_idx >= 4 and chk_cnt > 0 and want_rarities:
             return AutoDecision(
                 stop_reason=f"入库页连续按 {btn_x} 未通过（已勾 {chk_cnt} 件，可能研究站仓库已满），已暂停避免误卖红/金"

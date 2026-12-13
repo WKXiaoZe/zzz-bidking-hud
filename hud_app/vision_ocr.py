@@ -169,7 +169,8 @@ class ScreenScanResult:
     clue_history_under_phase: Optional[str] = None   # 抽屉底层对局阶段 (如 'final_auction')
     exhausted_categories: List[int] = field(default_factory=list)  # 已全部揭示在盘面上的品类 ID (1..6)
     exhausted_rarities: List[str] = field(default_factory=list)    # 已全部揭示在盘面上的品质码 ('C'..'Z')
-    all_shapes_revealed_clue: bool = False                         # 已触发全库透视/品质全显（盘面无隐藏物品）
+    all_shapes_revealed_clue: bool = False                         # 已触发全库透视（全部藏品轮廓精确已知）
+    all_rarities_revealed_clue: bool = False                       # 已触发明镜之眼/蕾米埃尔品质全显（盘面无隐藏物品但虚线轮廓未知）
 
 
 class BidKingVisionRecognizer:
@@ -838,6 +839,31 @@ class BidKingVisionRecognizer:
         s = s.replace("？", "?").replace("类藏品", "藏品")
         return re.sub(r"[\s，,。、·:：\"'“”]", "", s)
 
+    @staticmethod
+    def is_valid_final_bid_amount(val: Optional[int], stage_id: Optional[int] = None, allow_zero: bool = False) -> bool:
+        """
+        校验终局拍卖裸出价是否落在官方场次合法价梯与物理上限内，
+        拦截 OCR 粘字幻觉（如 2,600,000 前粘 9 读成 92,600,000，或 1,250,000 尾粘 3 读成 12,500,003）。
+        官方规则（stages.json + 实盘验证）：
+        - S1 大众场：起拍/步长 20,000，大步 100,000 → 必为 10,000 整倍数，上限 3,000,000
+        - S2 新贵场：起拍 200,000/250,000，步长 250,000，大步 1,000,000 → 必为 50,000 整倍数，上限 15,000,000
+        - S3 富豪场：首口 600,000/1,000,000，步长 500,000，大步 2,000,000 → val % 500,000 in (0, 100,000)，上限 25,000,000
+        """
+        if val is None:
+            return False
+        v = int(val)
+        if v == 0:
+            return bool(allow_zero)
+        if v < 0:
+            return False
+        if stage_id == 1:
+            return (20_000 <= v <= 3_000_000) and (v % 10_000 == 0)
+        if stage_id == 2:
+            return (200_000 <= v <= 15_000_000) and (v % 50_000 == 0)
+        if stage_id == 3:
+            return (500_000 <= v <= 25_000_000) and ((v % 500_000) in (0, 100_000))
+        return (20_000 <= v <= 25_000_000) and (v % 10_000 == 0)
+
     def _parse_right_candidate_cards(
         self,
         bgr: np.ndarray,
@@ -1162,16 +1188,18 @@ class BidKingVisionRecognizer:
         self,
         texts: List[str],
         allow_all_reveal_phrases: bool = False,
-    ) -> Tuple[List[int], List[str], bool]:
+    ) -> Tuple[List[int], List[str], bool, bool]:
         """
-        从已获取的线索原文中解析「全品类/全品质/全盲盒已全部揭示」硬约束：
+        从已获取的线索原文中解析「全品类/全品质/全轮廓/全物品可见」硬约束：
         - 过去时「已揭示{品类}品类下全部藏品...」（叶瞬光/妮可/品类探光/品类开箱）在任何画面都可安全提取；
         - 通用揭示句式（「显示珠宝饰品类藏品的轮廓」「显示所有S级藏品的轮廓」「显示所有藏品的轮廓/品质」）
-          仅在「已有线索→记录」抽屉中开启 (allow_all_reveal_phrases=True)，严防未购买候选卡预览文本误触发！
+          仅在「已有线索→记录」抽屉中开启 (allow_all_reveal_phrases=True)，严防未购买候选卡预览文本误触发；
+        - 严格区分 all_shapes_revealed（全库透视：轮廓全知）与 all_rarities_revealed（明镜之眼/蕾米埃尔：全物品可见但虚线占格未知）。
         """
         cats: set = set()
         rars: set = set()
-        all_revealed = False
+        all_shapes = False
+        all_rarities = False
 
         clean_seq = [t.strip().replace(" ", "") for t in texts if t and t.strip() and not self._is_clue_ui_noise_line(t)]
         cand_lines: List[str] = list(clean_seq)
@@ -1206,11 +1234,13 @@ class BidKingVisionRecognizer:
                 m_rar = re.search(r"显示(?:所有|全部)([CBASZ])级藏品的(?:轮廓|品质)", ln, re.IGNORECASE)
                 if m_rar:
                     rars.add(m_rar.group(1).upper())
-                # 4) 全库透视 / 明镜之眼 / 蕾米埃尔品质全显
-                if re.search(r"显示(?:所有|全部)藏品的(?:轮廓|品质)", ln):
-                    all_revealed = True
+                # 4) 严格区分：全库透视(轮廓) vs 明镜之眼/蕾米埃尔(品质)
+                if re.search(r"显示(?:所有|全部)藏品的轮廓", ln):
+                    all_shapes = True
+                if re.search(r"显示(?:所有|全部)藏品的品质", ln):
+                    all_rarities = True
 
-        return sorted(cats), sorted(rars), all_revealed
+        return sorted(cats), sorted(rars), all_shapes, all_rarities
 
     def _detect_clue_history_drawer(
         self,
@@ -1294,12 +1324,13 @@ class BidKingVisionRecognizer:
             drawer_items.sort(key=lambda x: x[0])
             drawer_lines = [t for _, t in drawer_items]
             res.stat_clues = self.parse_clue_texts(drawer_lines)
-            ex_cats, ex_rars, all_rev = self.parse_exhausted_constraints(
+            ex_cats, ex_rars, all_sh, all_ra = self.parse_exhausted_constraints(
                 drawer_lines, allow_all_reveal_phrases=True
             )
             res.exhausted_categories = ex_cats
             res.exhausted_rarities = ex_rars
-            res.all_shapes_revealed_clue = all_rev
+            res.all_shapes_revealed_clue = all_sh
+            res.all_rarities_revealed_clue = all_ra
             res.clue_history_row_count = sum(
                 1 for ln in drawer_lines if len(re.findall(r"[\u4e00-\u9fff]", ln)) >= 4
             )
@@ -1675,7 +1706,7 @@ class BidKingVisionRecognizer:
         res.stat_clues = self.parse_clue_texts(right_only)
         if not res.stat_clues:
             res.stat_clues = self.parse_clue_texts(raw_lines)
-        ex_cats_live, _, _ = self.parse_exhausted_constraints(right_only, allow_all_reveal_phrases=False)
+        ex_cats_live, _, _, _ = self.parse_exhausted_constraints(right_only, allow_all_reveal_phrases=False)
         res.exhausted_categories = ex_cats_live
 
         # 提取盲盒顶部的官方「参考估值 min ~ max」区间（全游355件藏品价值均为10的整数倍，自动剥离右边框竖线被误识成的尾随 '1'！）
@@ -1840,27 +1871,38 @@ class BidKingVisionRecognizer:
                 # 注意：sunk_cost == 6000 既可能是富豪场买1张(6000)，也可能是新贵场菲欧妮买2张(3000*2)，不作盲猜防止降级！
 
         if res.phase == "final_auction":
+            bid_rows: List[Tuple[float, str, int]] = []
             if right_panel_nums:
                 right_panel_nums.sort(key=lambda x: x[0])
-                # 1st~4th 实时报价榜位于 cy ~ 0.23..0.59；严格排除底部 cy ~ 0.64 的「我的出价:xxx」拟提交输入框！
-                bid_rows = [
+                # 1st~4th 实时报价榜位于 cy ~ 0.23..0.59；严格排除底部 cy ~ 0.64 的「我的出价:xxx」拟提交输入框
+                # 并通过官方场次价梯+物理上限过滤掉 OCR 粘字幻觉（如 92,600,000 / 12,500,003）
+                raw_bid_rows = [
                     (cy, t, val)
                     for (cy, cx, t, val) in right_panel_nums
                     if not t.strip().startswith(("+", "-"))
                     and ("我的出价" not in t)
                     and (0.22 <= cy <= 0.59)
-                    and (val == 0 or val >= 20000)
+                ]
+                bid_rows = [
+                    (cy, t, val)
+                    for (cy, t, val) in raw_bid_rows
+                    if self.is_valid_final_bid_amount(val, res.stage_id, allow_zero=True)
                 ]
                 if bid_rows:
                     # 取 1st~4th 有效报价最大值作为当前最高出价（防 1st 金底闪光单帧漏识后顺延退回 2nd 旧低价！）
                     res.highest_bid = max(val for (_, _, val) in bid_rows)
-                else:
+                elif not raw_bid_rows:
                     res.highest_bid = 0
-                # 底部黄色框 (cy ~ 0.60-0.69) 是当前我的拟出价/报价
+                else:
+                    # 本帧 1st~4th 行全部为非法脏数字时留 None，避免覆盖主循环上一帧合法单调锁
+                    res.highest_bid = None
+                # 底部黄色框 (cy ~ 0.60-0.69) 是当前我的拟出价/报价，同样过滤非法粘字
                 my_rows = [
                     val
                     for (cy, cx, t, val) in right_panel_nums
-                    if not t.strip().startswith(("+", "-")) and 0.59 <= cy <= 0.70 and val >= 20000
+                    if not t.strip().startswith(("+", "-"))
+                    and (0.59 <= cy <= 0.70)
+                    and self.is_valid_final_bid_amount(val, res.stage_id, allow_zero=False)
                 ]
                 if my_rows:
                     res.my_bid = my_rows[-1]
@@ -1885,7 +1927,7 @@ class BidKingVisionRecognizer:
                 if res.final_cannot_bid_reason is None:
                     res.final_cannot_bid_reason = "leading"
             # 提取终局 1st~4th 中除我方外的所有有效对手报价（用于多对手竞争信号校准，严防单人疯子）
-            if right_panel_nums:
+            if bid_rows:
                 opp_bids: List[int] = []
                 rank_y_bands = ((1, 0.220, 0.312), (2, 0.312, 0.408), (3, 0.408, 0.502), (4, 0.502, 0.595))
                 seen_ranks = set()
